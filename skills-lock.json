@@ -1,10 +1,801 @@
 {
   "skills": {
+    "accessibility-engineering": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "9e7325a8fa085626e4bd459498293431cba202a064dcf6250942f49ed8ae475e",
+      "skillPath": "skills/accessibility-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "accessibility-inclusive-design": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "2c0a03cfc2c9039a4f85662a5c2f0d66d15affef01c2725e9c9e9ec7cfc135bb",
+      "skillPath": "skills/accessibility-inclusive-design/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "agentic-ai-generative-ux": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "d1549c865640d8313f31e63defdae4debb10b5b6c9bc90c55ec0be1de9bff864",
+      "skillPath": "skills/agentic-ai-generative-ux/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "ai-design-generation": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "38370c7dedb37d888122cd01a30ea7b101142301bdcd81be7bd892088ce9aaf3",
+      "skillPath": "skills/ai-design-generation/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "ai-spatial-voice-ux": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "c07e5a6869ad8495de073c74e1bfb4a3cc02b577ed828393c8172b2bf24acd9b",
+      "skillPath": "skills/ai-spatial-voice-ux/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "ambient-calm-zero-ui": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "1600300b4f1c4431bc54cf7bdc3779320fd31e22f2b6ee42737bc8eaa588dafb",
+      "skillPath": "skills/ambient-calm-zero-ui/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "animate": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "5aaabe90aed10d2d3b0863e55aa97771454848e14ec9b6963923332facb06f5f",
+      "skillPath": "skills/animate/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animate-expo": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "a827c4dbec6d7975f9ab86f94df0807ecc84c2976e8f87bfcedc5d1572709d1e",
+      "skillPath": "skills/animate-expo/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animation-performance": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "c22e5445bae87fb9ff6d22541552dcb40b4e36bc819689da7c1af9adfbc36a7a",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animation-recipe-library": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "6479d8f8759d93f6c7ec8060de70ba50e674b6c8327df97679693fe95ae0d21e",
+      "skillPath": "skills/animation-recipe-library/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "animation-vocabulary": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "739710f32d704ecacd7fa639ded7cdc725db290c4e9fcca60b7fc9d6e6cfdc5a",
+      "skillPath": "skills/animation-vocabulary/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "api-and-interface-design": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "c7c4f1a3e1a52426e7f6c539f170fd4e285948f179cb784c4e13ca4c10cba200",
+      "skillPath": "skills/api-and-interface-design/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "apple-design": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "51f46a0bb090131ec3eaff35e66e931564d9064aaf053a0498e4667471627fee",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ask-emil": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "977647debf55ffef550bf73be514c3ece3dca4dda60a9f900f00245e7c76e115",
+      "skillPath": "skills/ask-emil/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ask-sonner": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "edecb2b9a86288e52f54a95ac2887297be1c2f024822762a95da1d32fc979347",
+      "skillPath": "skills/ask-sonner/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "babysit-pr": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "f2a2accd61adca30cbd828ba7690817d59ac84c02cb7a19b83729e2480a1179f",
+      "skillPath": "skills/babysit-pr/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "break-ui": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "90992bd71726c52f6c5e06291c8784c13e52f048519b82666fe1350b6b233767",
+      "skillPath": "skills/break-ui/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "browser-testing-with-devtools": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "5a4bb5448f1abbc693ecc6521a28688c4039ad84a3cd51111dfed1b9be8e4852",
+      "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "business-design-templates": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "e0c47f319f8f71290f6ef9118521060ceaa70c4a4efd27d52ad1c6990ba4f189",
+      "skillPath": "skills/business-design-templates/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "catch-up": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "d5e7b97f1280345739aa97b840cdbbaa0c49386b3b1ad0e0975f584bbcdb68c2",
+      "skillPath": "skills/catch-up/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "choreograph": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "7eb86416124baac7f749e444f34cf40235a5172fc221d74a71c1b0927e5802d6",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ci-cd-and-automation": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "8d7a53d810223af93c5e5d6b7fe30e49abc760e11134849a6cd4ad7b727ba2e1",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "code-review-and-quality": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "ccb3124b9ab127198bc486f9eee698633dd5edd3e0e02237f64c69e1766c173b",
+      "skillPath": "skills/code-review-and-quality/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "code-simplification": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "48e59225ea45232623e47d35d4ac6028fb2f37a9fbbc0563313d67bab448f664",
+      "skillPath": "skills/code-simplification/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "cognitive-psychology-ux": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "5a9cbb10291e3428e03e76fe96d59aab29f982db9ff87e0a117f3f4b6b5d8545",
+      "skillPath": "skills/cognitive-psychology-ux/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "color-palette-library": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "83e1d485ae7458deaa8a5ece9e18c6c1fecc33bdb14d7eb63d836c574b308402",
+      "skillPath": "skills/color-palette-library/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "component-patterns-code": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "d9a09729789587a10cfd4aa22c00aa3998a49b8ff1bee8392d1a9b5ddf05968d",
+      "skillPath": "skills/component-patterns-code/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "constraint-driven-development": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "c8e379a9fbcde02f2efa24c15fe535814ca41032e370e6c362f3e03bc7573c68",
+      "skillPath": "skills/constraint-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "context-engineering": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "d1af637ac3522d99099eb4b52a1eb90d4aa5ed9342d829288dfc7a4e8ef2b5e8",
+      "skillPath": "skills/context-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "conversion-optimization-patterns": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "8084bbdafbc0fec55d60173fb3b76de0e3778881d2e616e5b2a4f793fb8c4b22",
+      "skillPath": "skills/conversion-optimization-patterns/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "council": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "3b6285136d0d36c0225eaa78006461a73369ba8e7cfb26d6d3c491c49a89e407",
+      "skillPath": "skills/council/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "cross-cultural-i18n-ux": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "8c64b3259c340e07a0929046a51c7fe81b33aa02df54eb7e0b62d0132af6588b",
+      "skillPath": "skills/cross-cultural-i18n-ux/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "data-visualization-mastery": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "e0581ccc6b933144ece6103af843461c546a0f5e37afef627bb0700b7305c6fd",
+      "skillPath": "skills/data-visualization-mastery/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "debugging-and-error-recovery": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "d01444d8e77e23ad4b9a390d77f24c039f5441e1f3d18baedbda8fce54994269",
+      "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "deprecation-and-migration": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "1cc07f3ce6b9f128cb746bd20f15e9197c4a2b7bf6a6fe53463e0e00a36bbc54",
+      "skillPath": "skills/deprecation-and-migration/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "design-critique-case-studies": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "87316be1a832e01c624369777ddafd1c97905dbc3dc3baac27d798f1a7bf98b6",
+      "skillPath": "skills/design-critique-case-studies/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "design-memory": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "95fa703d3f7ae83cfbe465c2955a609dbae89d5c7488d9ad9527f89eb3c180ec",
+      "skillPath": "skills/design-memory/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "design-process-methods": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "cc47bc4b7f6cac0c05820544da6343036d5164c9ba7cbfba79ed6e730c0b0a10",
+      "skillPath": "skills/design-process-methods/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "design-systems-architecture": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "4e202f25d136d099e8aeb5cea8fea3acdc15d4d085ad8f287710c8d5c879f98c",
+      "skillPath": "skills/design-systems-architecture/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "design-token-presets": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "ab74ef30a0549b1210d22fe32935ff94b4f9e17fa8b2b0f154bb815746174f81",
+      "skillPath": "skills/design-token-presets/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "desktop-app-design": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "eb670e7422b21d5b8e2078693ec9786d9e61de06b4987d948ec5f1c1debf9bcf",
+      "skillPath": "skills/desktop-app-design/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "documentation-and-adrs": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "893023c3ae9f2092950fdf39344a43bfb245f86018af312c86b0db0d8878762d",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "doubt-driven-development": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "3369c97f3c95f4bec25a956d54b86b19241e2dcf93b8f1c83bdc5bd2c07351b6",
+      "skillPath": "skills/doubt-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "egm": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "f2425b06f400a2154c6c2f948a112e593fea2bf37f2509f5c621760cd56df815",
+      "skillPath": "skills/egm/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "egm-bootstrap": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "0f495eda225f9fbdc085762b356ba71537ffbf3f6f8c93acd9972093c66378e5",
+      "skillPath": "skills/egm-bootstrap/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "egm-brainstorm": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "345510fda1243aa05d7220f2b17fce10f71b016e96e8c6c01f1ea9da864db672",
+      "skillPath": "skills/egm-brainstorm/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "egm-draft": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "33ee549b066991ddd7aaec5b8162a510ae00d231743cc1d988557c8dce3d588e",
+      "skillPath": "skills/egm-draft/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "egm-drift-report": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "614e7c7c12440b166dae9b95eeeafd8f2fe4354ca79e1a613398a528a17de619",
+      "skillPath": "skills/egm-drift-report/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "egm-lite": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "df58bc38e3f0e49720880ffbfb6f75abf874563e1b3b93dbccdc245fd06ae6cc",
+      "skillPath": "skills/egm-lite/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "egm-resolve": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "07c3da21c9b6c504ac6e6c15b974eb4344ed4b198655fe55504b030561a14374",
+      "skillPath": "skills/egm-resolve/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "egm-review": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "c63582397f2699f9474b4b7f6e6976c92bb9f0860b3e61cb6e371be3270e76c9",
+      "skillPath": "skills/egm-review/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "egm-review-loop": {
+      "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
+      "computedHash": "7e5df5503b906ebc9d9278db25cb47a1e61896247e2bbe46b763fc3e4f49a1f7",
+      "skillPath": "skills/egm-review-loop/SKILL.md",
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github"
+    },
+    "emil-design-eng": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "figma-design-tool-workflows": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "62431108a9251368a6d6a7b6cfc09bb732c8a187f8cc140c4e7f22236e11b5ef",
+      "skillPath": "skills/figma-design-tool-workflows/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "file-pr": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "f5a81bf91ea05a08ca28f43a4c2814a4384610bdcb546f6babcc1ee850ce9b9d",
+      "skillPath": "skills/file-pr/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "find-animation-opportunities": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "0228c6280d442bb76e7c7cd6bfe294cee853f163376261825cb4c51c70081fe5",
+      "skillPath": "skills/find-animation-opportunities/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "fix-layout-shift": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "57a1f1741c907424a0ffe759b4385dfa1b92521c1516e79cfda9412a62846564",
+      "skillPath": "skills/fix-layout-shift/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "form-design-encyclopedia": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "c7336f7cecb14813006225620484687e838139bc0211c4773d608c36332f56cc",
+      "skillPath": "skills/form-design-encyclopedia/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "frontend-ui-engineering": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "90c4d59a0688d95873431aa6ed2c4b428578ee5923e4c8061a4afa11c80e2ee6",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "full-send": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "2ac352684c06c240232a4102b11c8a7a8789e155e08fb1817d688ed99c012d56",
+      "skillPath": "skills/full-send/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "full-stop": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "b59c8daf23b4f18e1f07fbfa2f8e45b95d9fd26b4b5d6bfd4741de30b0acacd5",
+      "skillPath": "skills/full-stop/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "gestures": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "f0303491e662d2a3795a8115e986f876ce84c6c324feba20937c5008579730b9",
+      "skillPath": "skills/gestures/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "git-workflow-and-versioning": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "a00e8bdb4e12994975be3b36574a079d9ed5dafba96131cc9100526b79b874a5",
+      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "icon-illustration-systems": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "950507f9fc47d47dcf8eaecf90c724643e4363a9f1dccc91520f8380f199fb28",
+      "skillPath": "skills/icon-illustration-systems/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "idea-refine": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "f93acea3b4a197e2fda976bc9b7aa1aafedfd819fe190c7b33e70eaf745820fb",
+      "skillPath": "skills/idea-refine/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "image-media-patterns": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "4095975dc3446063323176bb84858b62907614841a7e23864fa9468c1322ea24",
+      "skillPath": "skills/image-media-patterns/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "improve-animations": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "3a6263db7692f53f1718bc95e68cedbcd11dabf0f74aca07da1031d5ea204a93",
+      "skillPath": "skills/improve-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "incremental-implementation": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "0d61dbaaa3a1222ea1cd7b497f65694c793b256b7f82d227b856cde25057ebfa",
+      "skillPath": "skills/incremental-implementation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "interaction-motion-design": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "a508c3e47a5d8b2b8a8fc162b565405f46250b594377ae695588e11d2231d85f",
+      "skillPath": "skills/interaction-motion-design/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "interrupt-ui": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8a61bd5d47d4270cd559a3d9d5aa2316300a300bca9c71adb36ebd111305b702",
+      "skillPath": "skills/interrupt-ui/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "interview-me": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "68615337944c1d56cd9db6b934e247ff1d67600dd9db3d41cc9bf7236b9d986c",
+      "skillPath": "skills/interview-me/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "layout-block-intelligence": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "ba6f0b6887223f3a3ce7a722b8d5f6655afd4b5d9030c09fa5b4d9f0b9489b25",
+      "skillPath": "skills/layout-block-intelligence/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "learn-taste": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "0aab0d9315aa10e211c3a43b66d8bf5924257777767e483773f2409576ccab83",
+      "skillPath": "skills/learn-taste/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "leaving-pr-comments": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "9f449a959f0ec725163fe81aba820eb31ef7fd1959e6bbdfe3a176719367b0f5",
+      "skillPath": "skills/leaving-pr-comments/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "micro-copy-intelligence": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "6e6974485aa9426a2f0e82dc005691cf28cb0ce33c6460ef2aff6397a9b06e2f",
+      "skillPath": "skills/micro-copy-intelligence/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "mobile-native": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "5a0abd703e9dbe3fa2da28e839097454bafeaac60a6d804be372af5c92f72768",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "mobile-ux-design": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "bf0bd0bee8f75a69b5b5ddd2ef7ec78214e72d450596131ba960028d84e6a269",
+      "skillPath": "skills/mobile-ux-design/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "modernize": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "0dfcef28bf1f2455748351c498ca3b67fc75e9cdf59524430c909c3965fdcd33",
+      "skillPath": "skills/modernize/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "navigation-pattern-encyclopedia": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "b16d7452ac54063548871b49b4264236b6cd9ea1d1060a78f41b13cffd23a308",
+      "skillPath": "skills/navigation-pattern-encyclopedia/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "nng-ux-heuristics": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "274747bb631e021d8ddd18a8bba0326a58727e4444e6435c516d8ddc076b09df",
+      "skillPath": "skills/nng-ux-heuristics/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "observability-and-instrumentation": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "3720071b84c8ee80bd5649dbc66da14a5a7b94262c672ca56bcb5b7480b463c4",
+      "skillPath": "skills/observability-and-instrumentation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "page-composition-engine": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "e65472c17b55fa1ce78632a031b3996acb8e63816bc57d34288e7004c7f020ba",
+      "skillPath": "skills/page-composition-engine/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "performance-optimization": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "64374f391b405b10ade944ee223c1145942f1dd3ef088d5502da5c7d0d6a0a97",
+      "skillPath": "skills/performance-optimization/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "performance-states-patterns": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "36c5564ad1261b216353762828993478f0f539622193bc5a51c0df7e4a2565fa",
+      "skillPath": "skills/performance-states-patterns/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "pick-ui-library": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "d2664d0251f9999baa0476119184c5dc2bdc8fb1b9173cfff87eee62e3967a13",
+      "skillPath": "skills/pick-ui-library/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "planning-and-task-breakdown": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "fcce61a29cf1364e78761639c0eaddd97c033e64531749f62b000c9d0a257f21",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "platform-visual-standards": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "c124d634e548313cf76bafdaee2d51fcaf312aa92b41f020a15e3835571d1814",
+      "skillPath": "skills/platform-visual-standards/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "prototype": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "b8eca0ce8c383c942935963a91444bf35be8cf5e853eabf5f92e34ad0cba07c6",
+      "skillPath": "skills/prototype/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "reference-intelligence": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "a52318ab55608e7e1b9bf0531f64de0ebc3f97594322672b142a185f151ff3c6",
+      "skillPath": "skills/reference-intelligence/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "remove-animations": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "99fa68631dfe1a1d7356ff8a7614eec8b371dea4145d344a64a54da6e20f455a",
+      "skillPath": "skills/remove-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "responsive-block-patterns": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "0ed4c54ffe50948e0bdb4ec2b70244dc6ee0e4c75499d459e71444f7947385cd",
+      "skillPath": "skills/responsive-block-patterns/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "review-animations": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8215466a2b0eda64c03974209488d6e084623e7e867d59180f63cc4f0f794338",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "screen-flow-patterns": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "290994c8c3227a2f30388c33c418db74eeeb996fa0becff6d3b72c845a133a44",
+      "skillPath": "skills/screen-flow-patterns/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "sector-style-intelligence": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "0eb20c310f7c388e3bb1bdaaceda233dfaeeffe9ab246420db4c735d41546473",
+      "skillPath": "skills/sector-style-intelligence/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "security-and-hardening": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "c63bd277409dea8d7fc37112a5f0b7dd8883441966a95c1a1888ab10fc1c46b7",
+      "skillPath": "skills/security-and-hardening/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "shadcn": {
       "commit": "3f0c4acdb926c227e3d39f500802815f8de261c3",
       "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
       "skillPath": "skills/shadcn/SKILL.md",
       "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "shadow-elevation-density": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "58087776e525749ddac97a821aaf0fa9bc9b6cef701cf6b580614bf8a7d078da",
+      "skillPath": "skills/shadow-elevation-density/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "shipping-and-launch": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "2c9606fb7551871896280b9ab2fcc4349bfabeefd7284fe920dc788fcd026d59",
+      "skillPath": "skills/shipping-and-launch/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "sol-loop": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "51532ad0cfc97e7cece0cf616e6322d855789ad1b90448b0f74372f82f1ed415",
+      "skillPath": "skills/sol-loop/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "source-driven-development": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "7ea94f5b906ddc3d02ee198fe73aa255b1b15cc2c5af3cc85147d4f2e86a0781",
+      "skillPath": "skills/source-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "spec-driven-development": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "2bac81239120208ee153811fd9a3562610f4c8ecd66246c47a15d3bd4bb595f8",
+      "skillPath": "skills/spec-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "sumi-orchestrator": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "51b8c2dc5b36c4a670b70b04f72f032a443688581bb78cb1f63d2abcadff5c67",
+      "skillPath": "skills/sumi-orchestrator/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "takeover": {
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "computedHash": "3cd3b50b50005459839f9c77614a3e707121f3aad20b7b23c203813b6cf7b4fc",
+      "skillPath": "skills/takeover/SKILL.md",
+      "source": "t3dotgg/tstack",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "638503f5e035f15f4828a49a3fa4b1441f053e165392e76df547cb0ac8c24438",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "typography-pairing-recipes": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "1475262b8a9a2a2a0d0b71b6caa82bb9148bf02bad37ef66b95a35b0a1a65527",
+      "skillPath": "skills/typography-pairing-recipes/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "ui-pattern-intelligence": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "4c2ac501b0a114e8edc4edc6f33809c0027514c6d8a917eeb71a534b2df4632a",
+      "skillPath": "skills/ui-pattern-intelligence/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "ui-research": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8e48f4168e89545e4ae8e392e6d50cb8f8add1dbb1d4a4b77ca54d2510776cc9",
+      "skillPath": "skills/ui-research/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ui-visual-design-system": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "fd7a21b579c07544886130da3cf2a4bf1f507d1f2d7e2d1b3abef5dbd2a38a06",
+      "skillPath": "skills/ui-visual-design-system/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "using-agent-skills": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "741fa4facdd7970231184d621f4c5eaa5c52dedc3cf53e87b25f9daf4873d2cc",
+      "skillPath": "skills/using-agent-skills/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "ux-ethics-content-strategy": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "e63f471d862c4b90b0cb50a46e6bd0a9b252f1ab38e25cabce9020cc2bf478e0",
+      "skillPath": "skills/ux-ethics-content-strategy/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "ux-metrics-measurement": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "638e5fff0520a26bc1224814e647c19fb300596e2ba21be82952e37362dd5572",
+      "skillPath": "skills/ux-metrics-measurement/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "ux-research-methods": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "85aa1cb56f425ba5462a0380ad3de75e5db8b2a1eac807fe0926594ed9976bb5",
+      "skillPath": "skills/ux-research-methods/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "visual-design-mastery": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "5c43f5ede5ff0f2b3b4943dce2bd336b3a7c8508711a46ef48cefa8945e88a73",
+      "skillPath": "skills/visual-design-mastery/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "write-swift": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "749d1f94b66456cf3e985fe01a75afd70cceb238872a0eccc6ae25104ea9234a",
+      "skillPath": "skills/write-swift/SKILL.md",
+      "source": "emilkowalski/skills",
       "sourceType": "github"
     }
   },
