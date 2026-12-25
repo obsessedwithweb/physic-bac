@@ -1,15 +1,90 @@
 ---
 import "@/styles/global.css"
+import { ThemeToggle } from "@/components/ThemeToggle"
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = "دليل فيزياء البكالوريا التفاعلي",
+  description = "تعلّم الميكانيك وحل أسئلة البكالوريا بالمحاكاة والتدريب المتدرج.",
+} = Astro.props
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f5f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Astro App</title>
+    <title>{title}</title>
+    <script is:inline>
+      ;(function () {
+        try {
+          var stored = window.localStorage.getItem("physic-bac-theme")
+          var dark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches)
+          if (dark) {
+            document.documentElement.classList.add("dark")
+          }
+        } catch (e) {
+          // Storage blocked; keep default light theme.
+        }
+      })()
+    </script>
   </head>
-  <body>
-    <slot />
+  <body class="min-h-svh bg-background text-foreground antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+    >
+      انتقل إلى المحتوى
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <span
+            aria-hidden="true"
+            class="inline-flex size-8 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground"
+          >
+            Δ
+          </span>
+          <span>فيزياء البكالوريا</span>
+        </a>
+
+        <nav aria-label="التنقل الرئيسي" class="flex items-center gap-2">
+          <a
+            href="/rtl-check/"
+            class="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            فحص العرض
+          </a>
+          <ThemeToggle client:load />
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <slot />
+    </main>
+
+    <footer class="mt-auto border-t border-border">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-muted-foreground sm:px-6">
+        <p>دليل عربي تفاعلي لتحضير بكالوريا الفيزياء.</p>
+        <p class="tabular-nums">الإصدار التأسيسي · المرحلة 0</p>
+      </div>
+    </footer>
   </body>
 </html>

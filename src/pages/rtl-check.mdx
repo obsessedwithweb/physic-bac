@@ -1,0 +1,151 @@
+---
+layout: ../layouts/main.astro
+title: فحص العرض العربي والرياضيات | فيزياء البكالوريا
+description: صفحة فحص تقني لاتجاه المعادلات والمحاور والمكونات التفاعلية في الوضع العربي.
+---
+
+import { RtlOverlayCheck } from "@/components/RtlOverlayCheck"
+
+<section class="mb-8 flex flex-col gap-3">
+  <p class="text-xs font-semibold text-primary">صفحة فحص تقني · المرحلة 0</p>
+  <h1 class="text-2xl font-bold text-foreground sm:text-3xl">
+    فحص المعادلات والمحاور والمكونات العربية
+  </h1>
+  <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+    تتحقق هذه الصفحة من اتجاه الكتابة الرياضية من اليسار إلى اليمين، وترقيم المحاور السالبة، والمكونات التفاعلية المنبثقة.
+  </p>
+</section>
+
+<section class="mb-8 flex flex-col gap-4 rounded-lg border border-border bg-card p-5">
+  <h2 class="text-lg font-semibold text-foreground">1. المعادلات المضمّنة والمعروضة</h2>
+
+  <p class="text-base leading-loose text-foreground">
+    السرعة الحدية $v_{lim}$ في لحظة معينة تكون $v = 5\,\mathrm{m/s}$ عند $t = 0$.
+  </p>
+
+  <p class="text-base leading-loose text-foreground">
+    شدة قوة الجذب العام تعطى بالعلاقة التالية بالنيوتن:
+  </p>
+
+  $$F_{T/S} = G \frac{m_S M_T}{r^2}$$
+
+  <p class="text-base leading-loose text-foreground">
+    القانون الثاني لنيوتن في المعلم $(O, \vec{i}, \vec{j})$:
+  </p>
+
+  $$\sum \vec{F}_{ext} = m \vec{a}$$
+</section>
+
+<section class="mb-8 flex flex-col gap-4 rounded-lg border border-border bg-card p-5">
+  <h2 class="text-lg font-semibold text-foreground">2. محور بياني بقيم سالبة على ورق مليمتري</h2>
+  <p class="text-sm text-muted-foreground">
+    يبقى ورق البيان فاتحاً في الوضعين الفاتح والداكن.
+  </p>
+
+  <div class="overflow-x-auto rounded-md border border-border bg-exam-paper p-3">
+    <svg
+      class="plot mx-auto block h-auto w-full max-w-lg"
+      viewBox="0 0 420 180"
+      role="img"
+      aria-labelledby="rtl-plot-title"
+    >
+      <title id="rtl-plot-title">محور السرعة من ناقص 10 إلى زائد 10 متر في الثانية</title>
+      <rect x="0" y="0" width="420" height="180" fill="var(--exam-paper)" />
+      <g stroke="var(--exam-grid-minor)" stroke-width="1">
+        <line x1="40" y1="30" x2="40" y2="140" />
+        <line x1="76" y1="30" x2="76" y2="140" />
+        <line x1="112" y1="30" x2="112" y2="140" />
+        <line x1="148" y1="30" x2="148" y2="140" />
+        <line x1="184" y1="30" x2="184" y2="140" />
+        <line x1="220" y1="30" x2="220" y2="140" />
+        <line x1="256" y1="30" x2="256" y2="140" />
+        <line x1="292" y1="30" x2="292" y2="140" />
+        <line x1="328" y1="30" x2="328" y2="140" />
+        <line x1="364" y1="30" x2="364" y2="140" />
+        <line x1="40" y1="52" x2="380" y2="52" />
+        <line x1="40" y1="74" x2="380" y2="74" />
+        <line x1="40" y1="96" x2="380" y2="96" />
+        <line x1="40" y1="118" x2="380" y2="118" />
+      </g>
+      <line x1="32" y1="96" x2="394" y2="96" stroke="var(--exam-ink)" stroke-width="1.8" />
+      <polygon points="394,96 385,91 385,101" fill="var(--exam-ink)" />
+      <line x1="202" y1="22" x2="202" y2="148" stroke="var(--exam-ink)" stroke-width="1.8" />
+      <polygon points="202,22 197,31 207,31" fill="var(--exam-ink)" />
+      <g stroke="var(--exam-ink)" stroke-width="1.5">
+        <line x1="40" y1="91" x2="40" y2="101" />
+        <line x1="121" y1="91" x2="121" y2="101" />
+        <line x1="283" y1="91" x2="283" y2="101" />
+        <line x1="364" y1="91" x2="364" y2="101" />
+      </g>
+      <g fill="var(--exam-ink)" font-size="13" font-family="IBM Plex Sans Arabic, sans-serif" text-anchor="middle">
+        <text x="40" y="120" data-tick="-10">-10</text>
+        <text x="121" y="120" data-tick="-5">-5</text>
+        <text x="191" y="116" data-tick="0">0</text>
+        <text x="283" y="120" data-tick="5">5</text>
+        <text x="364" y="120" data-tick="10">10</text>
+      </g>
+      <text x="384" y="82" fill="var(--exam-ink)" font-size="12" direction="rtl" text-anchor="start">المحور الموجب</text>
+      <text x="121" y="64" fill="#c2410c" font-size="12" direction="rtl" text-anchor="middle">جهة معاكسة للمحور</text>
+      <line x1="202" y1="96" x2="121" y2="96" stroke="#c2410c" stroke-width="3" />
+      <polygon points="121,96 131,90 131,102" fill="#c2410c" />
+    </svg>
+  </div>
+</section>
+
+<section class="mb-8 flex flex-col gap-4 rounded-lg border border-border bg-card p-5">
+  <h2 class="text-lg font-semibold text-foreground">3. ألوان القوى والأشعة الموحّدة</h2>
+  <p class="text-sm text-muted-foreground">
+    كل شعاع يحمل حرفاً مميزاً بجانب لونه. اللون البنفسجي النيلي مخصص للعناصر التفاعلية فقط.
+  </p>
+
+  <ul class="grid grid-cols-2 gap-2.5 text-sm sm:grid-cols-4">
+    <li class="flex items-center gap-2 rounded-md border border-border px-3 py-2">
+      <span class="size-3.5 shrink-0 rounded-full bg-force-p" aria-hidden="true"></span>
+      <span class="font-semibold">P</span>
+      <span class="text-muted-foreground">الثقل</span>
+    </li>
+    <li class="flex items-center gap-2 rounded-md border border-border px-3 py-2">
+      <span class="size-3.5 shrink-0 rounded-full bg-force-r" aria-hidden="true"></span>
+      <span class="font-semibold">R</span>
+      <span class="text-muted-foreground">رد الفعل</span>
+    </li>
+    <li class="flex items-center gap-2 rounded-md border border-border px-3 py-2">
+      <span class="size-3.5 shrink-0 rounded-full bg-force-f" aria-hidden="true"></span>
+      <span class="font-semibold">f</span>
+      <span class="text-muted-foreground">الاحتكاك</span>
+    </li>
+    <li class="flex items-center gap-2 rounded-md border border-border px-3 py-2">
+      <span class="size-3.5 shrink-0 rounded-full bg-force-pi" aria-hidden="true"></span>
+      <span class="font-semibold">Π</span>
+      <span class="text-muted-foreground">الدافعة</span>
+    </li>
+    <li class="flex items-center gap-2 rounded-md border border-border px-3 py-2">
+      <span class="size-3.5 shrink-0 rounded-full bg-force-fext" aria-hidden="true"></span>
+      <span class="font-semibold">F / T</span>
+      <span class="text-muted-foreground">شد / جر</span>
+    </li>
+    <li class="flex items-center gap-2 rounded-md border border-border px-3 py-2">
+      <span class="size-3.5 shrink-0 rounded-full bg-vec-v" aria-hidden="true"></span>
+      <span class="font-semibold">v</span>
+      <span class="text-muted-foreground">السرعة</span>
+    </li>
+    <li class="flex items-center gap-2 rounded-md border border-border px-3 py-2">
+      <span class="size-3.5 shrink-0 rounded-full bg-vec-a" aria-hidden="true"></span>
+      <span class="font-semibold">a</span>
+      <span class="text-muted-foreground">التسارع</span>
+    </li>
+    <li class="flex items-center gap-2 rounded-md border border-primary bg-primary/10 px-3 py-2">
+      <span class="size-3.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+      <span class="font-semibold">UI</span>
+      <span class="text-foreground">تفاعلي</span>
+    </li>
+  </ul>
+</section>
+
+<section class="flex flex-col gap-4 rounded-lg border border-border bg-card p-5">
+  <h2 class="text-lg font-semibold text-foreground">4. فحص النوافذ المنبثقة في الاتجاه العربي</h2>
+  <p class="text-sm text-muted-foreground">
+    افتح كل عنصر وتحقق من عدم تجاوزه حدود الشاشة عند عرض 360 بكسل.
+  </p>
+  <RtlOverlayCheck client:visible />
+</section>
