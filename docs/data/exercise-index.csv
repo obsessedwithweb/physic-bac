@@ -1,0 +1,61 @@
+id,year,stream,exam_pdf_page,family,needs_scope_check,patterns
+E01,2008,RT,1,satellite,,S1 S2 S3 S4 S5
+E02,2008,RT,1,mixed,projectile circular-track,P2 P6 J2 J3
+E03,2008,RT,1,satellite,,S1 S9 S3 S4 S5 G1
+E04,2008,RT,1,plane,,P1 P6 P7 P3
+E05,2008,SE,2,projectile,projectile,J1 J2 J3 J4
+E06,2008,SE,2,fall,,F10 F2 F3 F7 F6
+E07,2009,RT,3,projectile,projectile,J1 J2 J3
+E08,2009,RT,3,satellite,,S9 S3 S4
+E09,2009,SE,3,satellite,,S9 S5 S3 S7 S1
+E10,2009,SE,3,fall,,F2 F9 F3 F6 S2 F8
+E11,2010,RT,4,plane,,P4 P1 P2 P3
+E12,2010,RT,4,satellite,,S8 S3 S4 S5 S6 G1
+E13,2010,RT,5,fall,,F1 F2 F3 F4 F6 F7
+E14,2010,SE,5,fall,,F1 F2 F3 F4 F7 F8
+E15,2010,SE,5,projectile,projectile,J1 J2 J4
+E16,2011,RT,5,projectile,projectile,J1 J2 J3
+E17,2011,RT,6,pulley,pulley,P2 P3 P7
+E18,2011,RT,6,satellite,,S9 S4 S5 S7 G1
+E19,2011,RT,6,plane,,P4 P3 P9 P1
+E20,2011,SE,7,satellite,,S9 S1 S3 S4 S8 G1
+E21,2011,SE,7,fall,,F1 F2 F3 F6 F7
+E22,2012,RT,8,mixed,projectile,J1 J2 J3 F2 F3
+E23,2012,RT,8,satellite,,S1 S3 S4 S5 S7 G1
+E24,2012,RT,9,plane,,P1 P2 P8 P4 P3
+E25,2012,SE,9,fall,,F7 F3 F4 P6 F8
+E26,2012,SE,9,projectile,projectile,J1 J2
+E27,2013,RT,10,mixed,projectile,P4 P1 P3 J2 J4
+E28,2013,RT,10,satellite,,S1 S9 S3 S4 S5 S7 G1
+E29,2013,RT,10,fall,,P4 F11 F2 F3 F6 S2
+E30,2013,RT,11,satellite,,S1 S3 S4 S5 S6
+E31,2013,SE,11,plane,,P4 P1 P3 G1
+E32,2013,SE,12,fall,,F11 F1 F2 F3 F4 F6 S2 F10
+E33,2014,RT,12,satellite,,S8 S1 S7 S4
+E34,2014,RT,12,pulley,pulley,P2 P4 P3
+E35,2014,RT,13,mixed,circular-track,P1 P2 P7 P6
+E36,2014,RT,13,projectile,projectile,J1 J2
+E37,2014,SE,14,mixed,projectile,P2 P9 P7 P3 J2
+E38,2014,SE,14,satellite,,S9 S1 S7 S5 S6
+E39,2015,RT,15,fall,,F1 F2 F3 F6 S2 F8
+E40,2015,RT,15,mixed,projectile,P6 P2 P3 J1
+E41,2015,RT,16,projectile,projectile,J1 J2 J4
+E42,2015,RT,16,pulley,pulley,P2 P4 P3
+E43,2015,SE,16,satellite,,S1 S3 S5 S6 S4
+E44,2015,SE,17,mixed,projectile,P2 P3 P1 J2
+E45,2016,RT,17,satellite,,S8 S3 S4 S5 S6 G1
+E46,2016,RT,17,mixed,projectile,P2 P3 P4 J1 J2
+E47,2016,SE,18,projectile,projectile,J1 J2 J4
+E48,2016,SE,18,plane,,P5 P1 P2 P3 P6
+E49,2016,SE,19,projectile,projectile,J1 J2
+E50,2017,RT,19,satellite,,S1 S3 S4 S7
+E51,2017,RT,19,mixed,projectile,P2 P7 P3 P6 J1
+E52,2017,RT,20,mixed,circular-track,P6 P1 P7
+E53,2017,RT,20,mixed,circular-track projectile,P6 J2 J4
+E54,2017,SE,21,fall,,F1 F10 F2 F4 F3 F6
+E55,2017,SE,21,plane,,P4 P2 P1 P6 P3 P9 G1
+E56,2017,SE,22,fall,,F1 F2 F3 F4 S2 F11 F8 G1
+E57,2018,RT,22,satellite,,S7 S9 S8 S3 S4
+E58,2018,RT,23,fall,,F1 F2 F3 F4 F5 F6 F8
+E59,2018,SE,23,projectile,projectile,J1 J2 J3 P6
+E60,2018,SE,24,satellite,,S9 S1 S3 S6 S4 S7
