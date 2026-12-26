@@ -1,0 +1,48 @@
+---
+import { ArrowLeftIcon } from "lucide-react"
+
+import Layout from "@/layouts/main.astro"
+import { PatternMasteryGrid } from "@/components/mechanics/PatternMasteryGrid"
+---
+
+<Layout
+  title="تطور جملة ميكانيكية | فيزياء البكالوريا"
+  description="خريطة وحدة الميكانيك والأنماط التفاعلية الجاهزة للتدريب."
+>
+  <section class="mb-8 flex flex-col gap-3">
+    <p class="text-xs font-semibold text-primary">الوحدة 1 · الميكانيك</p>
+    <h1 class="text-2xl font-bold text-foreground sm:text-3xl">
+      تطور جملة ميكانيكية
+    </h1>
+    <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+      ابدأ بالمسار التأسيسي (تمرين E10 — بكالوريا 2009): شاهد الحل، ثم تدرّب بالخطوات الموجّهة، ثم حلّ نسخة جديدة وحدك.
+    </p>
+  </section>
+
+  <section aria-labelledby="tracer-heading" class="mb-8 flex flex-col gap-4">
+    <h2 id="tracer-heading" class="text-lg font-semibold text-foreground">
+      الأنماط المتاحة الآن (المرحلة 1)
+    </h2>
+    <PatternMasteryGrid client:load />
+  </section>
+
+  <section class="rounded-lg border border-primary/40 bg-card p-5">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-base font-bold text-foreground">
+          تمرين E10: السقوط الشاقولي باحتكاك خطي
+        </h2>
+        <p class="text-sm text-muted-foreground">
+          النمطان F2 و F9 مع محاكاة حيّة، منحنى a = f(v)، وتوليد أرقام جديدة.
+        </p>
+      </div>
+      <a
+        href="/mechanics/exams/E10/"
+        class="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground active:scale-[0.97]"
+      >
+        <span>ابدأ تمرين E10</span>
+        <ArrowLeftIcon className="size-4" aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+</Layout>

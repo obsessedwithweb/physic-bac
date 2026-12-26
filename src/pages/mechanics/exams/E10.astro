@@ -1,0 +1,33 @@
+---
+import { ArrowRightIcon } from "lucide-react"
+
+import Layout from "@/layouts/main.astro"
+import { E10Workbench } from "@/components/labs/E10Workbench"
+---
+
+<Layout
+  title="تمرين E10 — السقوط الشاقولي | فيزياء البكالوريا"
+  description="تدريب تفاعلي على المعادلة التفاضلية للسرعة واستغلال بيان التسارع بدلالة السرعة."
+>
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <a
+      href="/mechanics/"
+      class="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground hover:text-foreground"
+    >
+      <ArrowRightIcon className="size-4" aria-hidden="true" />
+      <span>العودة إلى خريطة الوحدة</span>
+    </a>
+  </div>
+
+  <header class="mb-6 flex flex-col gap-2">
+    <p class="text-xs font-semibold text-primary">تمرين تفاعلي · السقوط الشاقولي</p>
+    <h1 class="text-2xl font-bold text-foreground sm:text-3xl">
+      E10: المظلي والمنحنى a = f(v)
+    </h1>
+    <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+      تعلّم استخراج المعادلة التفاضلية (F2) وقراءة البيان (F9) خطوة بخطوة على نفس المحاكاة.
+    </p>
+  </header>
+
+  <E10Workbench client:visible />
+</Layout>

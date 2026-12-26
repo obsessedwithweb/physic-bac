@@ -1,0 +1,20 @@
+id: E10
+source:
+  year: 2009
+  stream: SE
+  page: 3
+scope: core
+model: VerticalMotion
+params:
+  drag: linear
+  buoyancy: off
+  m: 100
+  k: 80
+  g: 10
+present:
+  - type: graph
+    kind: a_of_v
+questions:
+  - pattern: F2
+  - pattern: F9
+    asks: [g, v_lim, A]

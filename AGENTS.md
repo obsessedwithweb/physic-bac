@@ -5,6 +5,7 @@ UI and content are Arabic. Code, comments and commits are English.
 
 ## Read before working
 - `docs/PLAN.md`: architecture, engine, components, build phases. Read the section for your phase.
+- `docs/walkthroughs/`: walkthroughs of completed phases (what was built, key gotchas, how to extend).
 - `docs/CHAPTER-mechanics.md`: modules, labs, question patterns. Read before writing any content or lab.
 - `docs/verification.md`: independent expected values and source errors. Read before writing tests or solutions.
 - `docs/data/exercise-index.csv`: the 60 source exam exercises and their pattern tags.
@@ -66,8 +67,9 @@ export default defineConfig({
 
 ## Done means
 `astro check` and `vitest run` pass; the RTL screenshot test passes; the changed screens work at 360 px wide,
-by touch and by keyboard, and with reduced motion. End each phase with a short summary: built, tested,
-skipped, and open questions.
+by touch and by keyboard, and with reduced motion. Write `docs/walkthroughs/phase-N.md` (what was built, key
+lessons/gotchas for future agents, verification commands, and deferred items) before committing the phase.
+End each phase with a short summary: built, tested, skipped, and open questions.
 
 ## Source PDFs (docs/sources/)
 - bac-exams.pdf, theory.pdf, summary.pdf (ملخص شامل), basics.pdf (مفاهيم أساسية)
