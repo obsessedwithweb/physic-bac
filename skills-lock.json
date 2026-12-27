@@ -413,6 +413,13 @@
       "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
+    "duo-gamification": {
+      "commit": "78072c9528fb456a46ff6a3565c7ee0240654fe7",
+      "computedHash": "094e0c0ded892ee263d88337c8d04f1aa65fc923eec755efa32609db06bf60aa",
+      "skillPath": "skills/duo-gamification/SKILL.md",
+      "source": "HKTITAN/duolingo",
+      "sourceType": "github"
+    },
     "egm": {
       "commit": "b60338cdfbccfd2783ada25473513f3b2a20ac5f",
       "computedHash": "f2425b06f400a2154c6c2f948a112e593fea2bf37f2509f5c621760cd56df815",
@@ -628,6 +635,13 @@
       "computedHash": "0aab0d9315aa10e211c3a43b66d8bf5924257777767e483773f2409576ccab83",
       "skillPath": "skills/learn-taste/SKILL.md",
       "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "learning-experience": {
+      "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+      "computedHash": "343bb27ebe3eb3a1e729c6c644ce00a81defa12b674014662c49ffdf28c8122c",
+      "skillPath": "skills/learning-experience/SKILL.md",
+      "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github"
     },
     "leaving-pr-comments": {
