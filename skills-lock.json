@@ -1,5 +1,110 @@
 {
   "skills": {
+    "100x": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "fc961336957aad954d09d87b63c26c5be1248b98e677dffcc3fa79757e4bdb8e",
+      "skillPath": "skills/100x/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-adhd": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "343597a4b5436ed9fea940c16361902048150ca81bf6dfe9c7bda73e04704882",
+      "skillPath": "skills/100x-adhd/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-bakeoff": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "f2b1286705086c2d684379c644700e5b26e5f75920bb6ababe8e291cf8c222b4",
+      "skillPath": "skills/100x-bakeoff/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-continue": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "2b71bf5a9fb9dcd688e5a0f0538c0680dfe115f653e36caa9fc6776dac2c3bcd",
+      "skillPath": "skills/100x-continue/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-cook": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "cf4f961301268b8d23964fd2ef719a67d2ed86909169cca39f4bd9e5a5609d10",
+      "skillPath": "skills/100x-cook/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-grind": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "1c82ad9e3aa9ab52a3427ba371b86d16379e4ffcd917eb06c32b9a7bfce17bdd",
+      "skillPath": "skills/100x-grind/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-judge": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "2f3d034e5bae7bc8d164d99bfb916a2e1fa728ac45033bd550b5ebb0867e83cb",
+      "skillPath": "skills/100x-judge/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-mockup": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "707ba1b8ef0e403d030ca9e12ff4ca5435b74c8835bf6cdf607c77b161879268",
+      "skillPath": "skills/100x-mockup/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-overnight": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "0ac9be1c5e3ec3164ec5e8da2923c4d30d4b9e9e1fee700d65c9b1f175ea165e",
+      "skillPath": "skills/100x-overnight/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-report": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "4c0cec7723b658cdbec9e821639821bc74dd4294251adefad2fefb19360aa2d4",
+      "skillPath": "skills/100x-report/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-setup": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "8e9e0ced29195f5e2a469cfbe7efa218061b7ab2b7b7ea00ed6c96aafbdf5670",
+      "skillPath": "skills/100x-setup/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-solo": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "f120c5de8c2571838fa734d1d29306626f02e583857eeb2988288b4cf3c1ebbe",
+      "skillPath": "skills/100x-solo/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-status": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "ddd8b41cd240fb9ec98570a619fe22a36bb4086f64d5d50542a15900372abb3f",
+      "skillPath": "skills/100x-status/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "100x-wrapup": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "6dfa014ff3d2af44b763b0b054dfb4a6ce67a6f4ff964c95e14eb751a887b604",
+      "skillPath": "skills/100x-wrapup/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "academy-guide": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "cc7e2ace6f4953fc564189865fb5529ba557a322826bbc73f3599d6441ce741f",
+      "skillPath": "skills/academy-guide/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
     "accessibility-engineering": {
       "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
       "computedHash": "9e7325a8fa085626e4bd459498293431cba202a064dcf6250942f49ed8ae475e",
@@ -131,6 +236,13 @@
       "computedHash": "e0c47f319f8f71290f6ef9118521060ceaa70c4a4efd27d52ad1c6990ba4f189",
       "skillPath": "skills/business-design-templates/SKILL.md",
       "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "canvas-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "1866477474e694f562261008bb6a817e53f027b6347b062fbd1e2ee2eb83f20d",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "source": "anthropics/skills",
       "sourceType": "github"
     },
     "catch-up": {
@@ -404,6 +516,13 @@
       "computedHash": "c7336f7cecb14813006225620484687e838139bc0211c4773d608c36332f56cc",
       "skillPath": "skills/form-design-encyclopedia/SKILL.md",
       "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
       "sourceType": "github"
     },
     "frontend-ui-engineering": {
@@ -728,6 +847,13 @@
       "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
+    "theme-factory": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "f426a07c06316201360be19324f2689c5bd3ab2d1669848c9383c321efa4386f",
+      "skillPath": "skills/theme-factory/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
     "typography-pairing-recipes": {
       "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
       "computedHash": "1475262b8a9a2a2a0d0b71b6caa82bb9148bf02bad37ef66b95a35b0a1a65527",
@@ -747,6 +873,13 @@
       "computedHash": "8e48f4168e89545e4ae8e392e6d50cb8f8add1dbb1d4a4b77ca54d2510776cc9",
       "skillPath": "skills/ui-research/SKILL.md",
       "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "6232af2d96dd32274d7fbbac67c3ae3f3fffc71d",
+      "computedHash": "a9c6dc802575b1c8e4e270b26a9fa4f73e4040736210bb171c38c764e86278ef",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github"
     },
     "ui-visual-design-system": {
