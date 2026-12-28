@@ -1,0 +1,113 @@
+id: lesson-1
+slug: regimes
+order: 1
+chapterSlug: mechanics
+title: لماذا لا يستمر المظلي في التسارع؟
+subtitle: النظام الانتقالي والنظام الدائم
+nextHref: /mechanics/lessons/differential-equation/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: l1-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: لماذا لا يستمر المظلي في التسارع؟
+    body: في لحظة القفز تتزايد سرعته بسرعة. بعد ثوانٍ تثبت سرعته رغم استمرار الجاذبية.
+    mascotMood: curious
+    figure: parachutist
+    ctaLabel: لنكتشف السبب
+
+  - id: l1-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: كيف تتغيّر سرعة المظلي مع الزمن؟
+    mascotMood: curious
+    figure: parachutist
+    choices:
+      - id: linear
+        label: تزيد بلا توقف
+        curve: linear
+        correct: false
+        feedback: لو بقيت محصلة القوى ثابتة لحدث ذلك، لكن مقاومة الهواء تكبر مع السرعة.
+      - id: asym
+        label: تثبت عند حد
+        curve: asym
+        correct: true
+        feedback: صحيح. تكبر مقاومة الهواء حتى تتساوى مع الثقل، فتثبت السرعة.
+      - id: down
+        label: تنقص فوراً
+        curve: down
+        correct: false
+        feedback: في البداية تكون السرعة معدومة والمقاومة صغيرة، لذلك يبدأ بالتسارع.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: l1-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: غيّر مقاومة الهواء وراقب السرعة الحدية
+    body: كلما زاد معامل الاحتكاك، انخفضت السرعة التي يثبت عندها المظلي.
+    mascotMood: think
+    figure: split-vt
+    exploreParam:
+      symbol: k
+      label: مقاومة الهواء
+      unit: kg/s
+      min: 40
+      max: 140
+      step: 5
+      initial: 80
+    ctaLabel: متابعة
+
+  - id: l1-name
+    type: name
+    eyebrow: القاعدة
+    title: للحركة نظامان متتاليان
+    body: نظام انتقالي تتغيّر فيه السرعة، ثم نظام دائم تصبح فيه السرعة ثابتة وينعدم التسارع.
+    formula: a = 0 \implies v = v_{\ell}
+    mascotMood: happy
+    figure: vt-plot
+    ctaLabel: فهمت، اختبرني
+
+  - id: l1-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ماذا يحدث للتسارع في النظام الدائم؟
+    mascotMood: think
+    figure: vt-plot
+    choices:
+      - id: zero
+        label: ينعدم ويساوي الصفر
+        correct: true
+        feedback: صحيح. ثبات السرعة يعني أن مشتقتها بالنسبة للزمن معدومة.
+      - id: g
+        label: يساوي الجاذبية
+        correct: false
+        feedback: تلك هي قيمة التسارع الابتدائي عند اللحظة صفر، قبل أن تكبر المقاومة.
+      - id: grow
+        label: يستمر في التزايد
+        correct: false
+        feedback: في النظام الدائم لا تتغيّر السرعة، فلا يمكن أن يتزايد التسارع.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: l1-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: كيف نقرأ النظامين من المنحنى؟
+    body: الجزء المنحني يمثّل النظام الانتقالي، والخط الأفقي يمثّل النظام الدائم عند السرعة الحدية.
+    formula: v_{\ell} = \frac{m\,g}{k}
+    mascotMood: happy
+    figure: vt-plot
+    workedSteps:
+      - label: نحدد بداية الاستقرار الأفقي للمنحنى.
+      - label: نقرأ قيمة السرعة الحدية من محور التراتيب.
+        tex: v_{\ell} = 12{,}5\,\mathrm{m/s}
+    ctaLabel: متابعة
+
+  - id: l1-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تميّز بين النظامين
+    body: "تذكّر دائماً: عندما تتساوى مقاومة الهواء مع الثقل ينعدم التسارع وتثبت السرعة."
+    formula: f = P \implies a = 0
+    mascotMood: happy
+    figure: split-vt
+    ctaLabel: انتقل إلى الدرس التالي

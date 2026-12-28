@@ -55,7 +55,8 @@ test.describe("Phase 0 RTL, math, theme, and accessibility", () => {
     await expect(mechanicsCard).toBeVisible()
     await expect(mechanicsCard).toHaveAttribute("data-status", "available")
     await expect(mechanicsCard).toContainText("تطور جملة ميكانيكية")
-    await expect(mechanicsCard).toContainText("60")
+    await expect(mechanicsCard).toContainText("دروس متاحة")
+    await expect(mechanicsCard).toContainText("قريباً")
 
     const loadedFonts = await page.evaluate(() =>
       [...document.fonts]

@@ -64,6 +64,20 @@ Lesson 3 uses E10's situation; the E10 exercise follows lesson 5.
 - No internal codes or build phases in the UI. Students see Arabic titles.
 - Counts shown to students are computed from published content. Unbuilt items say "قريباً".
 - Remove the `rtl-check` link from navigation (keep the page for tests, not for production).
+- Progress badge reads in Arabic order: «0 من 8» (never «8 / 0»).
+
+### Shared screen shell layout rules (approved in Stage B)
+**Lesson and exercise screens:**
+1. No page scroll. Shell is a `100dvh` grid: progress bar (`auto`), content (`1fr`, `min-height: 0`), action button (`auto`).
+2. Figures scale to the remaining height (SVG `viewBox`, `max-height: 100%`), with no fixed pixel heights. Remove large empty gaps.
+3. From `1024px` wide: two columns, max width about `1100px`. Figure on one side; question, choices and button on the other. Below `1024px`: one column.
+4. On the predict screen, all three graph choices are visible without scrolling.
+5. If a `360×640` screen cannot fit everything, only the content area scrolls and the button stays fixed. No text below `16px`.
+
+**Chapter path:**
+6. No inner scroll box (no double scrollbars).
+7. From `1024px`: arrange the nodes as a snake, 4 per row, with the current lesson and «متابعة» beside it. All 8 visible at `1366×650` and larger.
+8. On phones, keep the vertical path with normal page scroll, opened at the current node.
 
 ## Playful style
 - Audience is 17-18 years old: lively, not childish.

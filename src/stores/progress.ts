@@ -106,3 +106,67 @@ export const MASTERY_LABELS_AR: Record<MasteryLevel, string> = {
   solo: "فردي (1/2)",
   mastered: "متقَن",
 }
+
+const LESSON_KEY = "physic-bac-lessons-v1"
+
+export interface LessonProgressState {
+  /** Last visited 0-based screen index per lesson slug */
+  screenBySlug: Record<string, number>
+  /** Slugs of completed lessons */
+  completed: string[]
+}
+
+const EMPTY_LESSONS: LessonProgressState = { screenBySlug: {}, completed: [] }
+
+function safeDecodeLessons(raw: string): LessonProgressState {
+  try {
+    const parsed = JSON.parse(raw) as unknown
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      typeof (parsed as LessonProgressState).screenBySlug === "object" &&
+      Array.isArray((parsed as LessonProgressState).completed)
+    ) {
+      return parsed as LessonProgressState
+    }
+  } catch {
+    // Fallback to empty progress.
+  }
+  return { screenBySlug: {}, completed: [] }
+}
+
+export const lessonProgressStore = persistentAtom<LessonProgressState>(
+  LESSON_KEY,
+  { screenBySlug: {}, completed: [] },
+  {
+    encode: (v) => JSON.stringify(v),
+    decode: safeDecodeLessons,
+    listen: true,
+    ...(typeof window !== "undefined" ? { storage: createSafeStorage() } : {}),
+  }
+)
+
+export function useLessonProgress(): LessonProgressState {
+  return useSyncExternalStore(
+    (onStoreChange) => lessonProgressStore.listen(onStoreChange),
+    () => lessonProgressStore.get(),
+    () => EMPTY_LESSONS
+  )
+}
+
+export function saveLessonScreen(slug: string, index: number) {
+  const cur = lessonProgressStore.get()
+  lessonProgressStore.set({
+    ...cur,
+    screenBySlug: { ...cur.screenBySlug, [slug]: index },
+  })
+}
+
+export function markLessonCompleted(slug: string) {
+  const cur = lessonProgressStore.get()
+  if (cur.completed.includes(slug)) return
+  lessonProgressStore.set({
+    ...cur,
+    completed: [...cur.completed, slug],
+  })
+}

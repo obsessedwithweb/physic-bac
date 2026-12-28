@@ -1,0 +1,114 @@
+id: lesson-3
+slug: differential-equation
+order: 3
+chapterSlug: mechanics
+title: كيف نتنبأ بسرعته؟
+subtitle: القانون الثاني لنيوتن والمعادلة التفاضلية
+nextHref: /mechanics/exams/E10/
+nextLabel: ابدأ التمرين التطبيقي
+screens:
+  - id: l3-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: كيف نكتب معادلة تصف سرعة المظلي في كل لحظة؟
+    body: نأخذ حالة مظلي كتلته مئة كيلوغرام ويهمل تأثير دافعة أرخميدس.
+    mascotMood: curious
+    figure: forces
+    ctaLabel: لنبدأ بالقوى
+
+  - id: l3-predict
+    type: predict
+    eyebrow: توقّع الإشارة
+    title: عند الإسقاط على محور موجّه نحو الأسفل، ما إشارة الاحتكاك؟
+    mascotMood: curious
+    figure: forces
+    choices:
+      - id: plus
+        label: موجبة مع الثقل
+        curve: linear
+        correct: false
+        feedback: الاحتكاك يعاكس الحركة، لذلك يعاكس المحور الموجّه نحو الأسفل.
+      - id: minus
+        label: سالبة عكس المحور
+        curve: down
+        correct: true
+        feedback: صحيح. الثقل مع المحور (+P) ومقاومة الهواء عكسه (−f).
+      - id: zero
+        label: معدومة دائماً
+        curve: flat
+        correct: false
+        feedback: مقاومة الهواء حاضرة طالما يتحرّك المظلي في الهواء.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: l3-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: راقب التسارع عندما تتغيّر مقاومة الهواء
+    body: كلما زادت مقاومة الهواء انحدر المستقيم أسرع ونقصت السرعة الحدية.
+    mascotMood: think
+    figure: av-plot
+    exploreParam:
+      symbol: k
+      label: مقاومة الهواء
+      unit: kg/s
+      min: 40
+      max: 140
+      step: 5
+      initial: 80
+    ctaLabel: متابعة
+
+  - id: l3-name
+    type: name
+    eyebrow: القاعدة
+    title: المعادلة التفاضلية للسرعة
+    body: بتطبيق القانون الثاني لنيوتن ثم الإسقاط على المحور الشاقولي نحو الأسفل نحصل على المعادلة.
+    formula: \frac{dv}{dt} + \frac{k}{m}\,v = g
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: l3-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: أي عبارة تطابق شكل المعادلة عند انعدام السرعة؟
+    mascotMood: think
+    figure: av-plot
+    choices:
+      - id: a0g
+        label: التسارع الابتدائي يساوي الجاذبية
+        correct: true
+        feedback: صحيح. عند v = 0 يختفي حد الاحتكاك ويبقى dv/dt = g.
+      - id: a0z
+        label: التسارع الابتدائي يساوي الصفر
+        correct: false
+        feedback: ينعدم التسارع في النظام الدائم فقط، لا عند لحظة الانطلاق.
+      - id: a0km
+        label: التسارع الابتدائي يساوي k/m
+        correct: false
+        feedback: النسبة k/m تمثّل معامل السرعة ومقلوب ثابت الزمن.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: l3-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: خطوات الوصول إلى المعادلة
+    formula: a = -\frac{k}{m}\,v + g
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: الجملة هي المظلي مع تجهيزه في مرجع سطحي أرضي.
+      - label: محصلة القوى تساوي الثقل والاحتكاك.
+        tex: \vec{P} + \vec{f} = m\,\vec{a}
+      - label: بالإسقاط والقسمة على الكتلة نجد المعادلة.
+        tex: \frac{dv}{dt} + \frac{k}{m}\,v = g
+    ctaLabel: متابعة
+
+  - id: l3-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أنت جاهز لحل تمرين البكالوريا
+    body: أصبحت تكتب المعادلة التفاضلية وتعرف كيف تستنتج قيمة التسارع الابتدائي والسرعة الحدية.
+    formula: \frac{dv}{dt} + \frac{k}{m}\,v = g
+    mascotMood: happy
+    figure: av-plot
+    ctaLabel: ابدأ التمرين التطبيقي

@@ -1,0 +1,36 @@
+---
+import { readFileSync, readdirSync } from "node:fs"
+import { join } from "node:path"
+import { parse } from "yaml"
+
+import FocusLayout from "@/layouts/focus.astro"
+import { LessonPlayer } from "@/components/lesson/LessonPlayer"
+import { lessonSchema, type LessonData } from "@/lib/lessons"
+
+export function getStaticPaths() {
+  const dir = join(process.cwd(), "src/content/chapters/mechanics/lessons")
+  const files = readdirSync(dir).filter((f) => f.endsWith(".yaml"))
+  return files.map((file) => {
+    const raw = parse(readFileSync(join(dir, file), "utf-8"))
+    const lesson = lessonSchema.parse(raw)
+    return {
+      params: { slug: lesson.slug },
+      props: { lesson },
+    }
+  })
+}
+
+interface Props {
+  lesson: LessonData
+}
+
+const { lesson } = Astro.props
+---
+
+<FocusLayout
+  title={`${lesson.title} | فيزياء البكالوريا`}
+  description={lesson.subtitle}
+  canvasClass="bg-[#F4F7FC]"
+>
+  <LessonPlayer lesson={lesson} client:load />
+</FocusLayout>

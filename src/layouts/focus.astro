@@ -1,0 +1,29 @@
+---
+import "@/styles/global.css"
+
+interface Props {
+  title: string
+  description?: string
+  canvasClass?: string
+}
+
+const {
+  title,
+  description = "دليل تفاعلي لتحضير بكالوريا الفيزياء.",
+  canvasClass = "bg-[#F4F7FC]",
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class={`h-dvh overflow-hidden text-[#0F172A] antialiased ${canvasClass}`}>
+    <slot />
+  </body>
+</html>

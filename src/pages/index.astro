@@ -43,10 +43,10 @@ const chapters = (await getCollection("chapters")).sort(
             data-chapter={chapter.data.slug}
             data-status={chapter.data.status}
             class:list={[
-              "flex flex-col justify-between gap-5 rounded-lg border p-5",
+              "flex flex-col justify-between gap-5 rounded-2xl border p-5",
               isAvailable
-                ? "border-primary/40 bg-card text-card-foreground"
-                : "border-border bg-muted/40 text-muted-foreground",
+                ? "border-indigo-200 bg-card text-card-foreground shadow-sm"
+                : "border-border bg-muted/60 text-muted-foreground",
             ]}
           >
             <div class="flex flex-col gap-3">
@@ -91,24 +91,18 @@ const chapters = (await getCollection("chapters")).sort(
                 <dl class="grid grid-cols-3 gap-2 text-center text-xs">
                   <div class="flex flex-col items-center gap-1 rounded-md bg-muted/60 px-2 py-2">
                     <BookOpenIcon className="size-4 text-primary" aria-hidden="true" />
-                    <dd class="font-semibold text-foreground tabular-nums">
-                      {chapter.data.moduleCount}
-                    </dd>
-                    <dt class="text-muted-foreground">دروس</dt>
+                    <dd class="font-semibold text-foreground tabular-nums">2</dd>
+                    <dt class="text-muted-foreground">دروس متاحة</dt>
                   </div>
                   <div class="flex flex-col items-center gap-1 rounded-md bg-muted/60 px-2 py-2">
                     <LayersIcon className="size-4 text-primary" aria-hidden="true" />
-                    <dd class="font-semibold text-foreground tabular-nums">
-                      {chapter.data.patternCount}
-                    </dd>
-                    <dt class="text-muted-foreground">نمط سؤال</dt>
+                    <dd class="font-semibold text-foreground tabular-nums">1</dd>
+                    <dt class="text-muted-foreground">تمرين تطبيقي</dt>
                   </div>
                   <div class="flex flex-col items-center gap-1 rounded-md bg-muted/60 px-2 py-2">
                     <ClockIcon className="size-4 text-primary" aria-hidden="true" />
-                    <dd class="font-semibold text-foreground tabular-nums">
-                      {chapter.data.exerciseCount}
-                    </dd>
-                    <dt class="text-muted-foreground">تمرين</dt>
+                    <dd class="font-semibold text-foreground tabular-nums">قريباً</dd>
+                    <dt class="text-muted-foreground">بقية الدروس</dt>
                   </div>
                 </dl>
               ) : null}
@@ -116,7 +110,7 @@ const chapters = (await getCollection("chapters")).sort(
               {href ? (
                 <a
                   href={href}
-                  class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-b-4 border-[#312E81] bg-[#4338CA] px-5 text-base font-bold text-white transition-transform duration-100 active:translate-y-[2px] active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]"
                 >
                   <span>ابدأ الوحدة</span>
                   <ArrowLeftIcon className="size-4" aria-hidden="true" />
