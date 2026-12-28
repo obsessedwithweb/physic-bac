@@ -651,6 +651,13 @@
       "source": "t3dotgg/tstack",
       "sourceType": "github"
     },
+    "math-teacher": {
+      "commit": "2482c176372299c92af01f8414a67172f324e8db",
+      "computedHash": "bcd22e089c0737fd8f9a7d887e091fa49bd227e0414901db09259bf0ec23cfb1",
+      "skillPath": "skills/math-teacher/SKILL.md",
+      "source": "jamesrochabrun/skills",
+      "sourceType": "github"
+    },
     "micro-copy-intelligence": {
       "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
       "computedHash": "6e6974485aa9426a2f0e82dc005691cf28cb0ce33c6460ef2aff6397a9b06e2f",
