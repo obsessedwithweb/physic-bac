@@ -182,6 +182,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "antialgorithm": {
+      "commit": "71e13cd50228f9191d941e969ed5cb4b3f952224",
+      "computedHash": "b35b12f21f648fbbc50dda060d04d9ffcf6a23bb21eef75e2a86949614ba3515",
+      "skillPath": "SKILL.md",
+      "source": "mankidev/antialgorithm",
+      "sourceType": "github"
+    },
     "api-and-interface-design": {
       "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
       "computedHash": "c7c4f1a3e1a52426e7f6c539f170fd4e285948f179cb784c4e13ca4c10cba200",
