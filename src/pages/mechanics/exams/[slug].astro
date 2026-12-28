@@ -1,10 +1,10 @@
 ---
 import FocusLayout from "@/layouts/focus.astro"
 import { ExamRunner } from "@/components/exam/ExamRunner"
-import { WAVE_1_EXAMS, type VerticalFallExamSpec } from "@/lib/exams"
+import { ALL_VERTICAL_FALL_EXAMS, type VerticalFallExamSpec } from "@/lib/exams"
 
 export function getStaticPaths() {
-  return WAVE_1_EXAMS.filter((e) => e.slug !== "parachute").map((spec) => ({
+  return ALL_VERTICAL_FALL_EXAMS.filter((e) => e.slug !== "parachute").map((spec) => ({
     params: { slug: spec.slug },
     props: { spec },
   }))

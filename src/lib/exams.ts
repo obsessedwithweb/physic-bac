@@ -17,7 +17,7 @@ export interface VerticalFallExamSpec {
   href: string
   titleAr: string
   headerLabel: string
-  generatorId: "e10" | "e13" | "e54" | "e58"
+  generatorId: "e10" | "e13" | "e54" | "e58" | "e06" | "e14" | "e21" | "e32"
   plotKind: "av" | "vt"
   showTauTool?: boolean
   statementBodyAr: string
@@ -201,6 +201,192 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
   },
 ]
 
+export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
+  {
+    slug: "huygens-balloon",
+    href: "/mechanics/exams/huygens-balloon/",
+    titleAr: "تجربة هويغنز وسقوط البالون",
+    headerLabel: "تمرين تطبيقي · تجربة هويغنز",
+    generatorId: "e06",
+    plotKind: "vt",
+    showTauTool: true,
+    statementBodyAr: "يُدرس سقوط بالون في الهواء بنموذج احتكاك خطي وتُهمل دافعة أرخميدس.",
+    questions: [
+      {
+        id: "vlim",
+        promptAr: "عيّن بيانياً قيمة السرعة الحدية للبالون.",
+        symbolTex: "v_{\\ell}",
+        unitTex: "\\mathrm{m/s}",
+        metric: "v_lim",
+        relTol: 0.06,
+        absTolFloor: 0.15,
+        hintAr: "اقرأ السقف الأفقي لمنحنى السرعة في النظام الدائم.",
+        decimals: 2,
+      },
+      {
+        id: "tau",
+        promptAr: "عيّن بيانياً قيمة الزمن المميز للحركة.",
+        symbolTex: "\\tau",
+        unitTex: "\\mathrm{s}",
+        metric: "tau",
+        relTol: 0.08,
+        absTolFloor: 0.05,
+        hintAr: "اقرأ فاصلة تقاطع المماس عند اللحظة صفر مع خط السرعة الحدية.",
+        decimals: 2,
+      },
+      {
+        id: "k",
+        promptAr: "احسب قيمة معامل الاحتكاك الخطي.",
+        symbolTex: "k",
+        unitTex: "\\mathrm{kg/s}",
+        metric: "k",
+        relTol: 0.06,
+        absTolFloor: 0.008,
+        hintAr: "استعمل العلاقة بين الكتلة والزمن المميز في الاحتكاك الخطي.",
+        decimals: 3,
+      },
+    ],
+  },
+  {
+    slug: "webcam-fall-study",
+    href: "/mechanics/exams/webcam-fall-study/",
+    titleAr: "تجربة الكاميرا وسرعة السقوط",
+    headerLabel: "تمرين تطبيقي · دراسة سرعة السقوط",
+    generatorId: "e14",
+    plotKind: "vt",
+    showTauTool: true,
+    statementBodyAr: "سُجّلت حركة سقوط جسم صلب في الهواء باحتكاك خطي ودون دافعة أرخميدس.",
+    questions: [
+      {
+        id: "vlim",
+        promptAr: "عيّن بيانياً قيمة السرعة الحدية للجسم.",
+        symbolTex: "v_{\\ell}",
+        unitTex: "\\mathrm{m/s}",
+        metric: "v_lim",
+        relTol: 0.05,
+        absTolFloor: 0.8,
+        hintAr: "السرعة الحدية توافق المستقيم المقارب الأفقي للمنحنى.",
+        decimals: 2,
+      },
+      {
+        id: "a0",
+        promptAr: "حدّد قيمة التسارع الابتدائي عند اللحظة صفر.",
+        symbolTex: "a_0",
+        unitTex: "\\mathrm{m/s^2}",
+        metric: "a0",
+        relTol: 0.06,
+        absTolFloor: 0.5,
+        hintAr: "عند إهمال الدافعة والانطلاق من السكون يساوي التسارع الابتدائي الجاذبية الأرضية.",
+        decimals: 2,
+      },
+      {
+        id: "tau",
+        promptAr: "استنتج قيمة الزمن المميز للحركة.",
+        symbolTex: "\\tau",
+        unitTex: "\\mathrm{s}",
+        metric: "tau",
+        relTol: 0.08,
+        absTolFloor: 0.2,
+        hintAr: "اقسم السرعة الحدية على التسارع الابتدائي أو اقرأ تقاطع المماس.",
+        decimals: 2,
+      },
+    ],
+  },
+  {
+    slug: "rubber-ball-quadratic",
+    href: "/mechanics/exams/rubber-ball-quadratic/",
+    titleAr: "الكرة المطاطية والاحتكاك التربيعي",
+    headerLabel: "تمرين تطبيقي · الاحتكاك التربيعي",
+    generatorId: "e21",
+    plotKind: "vt",
+    statementBodyAr: "تسقط كرة مطاطية في الهواء باحتكاك تربيعي مع أخذ دافعة أرخميدس بعين الاعتبار.",
+    questions: [
+      {
+        id: "vlim",
+        promptAr: "عيّن بيانياً قيمة السرعة الحدية للكرة.",
+        symbolTex: "v_{\\ell}",
+        unitTex: "\\mathrm{m/s}",
+        metric: "v_lim",
+        relTol: 0.06,
+        absTolFloor: 0.4,
+        hintAr: "اقرأ السقف الأفقي لمنحنى السرعة في النظام الدائم.",
+        decimals: 2,
+      },
+      {
+        id: "Pi",
+        promptAr: "احسب قيمة دافعة أرخميدس المؤثرة على الكرة.",
+        symbolTex: "\\Pi",
+        unitTex: "\\mathrm{N}",
+        metric: "Pi",
+        relTol: 0.08,
+        absTolFloor: 0.00003,
+        hintAr: "استعمل الكتلة الحجمية للهواء وحجم الكرة والجاذبية الأرضية.",
+        decimals: 5,
+      },
+      {
+        id: "k",
+        promptAr: "احسب قيمة معامل الاحتكاك التربيعي.",
+        symbolTex: "k",
+        unitTex: "\\mathrm{kg/m}",
+        metric: "k",
+        relTol: 0.08,
+        absTolFloor: 0.00005,
+        hintAr: "في الاحتكاك التربيعي اقسم محصلة الثقل والدافعة على مربع السرعة الحدية.",
+        decimals: 5,
+      },
+    ],
+  },
+  {
+    slug: "hailstone-fall",
+    href: "/mechanics/exams/hailstone-fall/",
+    titleAr: "سقوط حبة البرد",
+    headerLabel: "تمرين تطبيقي · سقوط حبة البرد",
+    generatorId: "e32",
+    plotKind: "vt",
+    statementBodyAr: "تسقط حبة برد كروية في الهواء باحتكاك تربيعي وتُهمل دافعة أرخميدس في دراسة السرعة الحدية.",
+    questions: [
+      {
+        id: "vlim",
+        promptAr: "عيّن بيانياً قيمة السرعة الحدية لحبة البرد.",
+        symbolTex: "v_{\\ell}",
+        unitTex: "\\mathrm{m/s}",
+        metric: "v_lim",
+        relTol: 0.05,
+        absTolFloor: 1.0,
+        hintAr: "اقرأ قيمة المستقيم المقارب الأفقي لمنحنى السرعة.",
+        decimals: 1,
+      },
+      {
+        id: "k",
+        promptAr: "احسب قيمة معامل الاحتكاك التربيعي.",
+        symbolTex: "k",
+        unitTex: "\\mathrm{kg/m}",
+        metric: "k",
+        relTol: 0.08,
+        absTolFloor: 0.00003,
+        hintAr: "عند إهمال الدافعة اقسم الثقل على مربع السرعة الحدية.",
+        decimals: 5,
+      },
+      {
+        id: "a0",
+        promptAr: "حدّد قيمة التسارع الابتدائي عند اللحظة صفر.",
+        symbolTex: "a_0",
+        unitTex: "\\mathrm{m/s^2}",
+        metric: "a0",
+        relTol: 0.05,
+        absTolFloor: 0.4,
+        hintAr: "عند الانطلاق من السكون وإهمال الدافعة يساوي التسارع الابتدائي الجاذبية الأرضية.",
+        decimals: 2,
+      },
+    ],
+  },
+]
+
+export const ALL_VERTICAL_FALL_EXAMS: VerticalFallExamSpec[] = [
+  ...WAVE_1_EXAMS,
+  ...WAVE_2_EXAMS,
+]
+
 export function getExamBySlug(slug: string): VerticalFallExamSpec | undefined {
-  return WAVE_1_EXAMS.find((e) => e.slug === slug)
+  return ALL_VERTICAL_FALL_EXAMS.find((e) => e.slug === slug)
 }

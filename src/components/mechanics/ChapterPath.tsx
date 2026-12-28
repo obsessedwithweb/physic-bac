@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { DesignMascot } from "@/components/design/DesignMascot"
 import { SkipQuizDialog } from "@/components/mechanics/SkipQuizDialog"
 import { DirectionProvider } from "@/components/ui/direction"
+import { WAVE_2_EXAMS } from "@/lib/exams"
 import {
   getMechanicsCounts,
   MECHANICS_PATH_NODES,
@@ -170,6 +171,40 @@ export function ChapterPath() {
             )
           })}
         </ol>
+
+        {/* Wave 2 bonus practice exercises */}
+        <section
+          aria-labelledby="wave2-heading"
+          className="flex flex-col gap-3 rounded-2xl border border-indigo-100 bg-white p-4"
+        >
+          <h2 id="wave2-heading" className="text-lg font-bold text-[#0F172A]">
+            تمارين تطبيقية إضافية
+          </h2>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {WAVE_2_EXAMS.map((ex) => {
+              const done = progress.completedExams.includes(ex.slug)
+              return (
+                <a
+                  key={ex.slug}
+                  href={ex.href}
+                  className={cn(
+                    "flex min-h-14 items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5 text-base font-bold transition-transform active:scale-[0.98]",
+                    done
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+                      : "border-slate-200 bg-[#FAFAF9] text-[#0F172A] hover:border-[#4338CA]"
+                  )}
+                >
+                  <span className="leading-snug">{ex.titleAr}</span>
+                  {done ? (
+                    <CheckIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+                  ) : (
+                    <PlayIcon className="size-4 shrink-0 text-[#4338CA]" aria-hidden="true" />
+                  )}
+                </a>
+              )
+            })}
+          </div>
+        </section>
       </div>
 
       <SkipQuizDialog
