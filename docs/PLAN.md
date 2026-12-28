@@ -40,30 +40,29 @@ with no hint.
 | Gives another one like it | Seeded variant generator (6.7) |
 | Knows what you are weak at | Mastery map and spaced review (6.10) |
 
-**Not in version 1:** accounts, a backend, video, AI chat, leaderboards, points, streaks, confetti, sound.
+**Not in version 1:** accounts, a backend, video, AI chat, hearts or energy, leagues, leaderboards, shop or power-ups, daily-streak pressure, XP that rewards repeating easy items, sound.
+Short celebrations are allowed when a lesson or pattern is mastered (not after every tap). Respect reduced motion.
 An AI tutor can be wrong about physics with no teacher there to notice. The engine can be tested.
 
 ---
 
 ## 2. The learning loop
 
-The chapter is organised around **question patterns** (أنماط الأسئلة). Lessons exist to serve them.
+Every topic opens with a lesson before any exercise (see `docs/redesign-brief.md`, which wins on conflicts).
 
 ```
-1. توقّع   Predict   the student commits to an answer before anything moves
-2. جرّب    Explore   the lab runs; the student changes values and sees the prediction hold or fail
-3. القاعدة Name      one sentence + one formula, attached to what was just seen
-4. النمط   Recognise how the exam words this question; sort real phrasings into patterns
-5. معاً    Guided    a worked solution, one step per click, the scene updating with each step
-6. أنت     Faded     steps blank out from the last one backwards until the student does all of them
-7. امتحان  Exam      a new variant, exam layout, no hints until submitted
-8. تذكّر   Review    the pattern returns after a delay, mixed with others
+1. مشكلة   Hook      a real situation opens the question before any formula
+2. توقّع   Predict   the student commits to a guess before anything moves
+3. جرّب    Explore   the lab runs; the student changes values and sees the prediction hold or fail
+4. القاعدة Name      one sentence + one formula, attached to what was just seen
+5. تحقّق   Check     small checks with instant reason-first feedback; wrong answers never cost anything
+6. مثال    Worked    one worked example, one step at a time, scene synced
+7. أنت     Exam      an unseen variant in calm exam layout, no hints until submitted
 ```
 
-Each pattern ends with a **recipe card** (بطاقة الخطوات): the merged steps in a short copyable block. No extra
-steps for things that are obvious.
-
-Mixed practice (step 8) matters: in the exam nobody says which pattern a question is.
+Each lesson is data in `src/content/chapters/<slug>/lessons/` (Zod schema), rendered by one `LessonPlayer` (6-10 screens, one idea and one action per screen, progress saved on device). Students who already know a topic can pass a 3-question test to skip.
+Each pattern ends with a **recipe card** (بطاقة الخطوات): the merged steps in a short copyable block.
+Mixed practice returns patterns after a delay: in the exam nobody says which pattern a question is.
 
 ---
 
@@ -516,11 +515,15 @@ Where the exam expects something physics would refine, mark it: «المطلوب
 «للدقة».
 
 ### 8.4 Visual system
+- Design for **390 × 844 px** first. On every interaction screen, figure + question + choices + fixed bottom primary button fit together. One main button per screen.
+- Inside a lesson or exercise: hide site header and footer; show close, progress bar, content, primary button.
+- No internal codes (`F2`, `F9`, `E10`, `"المرحلة"`) in student-visible UI. Counts are computed from published content; unbuilt items say `"قريباً"`.
+- Remove the `rtl-check` link from production navigation (keep the route for tests).
+- Playful, lively style suited to 17-18 year olds (rounded shapes, one bright accent per module, pressed-button feel, one small original character for hooks and feedback). Exam exercises and the mock exam stay calm and look like the exam.
 - Dark and light themes from CSS variables; exam graphs stay on light paper in both.
 - One colour per force everywhere, always with a letter label too: `P` red, `R` blue, `f` orange,
   `Π` teal, `F` or `T` purple. Velocity green, acceleration magenta.
-- One accent colour for "you can touch this".
-- Motion shows cause and effect. No decorative motion.
+- Feedback within 100 ms (colour, icon, short motion, one sentence why). Respect reduced motion.
 
 ---
 
@@ -563,9 +566,17 @@ graph, patterns F2 and F9, checker, two diagnoses, variant seed, progress.
 **Done when:** a new student can watch, do faded, then solve a new variant on a phone.
 **Stop here and get the owner's approval.** Every later phase copies this shape.
 
-### Phase 2: Falling bodies (blocked by 1)
-All F patterns, force and buoyancy lab, drag lab, graph tools, Euler step lab, fall exercises.
-**Done when:** all 12 fall exercises run with new numbers and pass verification.
+### Redesign Stage A: Audit & Visual Direction (blocks Stage B)
+`git status`, 390 px audit of current screens with screenshots, standalone `/design/` page with four static screens (chapter path, lesson predict, lesson explore, exercise question) in two visual styles.
+**Done when:** owner approves a visual style on `/design/`.
+
+### Redesign Stage B: One Complete Vertical Slice (blocked by Stage A)
+`LessonPlayer`, Lessons 1 and 3 for السقوط الشاقولي, E10 exercise in the new calm exam layout (no pattern/mode tabs; collapsible statement), and the new vertical chapter path with one "continue" CTA and zero internal codes.
+**Done when:** 390 × 844 view-fit and no-internal-codes Playwright tests pass; owner tests on a phone with a student.
+
+### Phase 2 / Redesign Stage C: Falling bodies (blocked by Stage B)
+Lessons 2, 4, 5, 6 for السقوط الشاقولي (`L7–L10` interactive labs inside explore screens), all remaining F patterns, and all 12 fall exercises in the same vertical path.
+**Done when:** all 6 lessons and all 12 fall exercises run with new numbers and pass verification.
 
 ### Phase 3: Newton, planes, energy (blocked by 1)
 Frames, ForceBuilder, AxisProjector, `Plane`, chronophotography, EnergyBars, P and G patterns, plane exercises.

@@ -71,9 +71,9 @@ by touch and by keyboard, and with reduced motion. Write `docs/walkthroughs/phas
 lessons/gotchas for future agents, verification commands, and deferred items) before committing the phase.
 End each phase with a short summary: built, tested, skipped, and open questions.
 
-## Source PDFs (docs/sources/)
+## Source PDFs (docs/data/mechanic/)
 - bac-exams.pdf, theory.pdf, summary.pdf (ملخص شامل), basics.pdf (مفاهيم أساسية)
 - Read pages as images, never as extracted text:
-  pdftoppm -r 150 -f 3 -l 3 -png docs/sources/bac-exams.pdf /tmp/page
+  pdftoppm -r 150 -f 3 -l 3 -png docs/data/mechanic/bac-exams.pdf /tmp/page
 - Open only the pages the current task needs.
 - Never copy answers from them; check docs/verification.md.
