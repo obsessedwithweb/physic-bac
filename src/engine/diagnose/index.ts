@@ -79,6 +79,33 @@ export const E10_MISTAKE_RULES = {
     feedbackAr: "أهملت دافعة أرخميدس Π رغم وجودها في المعطيات. راجع مخطط القوى.",
     show: "force-Pi",
   }),
+
+  forgotBuoyancyForA0: (): MistakeRule => ({
+    id: "forgot-buoyancy-a0",
+    compute: (params) => params.g,
+    feedbackAr: "أهملت دافعة أرخميدس عند اللحظة صفر، لذلك كتبت g بدل a0 = g − Π/m.",
+    show: "force-Pi",
+  }),
+
+  forgotBuoyancyForK: (): MistakeRule => ({
+    id: "forgot-buoyancy-k",
+    compute: (params) => {
+      const d = VerticalMotion.derive(params)
+      return (params.m * params.g) / d.v_lim.value
+    },
+    feedbackAr: "نسيت طرح دافعة أرخميدس Π عند حساب k في النظام الدائم: k = (mg − Π) / vℓ.",
+    show: "force-Pi",
+  }),
+
+  readLastPointNotAsymptote: (): MistakeRule => ({
+    id: "read-last-point",
+    compute: (params) => {
+      const d = VerticalMotion.derive(params)
+      return VerticalMotion.state(2 * d.tau.value, params).v
+    },
+    feedbackAr: "قرأت نقطة قبل الاستقرار بدل المستقيم المقارب الأفقي vℓ.",
+    show: "graph-root",
+  }),
 }
 
 export function diagnoseValue(

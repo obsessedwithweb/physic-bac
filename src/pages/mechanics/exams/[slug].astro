@@ -1,0 +1,26 @@
+---
+import FocusLayout from "@/layouts/focus.astro"
+import { ExamRunner } from "@/components/exam/ExamRunner"
+import { WAVE_1_EXAMS, type VerticalFallExamSpec } from "@/lib/exams"
+
+export function getStaticPaths() {
+  return WAVE_1_EXAMS.filter((e) => e.slug !== "parachute").map((spec) => ({
+    params: { slug: spec.slug },
+    props: { spec },
+  }))
+}
+
+interface Props {
+  spec: VerticalFallExamSpec
+}
+
+const { spec } = Astro.props
+---
+
+<FocusLayout
+  title={`${spec.titleAr} | فيزياء البكالوريا`}
+  description={spec.statementBodyAr}
+  canvasClass="bg-[#FAFAF9]"
+>
+  <ExamRunner spec={spec} client:load />
+</FocusLayout>

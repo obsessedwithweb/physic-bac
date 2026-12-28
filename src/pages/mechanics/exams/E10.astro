@@ -1,12 +1,15 @@
 ---
 import FocusLayout from "@/layouts/focus.astro"
-import { E10ExamRunner } from "@/components/exam/E10ExamRunner"
+import { ExamRunner } from "@/components/exam/ExamRunner"
+import { getExamBySlug } from "@/lib/exams"
+
+const spec = getExamBySlug("parachute")!
 ---
 
 <FocusLayout
-  title="تمرين تطبيقي: السقوط الشاقولي | فيزياء البكالوريا"
+  title={`${spec.titleAr} | فيزياء البكالوريا`}
   description="تمرين تطبيقي على التسارع الابتدائي والسرعة الحدية ومعامل الاحتكاك."
   canvasClass="bg-[#FAFAF9]"
 >
-  <E10ExamRunner client:load />
+  <ExamRunner spec={spec} client:load />
 </FocusLayout>

@@ -1,0 +1,124 @@
+id: lesson-4
+slug: terminal-velocity
+order: 4
+chapterSlug: mechanics
+title: إلى أين تصل السرعة؟
+subtitle: السرعة الحدية وعلاقتها بالكتلة والاحتكاك
+nextHref: /mechanics/lessons/reading-graphs/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: l4-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: مظلي أثقل بنفس المظلة — هل يثبت عند نفس السرعة؟
+    body: تغيّر الكتلة أو معامل الاحتكاك يبدّل قيمة السقف الأفقي الذي تقترب منه السرعة.
+    mascotMood: curious
+    figure: mass-k-vt
+    ctaLabel: لنختبر الفكرة
+
+  - id: l4-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: إذا ضاعفنا الكتلة وبقي معامل الاحتكاك ثابتاً، ماذا يحدث للسرعة الحدية؟
+    mascotMood: curious
+    figure: mass-k-vt
+    choices:
+      - id: double
+        label: تتضاعف قيمتها
+        curve: linear
+        correct: true
+        feedback: صحيح. كلما زاد الثقل احتاج الجسم إلى سرعة أكبر حتى يتساوى معه الاحتكاك.
+      - id: same
+        label: تبقى ثابتة
+        curve: flat
+        correct: false
+        feedback: الثقل الأكبر لا يُوازَن عند نفس السرعة لأن معامل الاحتكاك لم يتغيّر.
+      - id: half
+        label: تنقص إلى النصف
+        curve: down
+        correct: false
+        feedback: نقصان السرعة الحدية يحدث عند زيادة معامل الاحتكاك لا عند زيادة الكتلة.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: l4-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: غيّر الكتلة ومعامل الاحتكاك وراقب السرعة الحدية
+    body: المنحنى المتقطع يمثّل الحالة المرجعية لتقارن معها فوراً.
+    mascotMood: think
+    figure: mass-k-vt
+    exploreControls:
+      - kind: slider
+        key: m
+        symbol: m
+        label: الكتلة
+        unit: kg
+        min: 50
+        max: 150
+        step: 10
+        initial: 100
+      - kind: slider
+        key: k
+        symbol: k
+        label: معامل الاحتكاك
+        unit: kg/s
+        min: 40
+        max: 140
+        step: 5
+        initial: 80
+    ctaLabel: متابعة
+
+  - id: l4-name
+    type: name
+    eyebrow: القاعدة
+    title: عبارة السرعة الحدية
+    body: في النظام الدائم ينعدم التسارع وتصل السرعة إلى قيمتها القصوى الثابتة.
+    formula: v_{\ell} = \frac{m\,g - \Pi}{k}
+    mascotMood: happy
+    figure: mass-k-vt
+    ctaLabel: فهمت، اختبرني
+
+  - id: l4-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ماذا يحدث للسرعة الحدية إذا زاد معامل الاحتكاك؟
+    mascotMood: think
+    figure: mass-k-vt
+    choices:
+      - id: inc
+        label: تزداد السرعة الحدية
+        correct: false
+        feedback: المعامل موجود في المقام، فزيادته تجعل المقاومة أشد عند نفس السرعة.
+      - id: dec
+        label: تنخفض السرعة الحدية
+        correct: true
+        feedback: صحيح. كلما زادت مقاومة الهواء استقر المظلي عند سرعة أصغر.
+      - id: const
+        label: لا تتغيّر أبداً
+        correct: false
+        feedback: تتغيّر السرعة الحدية عكسياً مع معامل الاحتكاك.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: l4-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: اشتقاق السرعة الحدية من المعادلة
+    formula: v_{\ell} = \frac{m\,g}{k}
+    mascotMood: happy
+    figure: mass-k-vt
+    workedSteps:
+      - label: "في النظام الدائم نضع التسارع معدوماً."
+        tex: \frac{dv}{dt} = 0
+      - label: "نعزل السرعة الحدية من المعادلة التفاضلية."
+        tex: \frac{k}{m}\,v_{\ell} = g \implies v_{\ell} = \frac{m\,g}{k}
+    ctaLabel: متابعة
+
+  - id: l4-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تربط الكتلة والاحتكاك بالسرعة الحدية
+    body: "في الدرس التالي ستستخرج هذه القيم مباشرة من منحنى السرعة."
+    formula: v_{\ell} = \frac{m\,g}{k}
+    mascotMood: happy
+    figure: vt-plot
+    ctaLabel: انتقل إلى الدرس التالي

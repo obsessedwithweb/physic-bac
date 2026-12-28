@@ -1,0 +1,122 @@
+id: lesson-5
+slug: reading-graphs
+order: 5
+chapterSlug: mechanics
+title: كيف نقرأ ذلك من بيان؟
+subtitle: المماس عند المبدأ والسرعة الحدية والزمن المميز
+nextHref: /mechanics/exams/E10/
+nextLabel: ابدأ تمرين المظلي
+screens:
+  - id: l5-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: أمامك منحنى السرعة فقط — كيف نجد الثوابت؟
+    body: يكفي رسم مستقيمين مساعدين على البيان لقراءة التسارع الابتدائي والسرعة الحدية والزمن المميز.
+    mascotMood: curious
+    figure: graph-workshop
+    ctaLabel: لنبدأ بالقراءة
+
+  - id: l5-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: أين نقرأ التسارع الابتدائي على منحنى السرعة بدلالة الزمن؟
+    mascotMood: curious
+    figure: graph-workshop
+    choices:
+      - id: slope
+        label: ميل المماس عند اللحظة صفر
+        curve: linear
+        correct: true
+        feedback: صحيح. التسارع هو مشتق السرعة بالنسبة للزمن، ويمثله ميل المماس عند المبدأ.
+      - id: asym
+        label: السقف الأفقي للمنحنى
+        curve: asym
+        correct: false
+        feedback: السقف الأفقي يعطي السرعة الحدية، وليس التسارع الابتدائي.
+      - id: flat
+        label: آخر نقطة في الجدول
+        curve: flat
+        correct: false
+        feedback: عند النهاية يؤول التسارع إلى الصفر بينما التسارع الابتدائي يكون أعظمياً.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: l5-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: فعّل الأدوات وشاهد أين يتقاطع المماس مع المقارب
+    body: نقطة تقاطع المماس عند المبدأ مع خط السرعة الحدية تحدد الزمن المميز على محور الزمن.
+    mascotMood: think
+    figure: graph-workshop
+    exploreControls:
+      - kind: toggle
+        key: tangent
+        labelOn: "المماس: ظاهر"
+        labelOff: "المماس: مخفي"
+        initial: true
+      - kind: toggle
+        key: asymptote
+        labelOn: "المقارب: ظاهر"
+        labelOff: "المقارب: مخفي"
+        initial: true
+      - kind: toggle
+        key: tau
+        labelOn: "الزمن المميز: ظاهر"
+        labelOff: "الزمن المميز: مخفي"
+        initial: true
+    ctaLabel: متابعة
+
+  - id: l5-name
+    type: name
+    eyebrow: القاعدة
+    title: ثلاث قراءات أساسية من البيان
+    body: نقرأ السرعة الحدية من المقارب، والتسارع من ميل المماس، والزمن المميز من نقطة تقاطعهما.
+    formula: \tau = \frac{m}{k}
+    mascotMood: happy
+    figure: graph-workshop
+    ctaLabel: فهمت، اختبرني
+
+  - id: l5-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: عند أي فاصلة يقطع المماس الابتدائي خط السرعة الحدية؟
+    mascotMood: think
+    figure: graph-workshop
+    choices:
+      - id: tau
+        label: عند الزمن المميز
+        correct: true
+        feedback: صحيح. إسقاط نقطة التقاطع على محور الزمن يعطي قيمة الزمن المميز.
+      - id: zero
+        label: عند اللحظة صفر
+        correct: false
+        feedback: عند اللحظة صفر تبدأ السرعة من المبدأ وتكون بعيدة عن خط السرعة الحدية.
+      - id: five-tau
+        label: عند خمسة أضعاف الزمن المميز
+        correct: false
+        feedback: خمسة أضعاف الزمن المميز تمثّل بداية النظام الدائم تقريباً، لا تقاطع المماس.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: l5-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: استخراج معامل الاحتكاك من الزمن المميز
+    formula: k = \frac{m}{\tau}
+    mascotMood: happy
+    figure: graph-workshop
+    workedSteps:
+      - label: "نرسم المماس عند المبدأ والخط المقارب الأفقي."
+      - label: "نقرأ الزمن المميز من محور الفواصل."
+        tex: \tau = 1{,}25\,\mathrm{s}
+      - label: "نحسب معامل الاحتكاك في الحالة الخطية."
+        tex: k = \frac{m}{\tau} = 80\,\mathrm{kg/s}
+    ctaLabel: متابعة
+
+  - id: l5-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أنت جاهز لحل تمرين المظلي
+    body: "طبّق الآن قراءة البيان واستخراج الثوابت على تمرين بكالوريا كامل."
+    formula: a_0 = \frac{v_{\ell}}{\tau}
+    mascotMood: happy
+    figure: av-plot
+    ctaLabel: ابدأ تمرين المظلي

@@ -1,0 +1,115 @@
+id: lesson-2
+slug: forces-buoyancy
+order: 2
+chapterSlug: mechanics
+title: ما الذي يشدّه وما الذي يقاومه؟
+subtitle: الثقل ودافعة أرخميدس وقوة الاحتكاك
+nextHref: /mechanics/lessons/differential-equation/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: l2-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: ما الذي يشدّ الكرة للأسفل وما الذي يدفعها للأعلى؟
+    body: عندما تغمر كرة في سائل تبدو أخف من الهواء، رغم أن كتلتها لم تتغيّر.
+    mascotMood: curious
+    figure: buoyancy-sphere
+    ctaLabel: لنكتشف السبب
+
+  - id: l2-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: أي القوى تؤثر على الكرة عند لحظة تركها من السكون؟
+    mascotMood: curious
+    figure: buoyancy-sphere
+    choices:
+      - id: p-only
+        label: الثقل فقط
+        correct: false
+        feedback: دافعة أرخميدس تؤثر على الجسم المغمور حتى قبل أن يتحرّك.
+      - id: p-and-pi
+        label: الثقل ودافعة أرخميدس فقط
+        correct: true
+        feedback: صحيح. عند السكون تكون السرعة معدومة فلا توجد قوة احتكاك بعد.
+      - id: all-three
+        label: الثقل والدافعة والاحتكاك
+        correct: false
+        feedback: قوة الاحتكاك تتناسب مع السرعة، وتنعدم عند اللحظة صفر.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: l2-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: اسحب نسبة الغمر وشاهد نمو دافعة أرخميدس
+    body: كلما زاد الجزء المغمور من الكرة، زاد حجم المائع المزاح وكبر شعاع الدافعة.
+    mascotMood: think
+    figure: buoyancy-sphere
+    exploreControls:
+      - kind: slider
+        key: submersion
+        symbol: ""
+        label: نسبة الغمر
+        unit: "%"
+        min: 0
+        max: 1
+        step: 0.05
+        initial: 0.7
+      - kind: toggle
+        key: buoyancy
+        labelOn: "الدافعة: مفعّلة"
+        labelOff: "الدافعة: مهملة"
+        initial: true
+    ctaLabel: متابعة
+
+  - id: l2-name
+    type: name
+    eyebrow: القاعدة
+    title: ثلاث قوى أثناء السقوط الشاقولي
+    body: الثقل يتجه للأسفل، دافعة أرخميدس للأعلى دائماً، وقوة الاحتكاك تعاكس شعاع السرعة.
+    formula: \Pi = \rho_f \, V \, g
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: l2-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: لماذا لا نرسم شعاع الاحتكاك عند لحظة الانطلاق من السكون؟
+    mascotMood: think
+    figure: forces
+    choices:
+      - id: v-zero
+        label: لأن السرعة معدومة عند الانطلاق
+        correct: true
+        feedback: صحيح. عند السكون يكون v = 0، فتكون قوة الاحتكاك f = 0.
+      - id: p-small
+        label: لأن الثقل أصغر من الدافعة
+        correct: false
+        feedback: العلاقة بين الثقل والدافعة لا تلغي الاحتكاك؛ سبب انعدامه هو انعدام السرعة.
+      - id: air-none
+        label: لأن الهواء ينعدم عند البداية
+        correct: false
+        feedback: الهواء موجود طوال السقوط، لكن مقاومته لا تظهر إلا بعد بدء الحركة.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: l2-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: تمثيل القوى في لحظتين
+    formula: \vec{P} + \vec{\Pi} + \vec{f} = m\,\vec{a}
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: "عند اللحظة صفر من السكون: نرسم الثقل والدافعة فقط."
+      - label: "أثناء السقوط: نضيف الاحتكاك عكس جهة الحركة نحو الأعلى."
+    ctaLabel: متابعة
+
+  - id: l2-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تمثّل القوى في كل لحظة
+    body: "تذكّر: الدافعة حاضرة في كل لحظة غمر، والاحتكاك يظهر فقط عندما يتحرّك الجسم."
+    formula: P > \Pi \implies a_0 > 0
+    mascotMood: happy
+    figure: buoyancy-sphere
+    ctaLabel: انتقل إلى الدرس التالي

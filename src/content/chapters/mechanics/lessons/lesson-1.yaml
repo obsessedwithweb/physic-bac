@@ -4,7 +4,7 @@ order: 1
 chapterSlug: mechanics
 title: لماذا لا يستمر المظلي في التسارع؟
 subtitle: النظام الانتقالي والنظام الدائم
-nextHref: /mechanics/lessons/differential-equation/
+nextHref: /mechanics/lessons/forces-buoyancy/
 nextLabel: انتقل إلى الدرس التالي
 screens:
   - id: l1-hook

@@ -4,10 +4,12 @@ import { ArrowLeftIcon, ClockIcon, LayersIcon, BookOpenIcon } from "lucide-react
 
 import Layout from "@/layouts/main.astro"
 import { Badge } from "@/components/ui/badge"
+import { getMechanicsCounts } from "@/lib/mechanics-path"
 
 const chapters = (await getCollection("chapters")).sort(
   (a, b) => a.data.order - b.data.order
 )
+const mechanicsCounts = getMechanicsCounts()
 ---
 
 <Layout
@@ -91,18 +93,18 @@ const chapters = (await getCollection("chapters")).sort(
                 <dl class="grid grid-cols-3 gap-2 text-center text-xs">
                   <div class="flex flex-col items-center gap-1 rounded-md bg-muted/60 px-2 py-2">
                     <BookOpenIcon className="size-4 text-primary" aria-hidden="true" />
-                    <dd class="font-semibold text-foreground tabular-nums">2</dd>
-                    <dt class="text-muted-foreground">دروس متاحة</dt>
+                    <dd class="font-semibold text-foreground tabular-nums">{mechanicsCounts.lessonCount}</dd>
+                    <dt class="text-muted-foreground">دروس تفاعلية</dt>
                   </div>
                   <div class="flex flex-col items-center gap-1 rounded-md bg-muted/60 px-2 py-2">
                     <LayersIcon className="size-4 text-primary" aria-hidden="true" />
-                    <dd class="font-semibold text-foreground tabular-nums">1</dd>
-                    <dt class="text-muted-foreground">تمرين تطبيقي</dt>
+                    <dd class="font-semibold text-foreground tabular-nums">{mechanicsCounts.examCount}</dd>
+                    <dt class="text-muted-foreground">تمارين تطبيقية</dt>
                   </div>
                   <div class="flex flex-col items-center gap-1 rounded-md bg-muted/60 px-2 py-2">
                     <ClockIcon className="size-4 text-primary" aria-hidden="true" />
                     <dd class="font-semibold text-foreground tabular-nums">قريباً</dd>
-                    <dt class="text-muted-foreground">بقية الدروس</dt>
+                    <dt class="text-muted-foreground">بقية الوحدات</dt>
                   </div>
                 </dl>
               ) : null}

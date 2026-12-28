@@ -114,9 +114,11 @@ export interface LessonProgressState {
   screenBySlug: Record<string, number>
   /** Slugs of completed lessons */
   completed: string[]
+  /** Slugs of completed exam exercises */
+  completedExams: string[]
 }
 
-const EMPTY_LESSONS: LessonProgressState = { screenBySlug: {}, completed: [] }
+const EMPTY_LESSONS: LessonProgressState = { screenBySlug: {}, completed: [], completedExams: [] }
 
 function safeDecodeLessons(raw: string): LessonProgressState {
   try {
@@ -127,17 +129,22 @@ function safeDecodeLessons(raw: string): LessonProgressState {
       typeof (parsed as LessonProgressState).screenBySlug === "object" &&
       Array.isArray((parsed as LessonProgressState).completed)
     ) {
-      return parsed as LessonProgressState
+      const p = parsed as Partial<LessonProgressState>
+      return {
+        screenBySlug: p.screenBySlug ?? {},
+        completed: p.completed ?? [],
+        completedExams: Array.isArray(p.completedExams) ? p.completedExams : [],
+      }
     }
   } catch {
     // Fallback to empty progress.
   }
-  return { screenBySlug: {}, completed: [] }
+  return { screenBySlug: {}, completed: [], completedExams: [] }
 }
 
 export const lessonProgressStore = persistentAtom<LessonProgressState>(
   LESSON_KEY,
-  { screenBySlug: {}, completed: [] },
+  { screenBySlug: {}, completed: [], completedExams: [] },
   {
     encode: (v) => JSON.stringify(v),
     decode: safeDecodeLessons,
@@ -168,5 +175,14 @@ export function markLessonCompleted(slug: string) {
   lessonProgressStore.set({
     ...cur,
     completed: [...cur.completed, slug],
+  })
+}
+
+export function markExamCompleted(slug: string) {
+  const cur = lessonProgressStore.get()
+  if (cur.completedExams.includes(slug)) return
+  lessonProgressStore.set({
+    ...cur,
+    completedExams: [...cur.completedExams, slug],
   })
 }

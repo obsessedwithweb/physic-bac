@@ -1,0 +1,113 @@
+id: lesson-6
+slug: free-fall
+order: 6
+chapterSlug: mechanics
+title: وماذا لو أزلنا الهواء؟
+subtitle: السقوط الحر ومقارنته بالسقوط الحقيقي
+nextHref: /mechanics/exams/falling-body-air/
+nextLabel: انتقل إلى تمرين السقوط
+screens:
+  - id: l6-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: ماذا يحدث لمنحنى السرعة لو أفرغنا الوسط من الهواء؟
+    body: عند غياب الاحتكاك ودافعة أرخميدس يصبح الثقل هو القوة الوحيدة المؤثرة على الجسم.
+    mascotMood: curious
+    figure: vacuum-compare
+    ctaLabel: لنقارن الحالتين
+
+  - id: l6-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: كيف يبدو منحنى السرعة بدلالة الزمن في الفراغ؟
+    mascotMood: curious
+    figure: vacuum-compare
+    choices:
+      - id: linear
+        label: مستقيم يزداد بانتظام
+        curve: linear
+        correct: true
+        feedback: صحيح. التسارع ثابت ويساوي الجاذبية، فتزداد السرعة خطياً دون حد.
+      - id: asym
+        label: منحنى يثبت عند حد
+        curve: asym
+        correct: false
+        feedback: الثبات عند حد يحدث بسبب مقاومة الهواء، وهي منعدمة في الفراغ.
+      - id: down
+        label: منحنى متناقص
+        curve: down
+        correct: false
+        feedback: الجسم يسقط نحو الأسفل بتسارع ثابت موجب في اتجاه الحركة.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: l6-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: بدّل بين الهواء والفراغ وقارن المنحنيين
+    body: الخط المستقيم في الفراغ له ميل ثابت يساوي قيمة الجاذبية الأرضية.
+    mascotMood: think
+    figure: vacuum-compare
+    exploreControls:
+      - kind: toggle
+        key: vacuum
+        labelOn: "الوسط: فراغ (سقوط حر)"
+        labelOff: "الوسط: هواء (باحتكاك)"
+        initial: true
+    ctaLabel: متابعة
+
+  - id: l6-name
+    type: name
+    eyebrow: القاعدة
+    title: معادلات السقوط الحر دون سرعة ابتدائية
+    body: الحركة مستقيمة متسارعة بانتظام، وتسارعها يساوي الجاذبية الأرضية في كل لحظة.
+    formula: v(t) = g\,t
+    mascotMood: happy
+    figure: vacuum-compare
+    ctaLabel: فهمت، اختبرني
+
+  - id: l6-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: في السقوط الحر، كيف تتغيّر قيمة التسارع أثناء النزول؟
+    mascotMood: think
+    figure: vacuum-compare
+    choices:
+      - id: const-g
+        label: تبقى ثابتة وتساوي الجاذبية
+        correct: true
+        feedback: صحيح. القوة الوحيدة هي الثقل الثابت، إذن التسارع ثابت ومساوٍ للجاذبية.
+      - id: dec-zero
+        label: تتناقص نحو الصفر
+        correct: false
+        feedback: التناقص نحو الصفر يميّز السقوط الحقيقي في الهواء بسبب تزايد الاحتكاك.
+      - id: inc
+        label: تزداد مع الزمن
+        correct: false
+        feedback: السرعة هي التي تزداد مع الزمن، أما التسارع فيبقى ثابتاً.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: l6-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: استخراج المعادلتين الزمنيتين
+    formula: z(t) = \frac{1}{2}\,g\,t^2
+    mascotMood: happy
+    figure: vacuum-compare
+    workedSteps:
+      - label: "نكتب عبارة التسارع من القانون الثاني لنيوتن."
+        tex: a = g
+      - label: "نكامل مرة أولى لنجد السرعة."
+        tex: v(t) = g\,t
+      - label: "نكامل مرة ثانية لنجد الفاصلة."
+        tex: z(t) = \frac{1}{2}\,g\,t^2
+    ctaLabel: متابعة
+
+  - id: l6-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تميّز السقوط الحقيقي من السقوط الحر
+    body: "حان وقت التطبيق على تمارين بكالوريا متنوّعة."
+    formula: a = g
+    mascotMood: happy
+    figure: vacuum-compare
+    ctaLabel: انتقل إلى تمرين السقوط

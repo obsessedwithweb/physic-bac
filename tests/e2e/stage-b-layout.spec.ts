@@ -36,7 +36,7 @@ for (const vp of VIEWPORTS) {
       await page.goto("/mechanics/")
       await page.evaluate(() => document.fonts.ready)
       await assertNoForbiddenText(page, `/mechanics/ @ ${vp.name}`)
-      await expect(page.getByTestId("path-progress-badge")).toHaveText("0 من 8")
+      await expect(page.getByTestId("path-progress-badge")).toHaveText("0 من 10")
 
       if (vp.width >= 1024) {
         const snake = page.getByTestId("chapter-path-snake")

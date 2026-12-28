@@ -4,8 +4,12 @@ import { useEffect, useMemo, useState } from "react"
 import { DesignMascot } from "@/components/design/DesignMascot"
 import {
   AVPlotSvg,
+  BuoyancySphereSvg,
+  GraphWorkshopSvg,
+  MassAndKExploreSvg,
   MiniCurveSvg,
   ParachutistSvg,
+  VacuumCompareSvg,
   VTPlotSvg,
 } from "@/components/lesson/LessonFigures"
 import { Formula } from "@/components/primitives/Formula"
@@ -25,33 +29,58 @@ interface LessonPlayerProps {
   lesson: LessonData
 }
 
-function renderFigure(screen: LessonScreen, dragK: number) {
+interface ExploreState {
+  k: number
+  m: number
+  submersion: number
+  vacuum: boolean
+  tangent: boolean
+  asymptote: boolean
+  tau: boolean
+  buoyancy: boolean
+}
+
+function renderFigure(screen: LessonScreen, st: ExploreState) {
   switch (screen.figure) {
     case "parachutist":
     case "forces":
       return (
         <ParachutistSvg
           pLen={48}
-          fLen={Math.min(48, Math.max(18, Math.round((dragK / 120) * 44)))}
-          showF={true}
+          fLen={Math.min(48, Math.max(18, Math.round((st.k / 120) * 44)))}
+          showF={!st.vacuum}
         />
       )
     case "vt-plot":
-      return <VTPlotSvg k={dragK} />
+      return <VTPlotSvg k={st.k} />
     case "av-plot":
-      return <AVPlotSvg k={dragK} />
+      return <AVPlotSvg k={st.k} />
+    case "buoyancy-sphere":
+      return <BuoyancySphereSvg submersion={st.submersion} showBuoyancy={st.buoyancy} />
+    case "mass-k-vt":
+      return <MassAndKExploreSvg m={st.m} k={st.k} />
+    case "graph-workshop":
+      return (
+        <GraphWorkshopSvg
+          showTangent={st.tangent}
+          showAsymptote={st.asymptote}
+          showTau={st.tau}
+        />
+      )
+    case "vacuum-compare":
+      return <VacuumCompareSvg vacuum={st.vacuum} />
     case "split-vt":
       return (
         <div className="grid h-full max-h-full w-full grid-cols-12 items-center gap-2">
           <div className="col-span-5 flex h-full max-h-full min-h-0 items-center justify-center">
             <ParachutistSvg
               pLen={46}
-              fLen={Math.min(46, Math.max(14, Math.round((dragK / 120) * 46)))}
+              fLen={Math.min(46, Math.max(14, Math.round((st.k / 120) * 46)))}
               showF={true}
             />
           </div>
           <div className="col-span-7 flex h-full max-h-full min-h-0 items-center justify-center">
-            <VTPlotSvg k={dragK} />
+            <VTPlotSvg k={st.k} />
           </div>
         </div>
       )
@@ -66,14 +95,23 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
   )
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [checked, setChecked] = useState<boolean>(false)
-  const [dragK, setDragK] = useState<number>(80)
+  const [explore, setExplore] = useState<ExploreState>({
+    k: 80,
+    m: 100,
+    submersion: 0.7,
+    vacuum: false,
+    tangent: true,
+    asymptote: true,
+    tau: true,
+    buoyancy: true,
+  })
 
   const screen = lesson.screens[index]
   const isLast = index === lesson.screens.length - 1
   const e10 = useMemo(() => generateE10(0), [])
   const exploreDerived = useMemo(
-    () => VerticalMotion.derive({ ...e10.params, k: dragK }),
-    [e10.params, dragK]
+    () => VerticalMotion.derive({ ...e10.params, m: explore.m, k: explore.k }),
+    [e10.params, explore.m, explore.k]
   )
 
   useEffect(() => {
@@ -127,7 +165,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       closeHref="/mechanics/"
       step={index + 1}
       totalSteps={lesson.screens.length}
-      figure={renderFigure(screen, dragK)}
+      figure={renderFigure(screen, explore)}
       action={
         <button
           type="button"
@@ -203,8 +241,86 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </div>
       )}
 
-      {/* Explore slider */}
-      {screen.type === "explore" && screen.exploreParam && (
+      {/* Explore multi-control (sliders + toggles) */}
+      {screen.type === "explore" && screen.exploreControls && screen.exploreControls.length > 0 && (
+        <div
+          data-testid="screen-choices"
+          className="flex flex-col gap-2.5 rounded-2xl border border-indigo-100 bg-white p-3.5"
+        >
+          {screen.exploreControls.map((ctrl) =>
+            ctrl.kind === "slider" ? (
+              <div key={ctrl.key} className="flex flex-col gap-1">
+                <div className="flex items-center justify-between gap-2 text-base">
+                  <label
+                    htmlFor={`explore-${ctrl.key}`}
+                    className="inline-flex items-center gap-2 font-bold text-[#0F172A]"
+                  >
+                    <SlidersHorizontalIcon className="size-4" aria-hidden="true" />
+                    <span>{ctrl.label}</span>
+                    {ctrl.symbol && <Formula tex={ctrl.symbol} />}
+                  </label>
+                  <span dir="ltr" className="font-bold text-[#4338CA] tabular-nums">
+                    {ctrl.key === "submersion"
+                      ? `${Math.round(explore.submersion * 100)}%`
+                      : `${formatNumber(explore[ctrl.key])} ${ctrl.unit}`}
+                  </span>
+                </div>
+                <input
+                  id={`explore-${ctrl.key}`}
+                  type="range"
+                  min={ctrl.min}
+                  max={ctrl.max}
+                  step={ctrl.step}
+                  value={explore[ctrl.key]}
+                  onChange={(e) => {
+                    const val = Number(e.target.value)
+                    setExplore((prev) => ({ ...prev, [ctrl.key]: val }))
+                  }}
+                  className="h-9 w-full accent-[#4338CA]"
+                />
+              </div>
+            ) : null
+          )}
+          {screen.exploreControls.some((c) => c.kind === "toggle") && (
+            <div className="flex flex-wrap gap-2">
+              {screen.exploreControls
+                .filter((c) => c.kind === "toggle")
+                .map((ctrl) => {
+                  const active = explore[ctrl.key]
+                  return (
+                    <button
+                      key={ctrl.key}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() =>
+                        setExplore((prev) => ({ ...prev, [ctrl.key]: !prev[ctrl.key] }))
+                      }
+                      className={cn(
+                        "min-h-11 flex-1 rounded-xl border-2 px-3 text-base font-bold transition-transform duration-100 active:scale-[0.98]",
+                        active
+                          ? "border-[#4338CA] bg-indigo-50 text-[#312E81]"
+                          : "border-slate-200 bg-white text-[#475569]"
+                      )}
+                    >
+                      {active ? ctrl.labelOn : ctrl.labelOff}
+                    </button>
+                  )
+                })}
+            </div>
+          )}
+          {screen.figure === "mass-k-vt" && (
+            <p className="rounded-lg bg-slate-100 px-3 py-2 text-base leading-relaxed text-[#0F172A]">
+              السرعة الحدية:{" "}
+              <Formula
+                tex={`v_{\\ell} = ${formatNumber(exploreDerived.v_lim.value)}\\,\\mathrm{m/s}`}
+              />
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Legacy single explore slider (Lessons 1 & 3) */}
+      {screen.type === "explore" && !screen.exploreControls?.length && screen.exploreParam && (
         <div
           data-testid="screen-choices"
           className="flex flex-col gap-2 rounded-2xl border border-indigo-100 bg-white p-3.5"
@@ -219,7 +335,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
               <Formula tex={screen.exploreParam.symbol} />
             </label>
             <span dir="ltr" className="font-bold text-[#4338CA] tabular-nums">
-              {formatNumber(dragK)} {screen.exploreParam.unit}
+              {formatNumber(explore.k)} {screen.exploreParam.unit}
             </span>
           </div>
           <input
@@ -228,8 +344,8 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
             min={screen.exploreParam.min}
             max={screen.exploreParam.max}
             step={screen.exploreParam.step}
-            value={dragK}
-            onChange={(e) => setDragK(Number(e.target.value))}
+            value={explore.k}
+            onChange={(e) => setExplore((prev) => ({ ...prev, k: Number(e.target.value) }))}
             className="h-10 w-full accent-[#4338CA]"
           />
           <p className="rounded-lg bg-slate-100 px-3 py-2 text-base leading-relaxed text-[#0F172A]">

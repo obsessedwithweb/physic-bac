@@ -4,8 +4,8 @@ order: 3
 chapterSlug: mechanics
 title: كيف نتنبأ بسرعته؟
 subtitle: القانون الثاني لنيوتن والمعادلة التفاضلية
-nextHref: /mechanics/exams/E10/
-nextLabel: ابدأ التمرين التطبيقي
+nextHref: /mechanics/lessons/terminal-velocity/
+nextLabel: انتقل إلى الدرس التالي
 screens:
   - id: l3-hook
     type: hook
