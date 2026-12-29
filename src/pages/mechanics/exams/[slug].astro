@@ -1,26 +1,41 @@
 ---
 import FocusLayout from "@/layouts/focus.astro"
 import { ExamRunner } from "@/components/exam/ExamRunner"
+import { PlaneExamRunner } from "@/components/exam/PlaneExamRunner"
 import { ALL_VERTICAL_FALL_EXAMS, type VerticalFallExamSpec } from "@/lib/exams"
+import { PLANE_EXAMS, type PlaneExamSpec } from "@/lib/plane-exams"
 
 export function getStaticPaths() {
-  return ALL_VERTICAL_FALL_EXAMS.filter((e) => e.slug !== "parachute").map((spec) => ({
+  const fallPaths = ALL_VERTICAL_FALL_EXAMS.filter((e) => e.slug !== "parachute").map((spec) => ({
     params: { slug: spec.slug },
-    props: { spec },
+    props: { kind: "fall" as const, fallSpec: spec },
   }))
+  const planePaths = PLANE_EXAMS.map((spec) => ({
+    params: { slug: spec.slug },
+    props: { kind: "plane" as const, planeSpec: spec },
+  }))
+  return [...fallPaths, ...planePaths]
 }
 
 interface Props {
-  spec: VerticalFallExamSpec
+  kind: "fall" | "plane"
+  fallSpec?: VerticalFallExamSpec
+  planeSpec?: PlaneExamSpec
 }
 
-const { spec } = Astro.props
+const { kind, fallSpec, planeSpec } = Astro.props
+const title = kind === "plane" ? planeSpec!.titleAr : fallSpec!.titleAr
+const desc = kind === "plane" ? planeSpec!.statementBodyAr : fallSpec!.statementBodyAr
 ---
 
 <FocusLayout
-  title={`${spec.titleAr} | فيزياء البكالوريا`}
-  description={spec.statementBodyAr}
+  title={`${title} | فيزياء البكالوريا`}
+  description={desc}
   canvasClass="bg-[#FAFAF9]"
 >
-  <ExamRunner spec={spec} client:load />
+  {kind === "plane" ? (
+    <PlaneExamRunner spec={planeSpec!} client:load />
+  ) : (
+    <ExamRunner spec={fallSpec!} client:load />
+  )}
 </FocusLayout>

@@ -4,8 +4,10 @@ import {
   ChevronUpIcon,
   RefreshCwIcon,
 } from "lucide-react"
-import { useMemo, useRef, useState } from "react"
+import { useMemo, useState } from "react"
 
+import { MECHANICS_KEYPAD_CONFIG } from "@/components/inputs/keypad-config"
+import { KeypadDisplayField, MathKeypad } from "@/components/inputs/MathKeypad"
 import { AVPlotSvg, GraphWorkshopSvg } from "@/components/lesson/LessonFigures"
 import { HintLadder } from "@/components/pattern/HintLadder"
 import { Formula } from "@/components/primitives/Formula"
@@ -143,7 +145,7 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
   const [feedback, setFeedback] = useState<string>("")
   const [finished, setFinished] = useState<boolean>(false)
   const [revealedHints, setRevealedHints] = useState<number>(0)
-  const inputRef = useRef<HTMLInputElement | null>(null)
+  const [keypadOpen, setKeypadOpen] = useState<boolean>(false)
 
   const variant = useMemo(() => generateBySpec(spec.generatorId, seed), [spec.generatorId, seed])
   const derived = useMemo(() => VerticalMotion.derive(variant.params), [variant.params])
@@ -165,40 +167,6 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
   }, [q.metric, derived, variant.params.k])
 
   const tolerance = Math.max(q.absTolFloor, Math.abs(expected) * q.relTol)
-
-  // Input helpers must never read `expected` (Fix 0A: zero answer leak).
-  function focusInputAtEnd() {
-    window.requestAnimationFrame(() => {
-      const el = inputRef.current
-      if (!el) return
-      el.focus()
-      const end = el.value.length
-      el.setSelectionRange(end, end)
-    })
-  }
-
-  function insertMinus() {
-    setInput((cur) => {
-      const expIdx = cur.indexOf("×10^")
-      if (expIdx !== -1) {
-        const expPart = cur.slice(expIdx + 4)
-        const toggled = expPart.startsWith("-") ? expPart.slice(1) : `-${expPart}`
-        return `${cur.slice(0, expIdx + 4)}${toggled}`
-      }
-      return cur.startsWith("-") ? cur.slice(1) : `-${cur}`
-    })
-    if (status !== "idle") setStatus("idle")
-    focusInputAtEnd()
-  }
-
-  function insertSciToken() {
-    setInput((cur) => {
-      if (cur.includes("×10^")) return cur
-      return cur.trim().length === 0 ? "1×10^" : `${cur.trim()}×10^`
-    })
-    if (status !== "idle") setStatus("idle")
-    focusInputAtEnd()
-  }
 
   function getMistakeRules(): MistakeRule[] {
     const rules: MistakeRule[] = []
@@ -228,7 +196,9 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
         setStatus("idle")
         setFeedback("")
         setRevealedHints(0)
+        setKeypadOpen(false)
       } else {
+        setKeypadOpen(false)
         markExamCompleted(spec.slug)
         setFinished(true)
       }
@@ -304,14 +274,29 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
       totalSteps={spec.questions.length}
       figure={figure}
       action={
-        <button
-          type="button"
-          data-testid="primary-cta"
-          onClick={handleCheck}
-          className="min-h-12 w-full rounded-xl border-2 border-[#111827] bg-[#111827] px-5 text-base font-bold text-white shadow-[0_3px_0_#111827] transition-transform duration-100 active:translate-y-[2px] active:shadow-[0_1px_0_#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
-        >
-          {ctaLabel}
-        </button>
+        <div className="flex flex-col gap-2">
+          {!finished && (
+            <MathKeypad
+              config={MECHANICS_KEYPAD_CONFIG}
+              value={input}
+              onChange={(next) => {
+                setInput(next)
+                if (status !== "idle") setStatus("idle")
+              }}
+              open={keypadOpen}
+              onSubmit={handleCheck}
+              onClose={() => setKeypadOpen(false)}
+            />
+          )}
+          <button
+            type="button"
+            data-testid="primary-cta"
+            onClick={handleCheck}
+            className="min-h-12 w-full rounded-xl border-2 border-[#111827] bg-[#111827] px-5 text-base font-bold text-white shadow-[0_3px_0_#111827] transition-transform duration-100 active:translate-y-[2px] active:shadow-[0_1px_0_#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+          >
+            {ctaLabel}
+          </button>
+        </div>
       }
     >
       {/* Collapsible statement */}
@@ -375,61 +360,15 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
             {q.promptAr}
           </h1>
 
-          {/* Answer input row (always LTR, neutral controls independent of expected value) */}
-          <div className="flex flex-col gap-2">
-            <div
-              data-testid="screen-choices"
-              dir="ltr"
-              className="flex items-center gap-2 rounded-xl border-2 border-slate-300 bg-white px-3 py-2"
-            >
-              <label
-                htmlFor="exam-answer-input"
-                className="flex shrink-0 items-center gap-1 text-base font-semibold text-[#0F172A]"
-              >
-                <Formula tex={q.symbolTex} />
-                <span>=</span>
-              </label>
-              <input
-                ref={inputRef}
-                id="exam-answer-input"
-                inputMode="decimal"
-                dir="ltr"
-                value={input}
-                onChange={(e) => {
-                  setInput(e.target.value)
-                  if (status !== "idle") setStatus("idle")
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleCheck()
-                }}
-                placeholder="0,0"
-                className="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 text-center text-base font-semibold text-[#0F172A] tabular-nums focus:border-[#111827] focus:outline-none"
-              />
-              <Formula tex={q.unitTex} className="shrink-0 text-base text-[#475569]" />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                data-testid="insert-minus-btn"
-                aria-label="إدراج إشارة سالبة"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={insertMinus}
-                className="inline-flex min-h-10 min-w-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-base font-bold text-[#0F172A] active:scale-95"
-              >
-                −
-              </button>
-              <button
-                type="button"
-                data-testid="insert-sci-btn"
-                aria-label="إدراج أس عشري"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={insertSciToken}
-                className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-base font-bold text-[#0F172A] active:scale-95"
-              >
-                <Formula tex="\times 10^{\square}" />
-              </button>
-            </div>
+          {/* Answer input row using approved MathKeypad display (no OS keyboard, zero answer leak) */}
+          <div data-testid="screen-choices">
+            <KeypadDisplayField
+              symbolTex={q.symbolTex}
+              value={input}
+              unitTex={q.unitTex}
+              active={keypadOpen}
+              onActivate={() => setKeypadOpen((o) => !o)}
+            />
           </div>
 
           {feedback && (

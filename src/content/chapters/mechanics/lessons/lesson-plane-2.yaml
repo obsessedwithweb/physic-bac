@@ -1,0 +1,110 @@
+id: lesson-plane-2
+slug: galilean-frame
+order: 2
+chapterSlug: mechanics
+title: لماذا يميل الخيط في الحافلة؟
+subtitle: المرجع الغاليلي ونسبية الحركة
+nextHref: /mechanics/lessons/second-law/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lp2-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: عندما تتسارع الحافلة فجأة، لماذا يميل خيط معلّق بسقفها نحو الخلف؟
+    body: المشاهد داخل الحافلة المتسارعة يرى حركة لا تفسّرها القوى الحقيقية وحدها.
+    mascotMood: curious
+    figure: forces
+    ctaLabel: لنكتشف السبب
+
+  - id: lp2-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: أي المرجعين يُعتبر غاليلياً لدراسة حركة الخيط أثناء تسارع الحافلة؟
+    mascotMood: curious
+    figure: forces
+    choices:
+      - id: ground
+        label: المرجع السطحي الأرضي
+        correct: true
+        feedback: صحيح. المرجع الأرضي ساكن أو يتحرّك بانتظام نسبياً خلال مدة التجربة القصيرة.
+      - id: bus
+        label: مرجع الحافلة المتسارعة
+        correct: false
+        feedback: الحافلة المتسارعة ليست غاليلية لأن سرعتها تتغيّر.
+      - id: ball
+        label: مرجع الكرة المعلّقة
+        correct: false
+        feedback: الكرة تتسارع مع الحافلة فلا يصلح مرجعها غاليلياً.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lp2-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: قارن الحركة من الأرض ومن داخل الحافلة
+    body: في المرجع السطحي الأرضي تنطبق قوانين نيوتن دون الحاجة لأي قوى وهمية.
+    mascotMood: think
+    figure: vt-plot
+    exploreParam:
+      symbol: k
+      label: تسارع المرجع
+      unit: m/s²
+      min: 40
+      max: 140
+      step: 5
+      initial: 80
+    ctaLabel: متابعة
+
+  - id: lp2-name
+    type: name
+    eyebrow: القاعدة
+    title: شروط اختيار المرجع الغاليلي
+    body: المرجع الغاليلي هو مرجع يتحقق فيه مبدأ العطالة، ونختاره حسب مدة ومكان الحركة.
+    formula: \sum \vec{F}_{\mathrm{ext}} = m\,\vec{a}
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: lp2-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: أي مرجع نختاره لدراسة حركة صندوق على مستوٍ مائل؟
+    mascotMood: think
+    figure: forces
+    choices:
+      - id: surface
+        label: المرجع السطحي الأرضي
+        correct: true
+        feedback: صحيح. مدة حركة الصندوق قصيرة جداً مقارنة بدوران الأرض.
+      - id: helio
+        label: المرجع الهيليومركزي
+        correct: false
+        feedback: المرجع الهيليومركزي مخصّص لحركة الكواكب حول الشمس.
+      - id: geo
+        label: المرجع الجيومركزي
+        correct: false
+        feedback: المرجع الجيومركزي مخصّص لحركة الأقمار حول الأرض.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lp2-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: صياغة اختيار المرجع في ورقة الامتحان
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: "ندرس حركة مركز عطالة الجسم في مرجع سطحي أرضي."
+      - label: "نعتبره غاليلياً لأن مدة الحركة قصيرة جداً."
+    ctaLabel: متابعة
+
+  - id: lp2-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تختار المرجع المناسب بثقة
+    body: "في الميكانيك الأرضي نستعمل المرجع السطحي الأرضي دائماً دون أي قوى وهمية."
+    mascotMood: happy
+    figure: forces
+    recipeSteps:
+      - "اذكر اسم المرجع (سطحي أرضي للحركات الأرضية)."
+      - "برّر اعتباره غاليلياً بقصر مدة التجربة."
+      - "لا تضف قوى وهمية في مرجع غاليلي."
+    ctaLabel: انتقل إلى الدرس التالي

@@ -1,0 +1,118 @@
+id: lesson-plane-8
+slug: energy-conservation
+order: 10
+chapterSlug: mechanics
+title: بأي سرعة يصل إلى الأسفل؟
+subtitle: عمل القوى ومعادلة انحفاظ الطاقة
+nextHref: /mechanics/exams/braking-car/
+nextLabel: ابدأ تمرين كبح السيارة
+screens:
+  - id: lp8-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: عندما ينزلق جسم على مسار مائل دون احتكاك، هل تتغيّر سرعته النهائية بتغيّر المسار؟
+    body: عمل الثقل يتعلق بالارتفاع فقط، لذلك تصل الأجسام بنفس السرعة عند نفس المستوى الأفقي.
+    mascotMood: curious
+    figure: forces
+    ctaLabel: لنفهم الطاقة
+
+  - id: lp8-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: إذا أخذنا الجملة (جسم + أرض) دون احتكاك، كيف يتغيّر مجموع الطاقة الحركية والكامنة؟
+    mascotMood: curious
+    figure: vt-plot
+    choices:
+      - id: const
+        label: يبقى ثابتاً دوماً
+        curve: flat
+        correct: true
+        feedback: صحيح. تتحوّل الطاقة الكامنة الثقالية إلى طاقة حركية دون ضياع.
+      - id: inc
+        label: يزداد مع الزمن
+        curve: linear
+        correct: false
+        feedback: لا تزداد الطاقة الكلية إلا بوجود عمل محرّك خارجي.
+      - id: dec
+        label: يتناقص حتى الصفر
+        curve: down
+        correct: false
+        feedback: التناقص يحدث فقط عند وجود احتكاك يحوّل جزءاً إلى حرارة.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lp8-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: قارن الطاقة الحركية مع عمل قوة الاحتكاك
+    body: عند وجود احتكاك يُنقص عمل الاحتكاك السالب من الطاقة النهائية للجملة.
+    mascotMood: think
+    figure: av-plot
+    exploreParam:
+      symbol: k
+      label: قوة الاحتكاك
+      unit: N
+      min: 40
+      max: 140
+      step: 5
+      initial: 80
+    ctaLabel: متابعة
+
+  - id: lp8-name
+    type: name
+    eyebrow: القاعدة
+    title: معادلة انحفاظ الطاقة
+    body: الطاقة الابتدائية زائد العمل المستقبل ناقص العمل المقدّم تساوي الطاقة النهائية.
+    formula: E_{c1} + W(\vec{P}) - |W(\vec{f})| = E_{c2}
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: lp8-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما الخطأ الشائع عند اختيار الجملة (جسم + أرض)؟
+    mascotMood: think
+    figure: forces
+    choices:
+      - id: both
+        label: حساب الطاقة الكامنة وعمل الثقل معاً
+        correct: true
+        feedback: صحيح. إمّا أن تدرج الطاقة الكامنة للجملة أو عمل الثقل كتحويل، لا الاثنين معاً.
+      - id: kinetic
+        label: حساب الطاقة الحركية في البداية والنهاية
+        correct: false
+        feedback: الطاقة الحركية ضرورية في معادلة انحفاظ الطاقة.
+      - id: friction
+        label: إدخال عمل قوة الاحتكاك السالب
+        correct: false
+        feedback: الاحتكاك قوة خارجية مبدّدة يجب إدخال عملها عند وجوده.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lp8-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: حساب مسافة التوقف من معادلة الطاقة
+    formula: \frac{1}{2}m\,v_0^2 = f\,d
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: "حدّد الجملة (الجسم) والموضعين الابتدائي والنهائي."
+      - label: "اكتب معادلة انحفاظ الطاقة مع إهمال عمل الثقل على الأفقي."
+        tex: E_{c1} - f\,d = 0
+      - label: "اعزل مسافة التوقف."
+        tex: d = \frac{m\,v_0^2}{2\,f}
+    ctaLabel: متابعة
+
+  - id: lp8-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تحلّ مسائل الطاقة دون تكرار الثقل
+    body: "ابدأ دائماً بتحديد الجملة قبل كتابة معادلة انحفاظ الطاقة."
+    formula: \frac{1}{2}m\,v_0^2 = f\,d
+    mascotMood: happy
+    figure: forces
+    recipeSteps:
+      - "اختر الجملة (جسم فقط أو جسم + أرض)."
+      - "لا تحسب عمل الثقل والطاقة الكامنة الثقالية معاً."
+      - "طبّق معادلة انحفاظ الطاقة ثم اعزل المجهول."
+    ctaLabel: ابدأ تمرين كبح السيارة

@@ -1,7 +1,7 @@
 export interface MechanicsPathNode {
   id: string
   slug: string
-  kind: "lesson" | "exam"
+  kind: "lesson" | "exam" | "lab"
   title: string
   meta: string
   href: string
@@ -94,13 +94,100 @@ export const MECHANICS_PATH_NODES: MechanicsPathNode[] = [
   },
 ]
 
+export const PLANE_PATH_NODES: MechanicsPathNode[] = [
+  {
+    id: "lp1",
+    slug: "inertia",
+    kind: "lesson",
+    title: "لماذا يتوقف الصندوق الذي دفعته؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/inertia/",
+  },
+  {
+    id: "lp2",
+    slug: "galilean-frame",
+    kind: "lesson",
+    title: "لماذا يميل الخيط في الحافلة؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/galilean-frame/",
+  },
+  {
+    id: "lp3",
+    slug: "second-law",
+    kind: "lesson",
+    title: "دفعتان مختلفتان، أيّ تسارع؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/second-law/",
+  },
+  {
+    id: "lp4",
+    slug: "action-reaction",
+    kind: "lesson",
+    title: "من يدفع من؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/action-reaction/",
+  },
+  {
+    id: "lp5",
+    slug: "pull-force",
+    kind: "lesson",
+    title: "كيف نسحب بأقل جهد؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/pull-force/",
+  },
+  {
+    id: "lp6",
+    slug: "inclined-plane",
+    kind: "lesson",
+    title: "لماذا ينزلق على المائل؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/inclined-plane/",
+  },
+  {
+    id: "lab-plane",
+    slug: "plane-lab",
+    kind: "lab",
+    title: "مختبر المستوي",
+    meta: "مختبر تفاعلي",
+    href: "/mechanics/labs/plane/",
+  },
+  {
+    id: "ex-incline-camera",
+    slug: "incline-camera",
+    kind: "exam",
+    title: "حركة كرة على مستوٍ مائل",
+    meta: "تمرين تطبيقي",
+    href: "/mechanics/exams/incline-camera/",
+  },
+  {
+    id: "lp7",
+    slug: "chronophotography",
+    kind: "lesson",
+    title: "آلة صوّرت الحركة: ماذا نعرف؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/chronophotography/",
+  },
+  {
+    id: "lp8",
+    slug: "energy-conservation",
+    kind: "lesson",
+    title: "بأي سرعة يصل إلى الأسفل؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/energy-conservation/",
+  },
+]
+
 export const ALL_LESSON_SLUGS = MECHANICS_PATH_NODES.filter((n) => n.kind === "lesson").map(
   (n) => n.slug
 )
 
 export function getMechanicsCounts() {
-  const lessonCount = MECHANICS_PATH_NODES.filter((n) => n.kind === "lesson").length
-  const examCount = MECHANICS_PATH_NODES.filter((n) => n.kind === "exam").length
+  const lessonCount =
+    MECHANICS_PATH_NODES.filter((n) => n.kind === "lesson").length +
+    PLANE_PATH_NODES.filter((n) => n.kind === "lesson").length
+  const examCount =
+    MECHANICS_PATH_NODES.filter((n) => n.kind === "exam").length +
+    PLANE_PATH_NODES.filter((n) => n.kind === "exam").length
   return {
     lessonCount,
     examCount,

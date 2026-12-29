@@ -160,8 +160,10 @@ test("Stage C.2/C.3: HintLadder writes progress and RecipeCard has zero internal
   expect(examScroll).toBeLessThanOrEqual(2)
   await page.screenshot({ path: `${OUT_DIR}/exam-hint-ladder-390x844.png`, fullPage: false })
 
-  // Submit answer and confirm pattern attempt is persisted
-  await page.locator("#exam-answer-input").fill("10")
+  // Submit answer via MathKeypad and confirm pattern attempt is persisted
+  await page.getByTestId("keypad-display").click()
+  await page.locator('[data-testid="math-keypad"] button[data-key="1"]').click()
+  await page.locator('[data-testid="math-keypad"] button[data-key="0"]').click()
   await page.getByTestId("primary-cta").click()
   const stored = await page.evaluate(() => window.localStorage.getItem("physic-bac-progress-v1"))
   expect(stored).not.toBeNull()

@@ -1,0 +1,121 @@
+id: lesson-plane-7
+slug: chronophotography
+order: 9
+chapterSlug: mechanics
+title: "آلة صوّرت الحركة: ماذا نعرف؟"
+subtitle: التصوير المتعاقب وبناء منحنى السرعة
+nextHref: /mechanics/lessons/energy-conservation/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lp7-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: صورة واحدة تسجّل موضع الجسم كل ثمانية أجزاء من الثانية — كيف نحسب سرعته وتسارعه؟
+    body: تباعد النقاط يدلّ على تسارع الحركة، ومن المسافات نحسب السرعة اللحظية والتسارع.
+    mascotMood: curious
+    figure: vt-plot
+    ctaLabel: لنقيس الحركة
+
+  - id: lp7-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: عندما يتسارع جسم من السكون، كيف تتغيّر المسافات بين النقاط المتتالية؟
+    mascotMood: curious
+    figure: vt-plot
+    choices:
+      - id: grow
+        label: تتزايد تدريجياً
+        curve: linear
+        correct: true
+        feedback: صحيح. كلما زادت السرعة قطع الجسم مسافة أكبر في نفس الزمن τ.
+      - id: equal
+        label: تبقى متساوية
+        curve: flat
+        correct: false
+        feedback: المسافات المتساوية تميّز الحركة المنتظمة ذات التسارع المعدوم.
+      - id: shrink
+        label: تتناقص تدريجياً
+        curve: down
+        correct: false
+        feedback: التناقص يدل على حركة متباطئة.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lp7-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: قارن ميل المماس على بيان السرعة مع التسارع
+    body: التسارع هو ميل المستقيم في بيان السرعة بدلالة الزمن.
+    mascotMood: think
+    figure: graph-workshop
+    exploreControls:
+      - kind: toggle
+        key: tangent
+        labelOn: "المماس: ظاهر"
+        labelOff: "المماس: مخفي"
+        initial: true
+      - kind: toggle
+        key: asymptote
+        labelOn: "المرجع: ظاهر"
+        labelOff: "المرجع: مخفي"
+        initial: true
+    ctaLabel: متابعة
+
+  - id: lp7-name
+    type: name
+    eyebrow: القاعدة
+    title: حساب السرعة اللحظية من التصوير المتعاقب
+    body: تقترب السرعة اللحظية عند موضع من السرعة المتوسطة بين الموضعين المجاورين له.
+    formula: v_i = \frac{M_{i-1} M_{i+1}}{2\,\tau}
+    mascotMood: happy
+    figure: vt-plot
+    ctaLabel: فهمت، اختبرني
+
+  - id: lp7-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ماذا نقسم على الزمن في حساب السرعة اللحظية بين نقطتين مجاورتين للموضع؟
+    mascotMood: think
+    figure: vt-plot
+    choices:
+      - id: two-tau
+        label: اثنان ضرب الزمن المتعاقب 2τ
+        correct: true
+        feedback: صحيح. الفاصل الزمني بين الموضع السابق واللاحق هو 2τ.
+      - id: one-tau
+        label: زمن متعاقب واحد τ
+        correct: false
+        feedback: استخدام τ يخص المسافة بين موضعين متجاورين مباشرة.
+      - id: four-tau
+        label: أربعة ضرب الزمن 4τ
+        correct: false
+        feedback: لا نقسم على 4τ إلا إذا تباعدنا بأربع فترات زمنية.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lp7-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: حساب التسارع من سرعتين مجاورتين
+    formula: a_i = \frac{v_{i+1} - v_{i-1}}{2\,\tau}
+    mascotMood: happy
+    figure: vt-plot
+    workedSteps:
+      - label: "اقرأ المسافة بين الموضعين المجاورين بوحدة المتر."
+      - label: "احسب السرعة اللحظية بقسمة المسافة على 2τ."
+        tex: v_i = \frac{x_{i+1}-x_{i-1}}{2\,\tau}
+      - label: "احسب التسارع بنفس الطريقة من قيم السرعة."
+        tex: a_i = \frac{v_{i+1}-v_{i-1}}{2\,\tau}
+    ctaLabel: متابعة
+
+  - id: lp7-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تحلّل صور الحركة المتعاقبة
+    body: "حوّل دائماً السنتيمترات والميلي ثوانٍ إلى المتر والثانية قبل الحساب."
+    formula: v_i = \frac{M_{i-1} M_{i+1}}{2\,\tau}
+    mascotMood: happy
+    figure: vt-plot
+    recipeSteps:
+      - "حوّل المسافات إلى المتر والزمن τ إلى الثانية."
+      - "احسب كل سرعة لحظية من الموضعين المجاورين والقسمة على 2τ."
+      - "ارسم بيان السرعة واحسب التسارع من ميله والمسافة من مساحته."
+    ctaLabel: انتقل إلى الدرس التالي

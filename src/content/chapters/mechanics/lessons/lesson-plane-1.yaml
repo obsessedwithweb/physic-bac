@@ -1,0 +1,116 @@
+id: lesson-plane-1
+slug: inertia
+order: 1
+chapterSlug: mechanics
+title: لماذا يتوقف الصندوق الذي دفعته؟
+subtitle: مبدأ العطالة والمرجع الغاليلي
+nextHref: /mechanics/lessons/galilean-frame/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lp1-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: لماذا يتوقف صندوق دفعته على الأرض ولا يتوقف قرص على الجليد؟
+    body: الجسم لا يتوقف من تلقاء نفسه، بل توقفه محصلة القوى التي تعاكس حركته.
+    mascotMood: curious
+    figure: forces
+    ctaLabel: لنكتشف السبب
+
+  - id: lp1-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: إذا أزلنا الاحتكاك تماماً عن جسم متحرّك، كيف تبقى سرعته؟
+    mascotMood: curious
+    figure: vt-plot
+    choices:
+      - id: const
+        label: ثابتة لا تتغيّر
+        curve: flat
+        correct: true
+        feedback: صحيح. عندما تنعدم محصلة القوى يحافظ الجسم على سرعته الثابتة.
+      - id: stop
+        label: تتناقص حتى يتوقف
+        curve: down
+        correct: false
+        feedback: التناقص يحتاج إلى قوة معاكسة للحركة كالاحتكاك.
+      - id: inc
+        label: تزداد بلا توقف
+        curve: linear
+        correct: false
+        feedback: زيادة السرعة تتطلب محصلة قوى موجبة في جهة الحركة.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lp1-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: قلّل الاحتكاك وشاهد تغيّر ميل منحنى السرعة
+    body: كلما صغرت مقاومة السطح اقترب المنحنى من الخط الأفقي ذي السرعة الثابتة.
+    mascotMood: think
+    figure: av-plot
+    exploreParam:
+      symbol: k
+      label: معامل المقاومة
+      unit: N
+      min: 40
+      max: 140
+      step: 5
+      initial: 80
+    ctaLabel: متابعة
+
+  - id: lp1-name
+    type: name
+    eyebrow: القاعدة
+    title: مبدأ العطالة (القانون الأول لنيوتن)
+    body: يحافظ كل جسم على سكونه أو حركته المستقيمة المنتظمة إذا انعدمت محصلة القوى الخارجية المؤثرة عليه.
+    formula: \sum \vec{F}_{\mathrm{ext}} = \vec{0}
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: lp1-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما الشرط الدقيق ليبقى جسم في حركة مستقيمة منتظمة؟
+    mascotMood: think
+    figure: forces
+    choices:
+      - id: sum-zero
+        label: انعدام محصلة القوى الخارجية
+        correct: true
+        feedback: صحيح. قد تؤثر عدة قوى، والمهم أن يكون مجموعها الشعاعي معدوماً.
+      - id: no-force
+        label: عدم وجود أي قوة إطلاقاً
+        correct: false
+        feedback: لا يلزم غياب القوى، بل تعادلها بحيث تنعدم محصلة القوى.
+      - id: const-force
+        label: وجود قوة ثابتة في جهة الحركة
+        correct: false
+        feedback: وجود محصلة قوى ثابتة يسبّب تسارعاً وليس سرعة ثابتة.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lp1-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: تحليل جسم يتحرك بسرعة ثابتة
+    formula: \vec{P} + \vec{R} + \vec{f} = \vec{0}
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: نتحقّق أن المسار مستقيم والسرعة ثابتة.
+      - label: نطبّق مبدأ العطالة فنكتب أن محصلة القوى معدومة.
+        tex: \sum \vec{F}_{\mathrm{ext}} = \vec{0}
+    ctaLabel: متابعة
+
+  - id: lp1-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تميّز شرط التوازن والحركة المنتظمة
+    body: "قل دائماً محصلة القوى الخارجية عند صياغة القانون الأول لنيوتن."
+    formula: \sum \vec{F}_{\mathrm{ext}} = \vec{0}
+    mascotMood: happy
+    figure: forces
+    recipeSteps:
+      - "تحقّق من المرجع الغاليلي قبل تطبيق مبدأ العطالة."
+      - "استعمل عبارة محصلة القوى لا عبارة قوة واحدة."
+      - "السرعة الثابتة على مستقيم تعني انعدام محصلة القوى."
+    ctaLabel: انتقل إلى الدرس التالي

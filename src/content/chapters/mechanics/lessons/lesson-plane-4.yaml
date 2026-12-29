@@ -1,0 +1,114 @@
+id: lesson-plane-4
+slug: action-reaction
+order: 4
+chapterSlug: mechanics
+title: من يدفع من؟
+subtitle: مبدأ الفعلين المتبادلين
+nextHref: /mechanics/lessons/pull-force/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lp4-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: متزلجان يقفان على الجليد؛ يدفع أحدهما الآخر فيتراجع الاثنان!
+    body: كل فعل يرافقه رد فعل يساويه في الشدة ويعاكسه في الجهة، ويؤثر كل منهما على جسم مختلف.
+    mascotMood: curious
+    figure: forces
+    ctaLabel: لنفهم القاعدتين
+
+  - id: lp4-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: هل يلغي شعاعا الفعل وردّ الفعل بعضهما البعض؟
+    mascotMood: curious
+    figure: forces
+    choices:
+      - id: no
+        label: لا، لأنهما يؤثران على جسمين مختلفين
+        correct: true
+        feedback: صحيح. لا نجمع قوتين إلا إذا أثّرتا على نفس الجملة المدروسة.
+      - id: yes
+        label: نعم، لأن محصلتهما معدومة
+        correct: false
+        feedback: المحصلة تُحسب لقوى مؤثرة على نفس الجسم فقط.
+      - id: maybe
+        label: فقط عندما تتساوى الكتلتان
+        correct: false
+        feedback: القاعدتان صحيحتان مهما اختلفت كتلتا الجسمين.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lp4-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: قارن شدّتي القوتين عند تغيّر الكتلة
+    body: الشدتان متساويتان دائماً، لكن الجسم الأخف يكتسب تسارعاً أكبر.
+    mascotMood: think
+    figure: mass-k-vt
+    exploreControls:
+      - kind: slider
+        key: m
+        symbol: m
+        label: كتلة المتزلج
+        unit: kg
+        min: 50
+        max: 150
+        step: 10
+        initial: 80
+    ctaLabel: متابعة
+
+  - id: lp4-name
+    type: name
+    eyebrow: القاعدة
+    title: مبدأ الفعلين المتبادلين (القانون الثالث لنيوتن)
+    body: إذا أثّر جسم أول على جسم ثانٍ بقوة، فإن الثاني يؤثر على الأول بقوة تساويها شدة وتعاكسها جهة.
+    formula: \vec{F}_{A/B} = -\vec{F}_{B/A}
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: lp4-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما رد الفعل الموافق لقوة جذب الأرض لك؟
+    mascotMood: think
+    figure: forces
+    choices:
+      - id: earth-pull
+        label: قوة جذبك للأرض نحو الأعلى
+        correct: true
+        feedback: "صحيح. التبادل يكون بين نفس الجسمين: الأرض والجسم."
+      - id: floor
+        label: قوة رد فعل الأرضية نحو الأعلى
+        correct: false
+        feedback: رد فعل الأرضية يؤثر عليك أنت، وليس على الأرض كفعل مقابل للثقل.
+      - id: friction
+        label: قوة الاحتكاك مع الهواء
+        correct: false
+        feedback: الاحتكاك ناتج عن الهواء لا عن الجاذبية.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lp4-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: التمييز بين القوى الداخلية والخارجية
+    formula: \vec{F}_{A/B} = -\vec{F}_{B/A}
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: "إذا كانت الجملة جسماً واحداً فالقوة المتبادلة خارجية."
+      - label: "إذا شملت الجملة الجسمين معاً فتصبح القوتان داخليتين."
+    ctaLabel: متابعة
+
+  - id: lp4-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تفرّق بدقة بين القوى المتبادلة
+    body: "احرص دائماً على تحديد الجملة قبل عدّ القوى الخارجية."
+    formula: \vec{F}_{A/B} = -\vec{F}_{B/A}
+    mascotMood: happy
+    figure: forces
+    recipeSteps:
+      - "قوتا الفعل وردّ الفعل لهما نفس الحامل ونفس الشدة وجهتان متعاكستان."
+      - "تؤثران على جسمين مختلفين فلا تتعادلان."
+      - "القوى الداخلية لا تغيّر حركة مركز عطالة الجملة."
+    ctaLabel: انتقل إلى الدرس التالي

@@ -13,44 +13,32 @@ test.describe("Plane Stage A: Fix 0A (no answer leak)", () => {
       await page.evaluate(() => document.fonts.ready)
       if (stepToK) {
         // Advance hailstone-fall from q1 (v_lim = 25) to q2 (k = 2.04e-4)
-        await page.locator("#exam-answer-input").fill("25")
+        await page.getByTestId("keypad-display").click()
+        await page.locator('[data-testid="math-keypad"] button[data-key="2"]').click()
+        await page.locator('[data-testid="math-keypad"] button[data-key="5"]').click()
         await page.getByTestId("primary-cta").click()
         await page.getByTestId("primary-cta").click()
       }
 
-      const input = page.locator("#exam-answer-input")
-      const placeholder = await input.getAttribute("placeholder")
-      const inputMode = await input.getAttribute("inputmode")
-      const hasPlusBtn = await page.getByRole("button", { name: "زيادة القيمة" }).count()
-      const hasMinusStepper = await page.getByRole("button", { name: "إنقاص القيمة" }).count()
-      const hasConstMinus = await page.getByTestId("insert-minus-btn").isVisible()
-      const hasConstSci = await page.getByTestId("insert-sci-btn").isVisible()
+      await page.getByTestId("keypad-display").click()
+      await expect(page.getByTestId("math-keypad")).toBeVisible()
+      const keyButtons = await page.locator('[data-testid="math-keypad"] button[data-key]').evaluateAll(
+        (els) => els.map((el) => el.getAttribute("data-key"))
+      )
 
-      await input.fill("")
-      await input.type("2,04")
-      await page.getByTestId("insert-sci-btn").click()
-      await page.getByTestId("insert-minus-btn").click()
-      await input.type("4")
-      const value = await input.inputValue()
-
-      return { placeholder, inputMode, hasPlusBtn, hasMinusStepper, hasConstMinus, hasConstSci, value }
+      for (const k of ["2", ",", "0", "4", "×10^", "-", "4"]) {
+        await page.locator(`[data-testid="math-keypad"] button[data-key="${k}"]`).click()
+      }
+      const displayText = await page.getByTestId("keypad-display").innerText()
+      return { keyButtons, displayText }
     }
 
     const e10 = await runOn("/mechanics/exams/E10/")
     const hail = await runOn("/mechanics/exams/hailstone-fall/", true)
 
-    expect(e10.hasPlusBtn).toBe(0)
-    expect(e10.hasMinusStepper).toBe(0)
-    expect(hail.hasPlusBtn).toBe(0)
-    expect(hail.hasMinusStepper).toBe(0)
-    expect(e10.hasConstMinus).toBe(true)
-    expect(e10.hasConstSci).toBe(true)
-    expect(hail.hasConstMinus).toBe(true)
-    expect(hail.hasConstSci).toBe(true)
-    expect(e10.placeholder).toBe(hail.placeholder)
-    expect(e10.inputMode).toBe(hail.inputMode)
-    expect(e10.value).toBe("2,04×10^-4")
-    expect(hail.value).toBe(e10.value)
+    expect(e10.keyButtons).toEqual(hail.keyButtons)
+    expect(e10.displayText).toContain("2,04")
+    expect(hail.displayText).toContain("2,04")
   })
 })
 

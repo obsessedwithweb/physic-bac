@@ -1,0 +1,128 @@
+id: lesson-plane-3
+slug: second-law
+order: 3
+chapterSlug: mechanics
+title: دفعتان مختلفتان، أيّ تسارع؟
+subtitle: القانون الثاني لنيوتن
+nextHref: /mechanics/lessons/action-reaction/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lp3-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: إذا دفعت عربة فارغة وأخرى محمّلة بنفس القوة، أيهما تتسارع أسرع؟
+    body: كلما كبرت الكتلة قلّ التسارع تحت نفس محصلة القوى.
+    mascotMood: curious
+    figure: forces
+    ctaLabel: لنختبر العلاقة
+
+  - id: lp3-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: إذا ضاعفنا محصلة القوى وبقيت الكتلة ثابتة، ماذا يحدث للتسارع؟
+    mascotMood: curious
+    figure: vt-plot
+    choices:
+      - id: double
+        label: يتضاعف التسارع
+        curve: linear
+        correct: true
+        feedback: صحيح. التسارع يتناسب طرداً مع محصلة القوى الخارجية.
+      - id: same
+        label: يبقى التسارع نفسه
+        curve: flat
+        correct: false
+        feedback: الكتلة ثابتة والقوة أكبر، لذا يجب أن يزداد التسارع.
+      - id: half
+        label: ينقص إلى النصف
+        curve: down
+        correct: false
+        feedback: نقصان التسارع يحدث عند مضاعفة الكتلة لا القوة.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lp3-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: غيّر الكتلة والقوة ولاحظ تغيّر التسارع
+    body: النسبة بين محصلة القوى والكتلة تحدد مقدار التسارع في كل لحظة.
+    mascotMood: think
+    figure: mass-k-vt
+    exploreControls:
+      - kind: slider
+        key: m
+        symbol: m
+        label: الكتلة
+        unit: kg
+        min: 50
+        max: 150
+        step: 10
+        initial: 100
+      - kind: slider
+        key: k
+        symbol: k
+        label: القوة المقاومة
+        unit: N
+        min: 40
+        max: 140
+        step: 5
+        initial: 80
+    ctaLabel: متابعة
+
+  - id: lp3-name
+    type: name
+    eyebrow: القاعدة
+    title: القانون الثاني لنيوتن
+    body: في مرجع غاليلي، المجموع الشعاعي للقوى الخارجية يساوي جداء الكتلة في شعاع التسارع.
+    formula: \sum \vec{F}_{\mathrm{ext}} = m\,\vec{a}_G
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: lp3-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما جهة شعاع التسارع مقارنة بجهة محصلة القوى؟
+    mascotMood: think
+    figure: forces
+    choices:
+      - id: same-dir
+        label: نفس جهة محصلة القوى دوماً
+        correct: true
+        feedback: صحيح. لأن الكتلة موجبة دوماً، فالشعاعان مرتبطان بنفس الجهة.
+      - id: opp-dir
+        label: عكس جهة محصلة القوى
+        correct: false
+        feedback: الكتلة مقدار موجب لا يقلب جهة الشعاع.
+      - id: same-v
+        label: نفس جهة السرعة دوماً
+        correct: false
+        feedback: عند التباطؤ يكون التسارع عكس جهة السرعة.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lp3-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: حساب التسارع من القانون الثاني
+    formula: a = \frac{\sum F_x}{m}
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: "اكتب العلاقة الشعاعية للقانون الثاني."
+        tex: \sum \vec{F}_{\mathrm{ext}} = m\,\vec{a}
+      - label: "أسقط على محور الحركة واقسم على الكتلة."
+        tex: a = \frac{\sum F_x}{m}
+    ctaLabel: متابعة
+
+  - id: lp3-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت جاهزاً لتطبيق القانون الثاني لنيوتن
+    body: "هذا القانون هو حجر الأساس في كل تمارين الميكانيك."
+    formula: \sum \vec{F}_{\mathrm{ext}} = m\,\vec{a}
+    mascotMood: happy
+    figure: forces
+    recipeSteps:
+      - "حدّد الجملة والمرجع الغاليلي وأحصِ القوى الخارجية."
+      - "اكتب العلاقة الشعاعية للقانون الثاني لنيوتن."
+      - "أسقط على محور موجّه ثم اعزل التسارع."
+    ctaLabel: انتقل إلى الدرس التالي
