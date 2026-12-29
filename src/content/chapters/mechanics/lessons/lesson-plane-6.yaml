@@ -1,0 +1,119 @@
+id: lesson-plane-6
+slug: inclined-plane
+order: 8
+chapterSlug: mechanics
+title: لماذا ينزلق الصندوق على المستوي المائل؟
+subtitle: تحليل الثقل وحساب التسارع على المائل
+nextHref: /mechanics/exams/incline-camera/
+nextLabel: ابدأ تمرين المستوي المائل
+screens:
+  - id: lp6-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: لماذا يبدأ الصندوق بالانزلاق عندما نميل السطح أكثر؟
+    body: كلما زادت زاوية الميل كبرت مركبة الثقل الموازية للسطح حتى تتغلب على الاحتكاك.
+    mascotMood: curious
+    figure: forces
+    ctaLabel: لنحلّل الثقل
+
+  - id: lp6-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: إذا ضاعفنا الكتلة على مستوٍ أملس دون احتكاك، ماذا يحدث للتسارع؟
+    mascotMood: curious
+    figure: forces
+    choices:
+      - id: same
+        label: يبقى التسارع نفسه
+        curve: flat
+        correct: true
+        feedback: صحيح. تختزل الكتلة من طرفي المعادلة فيبقى التسارع g sin α.
+      - id: double
+        label: يتضاعف التسارع
+        curve: linear
+        correct: false
+        feedback: يزيد الثقل لكن تزداد العطالة بنفس النسبة.
+      - id: half
+        label: ينقص إلى النصف
+        curve: down
+        correct: false
+        feedback: القوة المحرّكة تزداد مع الكتلة فتوازنها.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lp6-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: قارن مركبة الثقل مع الاحتكاك على المستوي
+    body: يمكنك تجربة ذلك مباشرة في مختبر المستوي المائل.
+    mascotMood: think
+    figure: av-plot
+    exploreParam:
+      symbol: k
+      label: معامل الاحتكاك
+      unit: N
+      min: 40
+      max: 140
+      step: 5
+      initial: 80
+    ctaLabel: متابعة
+
+  - id: lp6-name
+    type: name
+    eyebrow: القاعدة
+    title: تسارع جسم على مستوٍ مائل
+    body: عند الإسقاط على محور موازٍ للمستوي نحو الأسفل نحصل على عبارة التسارع.
+    formula: a = g \sin\alpha - \frac{f}{m}
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: lp6-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما عبارة التسارع عندما يكون السطح أملس دون احتكاك؟
+    mascotMood: think
+    figure: forces
+    choices:
+      - id: gsin
+        label: يساوي g sin α
+        correct: true
+        feedback: صحيح. عندما ينعدم الاحتكاك يختفي الحد الثاني.
+      - id: gcos
+        label: يساوي g cos α
+        correct: false
+        feedback: جيب التمام يخص المحور العمودي على السطح.
+      - id: gonly
+        label: يساوي الجاذبية g
+        correct: false
+        feedback: التسارع يساوي g فقط في السقوط الشاقولي الحر.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lp6-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: إيجاد التسارع على مستوٍ مائل
+    formula: a = g\sin\alpha - \frac{f}{m}
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: "نحلّل الثقل إلى مركبتين: موازية للسطح وعمودية عليه."
+        tex: P_x = m\,g\sin\alpha
+      - label: "نطبّق القانون الثاني لنيوتن على محور الحركة."
+        tex: m\,g\sin\alpha - f = m\,a
+      - label: "نقسم على الكتلة فنحصل على التسارع."
+        tex: a = g\sin\alpha - \frac{f}{m}
+    ctaLabel: متابعة
+
+  - id: lp6-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أنت جاهز لحل تمرين المستوي المائل
+    body: "طبّق الآن قراءة البيان وحساب الاحتكاك على تمرين بكالوريا."
+    formula: a = g\sin\alpha - \frac{f}{m}
+    mascotMood: happy
+    figure: av-plot
+    recipeSteps:
+      - "حلّل الثقل إلى مركبة موازية للمائل (sin) وعمودية (cos)."
+      - "أسقط القوى على محور الحركة الموازي للسطح."
+      - "قارن التسارع التجريبي مع g sin α لحساب قوة الاحتكاك."
+    ctaLabel: ابدأ تمرين المستوي المائل

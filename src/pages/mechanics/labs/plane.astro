@@ -1,0 +1,12 @@
+---
+import FocusLayout from "@/layouts/focus.astro"
+import { PlaneLabWorkbench } from "@/components/labs/PlaneLabWorkbench"
+---
+
+<FocusLayout
+  title="مختبر المستوي | فيزياء البكالوريا"
+  description="مختبر تفاعلي للمستوي الأفقي والمائل مع مهمات توقّع وجرّب وفسّر."
+  canvasClass="bg-[#F4F7FC]"
+>
+  <PlaneLabWorkbench client:load />
+</FocusLayout>

@@ -6,6 +6,10 @@ dist/
 test-results/
 playwright-report/
 
+# recorded walkthrough videos (kept locally, not committed)
+docs/walkthroughs/plane-stage-a/*.mp4
+docs/walkthroughs/plane-stage-a/*.webm
+
 # dependencies
 node_modules/
 

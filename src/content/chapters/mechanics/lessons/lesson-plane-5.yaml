@@ -1,0 +1,118 @@
+id: lesson-plane-5
+slug: pull-force
+order: 7
+chapterSlug: mechanics
+title: كيف نسحب بأقل جهد؟
+subtitle: الإسقاط على محورين مع قوة جرّ مائلة واحتكاك
+nextHref: /mechanics/lessons/inclined-plane/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lp5-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: لماذا يسهل سحب صندوق بحبل مائل للأعلى بدل سحبه أفقياً؟
+    body: المركبة العمودية لقوة الجر تخفّض رد الفعل الناظمي وتجعل تحريك الصندوق أيسر.
+    mascotMood: curious
+    figure: forces
+    ctaLabel: لنحلّل القوى
+
+  - id: lp5-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: عندما نُسقط قوة جرّ مائلة بزاوية على المحور الأفقي، أي دالة نستعمل؟
+    mascotMood: curious
+    figure: forces
+    choices:
+      - id: cos
+        label: جيب التمام
+        curve: linear
+        correct: true
+        feedback: صحيح. المركبة المجاورة للزاوية تعطى بدالة جيب التمام cos.
+      - id: sin
+        label: الجيب
+        curve: down
+        correct: false
+        feedback: دالة الجيب sin تخص المركبة العمودية المقابلة للزاوية.
+      - id: none
+        label: لا نُسقطها
+        curve: flat
+        correct: false
+        feedback: القوة المائلة لها مركبتان على المحورين الأفقي والعمودي.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lp5-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: راقب كيف تتغيّر محصلة القوى على المحور الأفقي
+    body: كلما زادت المركبة الأفقية لقوة الجر زاد التسارع.
+    mascotMood: think
+    figure: av-plot
+    exploreParam:
+      symbol: k
+      label: شدّة المقاومة
+      unit: N
+      min: 40
+      max: 140
+      step: 5
+      initial: 80
+    ctaLabel: متابعة
+
+  - id: lp5-name
+    type: name
+    eyebrow: القاعدة
+    title: الإسقاط على المحور الأفقي
+    body: نسقط جميع القوى الخارجية على محور الحركة الأفقي لحساب التسارع.
+    formula: F \cos\beta - f = m\,a
+    mascotMood: happy
+    figure: forces
+    ctaLabel: فهمت، اختبرني
+
+  - id: lp5-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما إشارة قوة الاحتكاك عند الإسقاط في جهة الحركة؟
+    mascotMood: think
+    figure: forces
+    choices:
+      - id: neg
+        label: سالبة لأنها تعاكس الحركة
+        correct: true
+        feedback: صحيح. قوة الاحتكاك تعاكس جهة الحركة دوماً.
+      - id: pos
+        label: موجبة مع جهة الحركة
+        correct: false
+        feedback: القوة التي توافق الحركة هي قوة الجر، وليس الاحتكاك.
+      - id: zero
+        label: معدومة دوماً
+        correct: false
+        feedback: لا تنعدم قوة الاحتكاك إلا على سطح أملس.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lp5-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: خطوات حساب التسارع مع قوة مائلة
+    formula: a = \frac{F\cos\beta - f}{m}
+    mascotMood: happy
+    figure: forces
+    workedSteps:
+      - label: "حدّد الجملة والمرجع السطحي الأرضي وأحصِ القوى."
+      - label: "أسقط القانون الثاني لنيوتن على محور الحركة."
+        tex: F\cos\beta - f = m\,a
+      - label: "اعزل التسارع واقسم على الكتلة."
+        tex: a = \frac{F\cos\beta - f}{m}
+    ctaLabel: متابعة
+
+  - id: lp5-recap
+    type: recap
+    eyebrow: أحسنت
+    title: أصبحت تسقط القوى المائلة بدقة
+    body: "في الدرس التالي نطبّق نفس الفكرة على المستوي المائل."
+    formula: F\cos\beta - f = m\,a
+    mascotMood: happy
+    figure: forces
+    recipeSteps:
+      - "ارسم محوراً موجّهاً في جهة الحركة ومحور ناظمي عمودي عليه."
+      - "أسقط القوة المائلة باستعمال cos للجهة الأفقية و sin للعمودية."
+      - "اقسم محصلة القوى على الكتلة لإيجاد التسارع."
+    ctaLabel: انتقل إلى الدرس التالي

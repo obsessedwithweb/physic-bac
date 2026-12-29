@@ -2,11 +2,9 @@ import {
   CheckCircle2Icon,
   ChevronDownIcon,
   ChevronUpIcon,
-  MinusIcon,
-  PlusIcon,
   RefreshCwIcon,
 } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 
 import { AVPlotSvg, GraphWorkshopSvg } from "@/components/lesson/LessonFigures"
 import { HintLadder } from "@/components/pattern/HintLadder"
@@ -145,6 +143,7 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
   const [feedback, setFeedback] = useState<string>("")
   const [finished, setFinished] = useState<boolean>(false)
   const [revealedHints, setRevealedHints] = useState<number>(0)
+  const inputRef = useRef<HTMLInputElement | null>(null)
 
   const variant = useMemo(() => generateBySpec(spec.generatorId, seed), [spec.generatorId, seed])
   const derived = useMemo(() => VerticalMotion.derive(variant.params), [variant.params])
@@ -166,34 +165,39 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
   }, [q.metric, derived, variant.params.k])
 
   const tolerance = Math.max(q.absTolFloor, Math.abs(expected) * q.relTol)
-  const needsSciInput = Math.abs(expected) > 0 && (Math.abs(expected) < 0.01 || Math.abs(expected) >= 1e4)
-  const stepSize = useMemo(() => {
-    const abs = Math.abs(expected)
-    if (!Number.isFinite(abs) || abs === 0) return 0.1
-    const exp = Math.floor(Math.log10(abs))
-    return 10 ** Math.max(-6, exp - 1)
-  }, [expected])
 
-  function adjustInput(delta: number) {
-    const current = parseNumber(input) ?? 0
-    const next = Number((current + delta).toPrecision(5))
-    const formatted =
-      Math.abs(next) > 0 && Math.abs(next) < 1e-3
-        ? next.toExponential(2).replace(".", ",").replace("e", "×10^")
-        : String(next).replace(".", ",")
-    setInput(formatted)
-    if (status !== "idle") setStatus("idle")
+  // Input helpers must never read `expected` (Fix 0A: zero answer leak).
+  function focusInputAtEnd() {
+    window.requestAnimationFrame(() => {
+      const el = inputRef.current
+      if (!el) return
+      el.focus()
+      const end = el.value.length
+      el.setSelectionRange(end, end)
+    })
   }
 
-  function insertSciNotation() {
-    const trimmed = input.trim()
-    if (!trimmed) {
-      setInput("1×10^-4")
-    } else if (!/[eE×x*]/.test(trimmed)) {
-      const exp = Math.floor(Math.log10(Math.max(1e-9, Math.abs(expected))))
-      setInput(`${trimmed}×10^${exp}`)
-    }
+  function insertMinus() {
+    setInput((cur) => {
+      const expIdx = cur.indexOf("×10^")
+      if (expIdx !== -1) {
+        const expPart = cur.slice(expIdx + 4)
+        const toggled = expPart.startsWith("-") ? expPart.slice(1) : `-${expPart}`
+        return `${cur.slice(0, expIdx + 4)}${toggled}`
+      }
+      return cur.startsWith("-") ? cur.slice(1) : `-${cur}`
+    })
     if (status !== "idle") setStatus("idle")
+    focusInputAtEnd()
+  }
+
+  function insertSciToken() {
+    setInput((cur) => {
+      if (cur.includes("×10^")) return cur
+      return cur.trim().length === 0 ? "1×10^" : `${cur.trim()}×10^`
+    })
+    if (status !== "idle") setStatus("idle")
+    focusInputAtEnd()
   }
 
   function getMistakeRules(): MistakeRule[] {
@@ -371,12 +375,12 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
             {q.promptAr}
           </h1>
 
-          {/* Answer input row (always LTR for physics equation consistency) */}
+          {/* Answer input row (always LTR, neutral controls independent of expected value) */}
           <div className="flex flex-col gap-2">
             <div
               data-testid="screen-choices"
               dir="ltr"
-              className="flex items-center gap-1.5 rounded-xl border-2 border-slate-300 bg-white px-2.5 py-1.5"
+              className="flex items-center gap-2 rounded-xl border-2 border-slate-300 bg-white px-3 py-2"
             >
               <label
                 htmlFor="exam-answer-input"
@@ -385,17 +389,10 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
                 <Formula tex={q.symbolTex} />
                 <span>=</span>
               </label>
-              <button
-                type="button"
-                aria-label="إنقاص القيمة"
-                onClick={() => adjustInput(-stepSize)}
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F172A] active:scale-95"
-              >
-                <MinusIcon className="size-4" aria-hidden="true" />
-              </button>
               <input
+                ref={inputRef}
                 id="exam-answer-input"
-                inputMode={needsSciInput ? "text" : "decimal"}
+                inputMode="decimal"
                 dir="ltr"
                 value={input}
                 onChange={(e) => {
@@ -405,35 +402,34 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") handleCheck()
                 }}
-                placeholder={needsSciInput ? "2,04×10^-4" : "0,0"}
-                className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-300 px-2.5 text-center text-base font-semibold text-[#0F172A] tabular-nums focus:border-[#111827] focus:outline-none"
+                placeholder="0,0"
+                className="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 text-center text-base font-semibold text-[#0F172A] tabular-nums focus:border-[#111827] focus:outline-none"
               />
-              <button
-                type="button"
-                aria-label="زيادة القيمة"
-                onClick={() => adjustInput(stepSize)}
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F172A] active:scale-95"
-              >
-                <PlusIcon className="size-4" aria-hidden="true" />
-              </button>
               <Formula tex={q.unitTex} className="shrink-0 text-base text-[#475569]" />
             </div>
 
-            {needsSciInput && (
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  data-testid="insert-sci-btn"
-                  onClick={insertSciNotation}
-                  className="inline-flex min-h-9 items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 text-base font-semibold text-[#312E81] active:scale-95"
-                >
-                  <Formula tex="\times 10^{n}" />
-                </button>
-                <span className="text-base text-[#475569]">
-                  يقبل صيغة <Formula tex="2{,}04\times 10^{-4}" /> أو <span dir="ltr">e-4</span>
-                </span>
-              </div>
-            )}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                data-testid="insert-minus-btn"
+                aria-label="إدراج إشارة سالبة"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={insertMinus}
+                className="inline-flex min-h-10 min-w-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-base font-bold text-[#0F172A] active:scale-95"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                data-testid="insert-sci-btn"
+                aria-label="إدراج أس عشري"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={insertSciToken}
+                className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-base font-bold text-[#0F172A] active:scale-95"
+              >
+                <Formula tex="\times 10^{\square}" />
+              </button>
+            </div>
           </div>
 
           {feedback && (
