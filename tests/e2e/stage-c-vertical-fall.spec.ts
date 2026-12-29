@@ -140,3 +140,52 @@ for (const vp of VIEWPORTS) {
     })
   })
 }
+
+test("Stage C.2/C.3: HintLadder writes progress and RecipeCard has zero internal codes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/mechanics/exams/E10/")
+  await page.evaluate(() => document.fonts.ready)
+
+  const hintBtn = page.getByTestId("hint-ladder-btn")
+  await expect(hintBtn).toBeVisible()
+  for (let i = 0; i < 4; i++) {
+    await hintBtn.click()
+  }
+  await expect(page.getByTestId("hint-ladder-list")).toBeVisible()
+  const examScroll = await page.evaluate(
+    () => document.documentElement.scrollHeight - window.innerHeight
+  )
+  expect(examScroll).toBeLessThanOrEqual(2)
+  await page.screenshot({ path: `${OUT_DIR}/exam-hint-ladder-390x844.png`, fullPage: false })
+
+  // Submit answer and confirm pattern attempt is persisted
+  await page.locator("#exam-answer-input").fill("10")
+  await page.getByTestId("primary-cta").click()
+  const stored = await page.evaluate(() => window.localStorage.getItem("physic-bac-progress-v1"))
+  expect(stored).not.toBeNull()
+  expect(stored!).toContain("F4")
+
+  // Desktop screenshot of hint ladder
+  await page.setViewportSize({ width: 1366, height: 650 })
+  await page.screenshot({ path: `${OUT_DIR}/exam-hint-ladder-1366x650.png`, fullPage: false })
+
+  // Lesson 1 recap shows RecipeCard with zero internal codes (walk real flow)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/mechanics/lessons/regimes/")
+  await page.evaluate(() => document.fonts.ready)
+  await page.getByTestId("primary-cta").click() // hook -> predict
+  await page.getByRole("radio").nth(1).click() // correct curve
+  await page.getByTestId("primary-cta").click() // check predict
+  await page.getByTestId("primary-cta").click() // -> explore
+  await page.getByTestId("primary-cta").click() // -> name
+  await page.getByTestId("primary-cta").click() // -> check
+  await page.getByRole("radio").nth(0).click() // correct check
+  await page.getByTestId("primary-cta").click() // check answer
+  await page.getByTestId("primary-cta").click() // -> worked
+  await page.getByTestId("primary-cta").click() // -> recap
+  await expect(page.getByTestId("recipe-card")).toBeVisible()
+  await assertCleanText(page, "lesson 1 recap recipe card")
+  await page.screenshot({ path: `${OUT_DIR}/lesson-recap-recipe-390x844.png`, fullPage: false })
+})

@@ -4,17 +4,18 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 
 interface RecipeCardProps {
-  patternId: string
+  /** Kept optional for backwards compatibility; never shown to students. */
+  patternId?: string
   titleAr: string
   steps: string[]
 }
 
-export function RecipeCard({ patternId, titleAr, steps }: RecipeCardProps) {
+export function RecipeCard({ titleAr, steps }: RecipeCardProps) {
   const [copied, setCopied] = useState(false)
 
   async function handleCopy() {
     const text = [
-      `بطاقة الخطوات — ${patternId}: ${titleAr}`,
+      `بطاقة الخطوات: ${titleAr}`,
       ...steps.map((s, i) => `${i + 1}. ${s}`),
     ].join("\n")
     try {
@@ -28,23 +29,24 @@ export function RecipeCard({ patternId, titleAr, steps }: RecipeCardProps) {
 
   return (
     <section
-      aria-label={`بطاقة الخطوات للنمط ${patternId}`}
-      className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4"
+      data-testid="recipe-card"
+      aria-label={`بطاقة الخطوات: ${titleAr}`}
+      className="flex flex-col gap-2.5 rounded-2xl border border-indigo-100 bg-white p-3.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-foreground">
-          بطاقة الخطوات ({patternId})
-        </h3>
+        <h2 className="text-base font-bold text-[#0F172A]">
+          بطاقة الخطوات
+        </h2>
         <Button
           type="button"
           variant="outline"
           size="sm"
           onClick={handleCopy}
-          className="min-h-11 gap-1.5 rounded-md px-3 active:scale-[0.97]"
+          className="min-h-10 gap-1.5 rounded-xl px-3 text-base font-semibold active:scale-[0.97]"
         >
           {copied ? (
             <>
-              <CheckIcon className="size-4 text-vec-v" aria-hidden="true" />
+              <CheckIcon className="size-4 text-emerald-700" aria-hidden="true" />
               <span>تم النسخ</span>
             </>
           ) : (
@@ -56,13 +58,13 @@ export function RecipeCard({ patternId, titleAr, steps }: RecipeCardProps) {
         </Button>
       </div>
 
-      <ol className="flex flex-col gap-2 text-sm text-foreground">
+      <ol className="flex flex-col gap-1.5 text-base text-[#0F172A]">
         {steps.map((line, i) => (
           <li key={i} className="flex items-start gap-2.5">
-            <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm bg-primary/10 text-xs font-bold text-primary tabular-nums">
+            <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-base font-bold text-[#312E81] tabular-nums">
               {i + 1}
             </span>
-            <span className="leading-relaxed">{line}</span>
+            <span className="leading-snug">{line}</span>
           </li>
         ))}
       </ol>

@@ -111,11 +111,26 @@ export function formatPlainNumber(value: number, sigFigs = 3): string {
 }
 
 /**
- * Accepts either decimal comma (12,5) or decimal point (12.5).
+ * Accepts decimal comma (12,5), decimal point (12.5), JS exponent (2,04e-4),
+ * or textbook scientific notation (2,04×10^-4, 2.04*10^-4, 2.04x10^-4).
  */
 export function parseNumber(raw: string): number | null {
-  const cleaned = raw.trim().replace(/\s+/g, "").replace(",", ".")
+  const cleaned = raw
+    .trim()
+    .replace(/\s+/g, "")
+    .replace(/,/g, ".")
+    .replace(/×|\*/g, "x")
+    .replace(/−/g, "-")
   if (!cleaned) return null
+
+  const sciMatch = cleaned.match(/^([+-]?\d+(?:\.\d+)?)[xX]10\^?([+-]?\d+)$/)
+  if (sciMatch) {
+    const mantissa = Number(sciMatch[1])
+    const exp = Number(sciMatch[2])
+    const result = mantissa * 10 ** exp
+    return Number.isFinite(result) ? result : null
+  }
+
   const num = Number(cleaned)
   return Number.isFinite(num) ? num : null
 }

@@ -13,6 +13,7 @@ import {
   VTPlotSvg,
 } from "@/components/lesson/LessonFigures"
 import { Formula } from "@/components/primitives/Formula"
+import { RecipeCard } from "@/components/pattern/RecipeCard"
 import { FocusScreenShell } from "@/components/shell/FocusScreenShell"
 import { generateE10 } from "@/engine/generate/e10"
 import { VerticalMotion } from "@/engine/physics/vertical-motion"
@@ -233,11 +234,16 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </ol>
       )}
 
-      {/* Recap celebration banner */}
+      {/* Recap celebration banner + copyable code-free recipe card */}
       {screen.type === "recap" && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-base font-bold text-emerald-900">
-          <SparklesIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
-          <span>أكملت هذا الدرس بنجاح</span>
+        <div className="flex flex-col gap-2.5">
+          <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-base font-bold text-emerald-900">
+            <SparklesIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+            <span>أكملت هذا الدرس بنجاح</span>
+          </div>
+          {screen.recipeSteps && screen.recipeSteps.length > 0 && (
+            <RecipeCard titleAr={lesson.title} steps={screen.recipeSteps} />
+          )}
         </div>
       )}
 

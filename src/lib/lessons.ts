@@ -63,6 +63,7 @@ export const lessonScreenSchema = z.object({
     label: z.string(),
     tex: z.string().optional(),
   })).optional(),
+  recipeSteps: z.array(z.string()).optional(),
   ctaLabel: z.string().optional(),
 })
 
