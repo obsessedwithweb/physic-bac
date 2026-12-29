@@ -1,7 +1,7 @@
 import { CheckIcon, FastForwardIcon, FlaskConicalIcon, PlayIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
-import { DesignMascot } from "@/components/design/DesignMascot"
+import { Mascot } from "@/components/brand/Mascot"
 import { SkipQuizDialog } from "@/components/mechanics/SkipQuizDialog"
 import { DirectionProvider } from "@/components/ui/direction"
 import { EXTRA_VERTICAL_FALL_EXAMS } from "@/lib/exams"
@@ -158,7 +158,7 @@ export function ChapterPath() {
         {/* Header card with mascot + Arabic progress badge (0 من 10) + skip quiz */}
         <section className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-indigo-100 bg-white px-4 py-3">
           <div className="flex items-center gap-3">
-            <DesignMascot variant="noqta" mood="happy" size={44} />
+            <Mascot variant="noqta" mood="happy" size={44} />
             <div className="flex flex-col">
               <h1 className="text-xl font-bold text-[#0F172A] sm:text-2xl">
                 {topic === "fall" ? "السقوط الشاقولي" : "قوانين نيوتن والمستوي"}

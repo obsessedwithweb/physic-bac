@@ -2,6 +2,7 @@ id: lesson-plane-4
 slug: action-reaction
 order: 4
 chapterSlug: mechanics
+topic: plane
 title: من يدفع من؟
 subtitle: مبدأ الفعلين المتبادلين
 nextHref: /mechanics/lessons/pull-force/
@@ -13,7 +14,7 @@ screens:
     title: متزلجان يقفان على الجليد؛ يدفع أحدهما الآخر فيتراجع الاثنان!
     body: كل فعل يرافقه رد فعل يساويه في الشدة ويعاكسه في الجهة، ويؤثر كل منهما على جسم مختلف.
     mascotMood: curious
-    figure: forces
+    figure: two-skaters
     ctaLabel: لنفهم القاعدتين
 
   - id: lp4-predict
@@ -21,7 +22,7 @@ screens:
     eyebrow: توقّع قبل المحاكاة
     title: هل يلغي شعاعا الفعل وردّ الفعل بعضهما البعض؟
     mascotMood: curious
-    figure: forces
+    figure: two-skaters
     choices:
       - id: no
         label: لا، لأنهما يؤثران على جسمين مختلفين
@@ -40,20 +41,22 @@ screens:
   - id: lp4-explore
     type: explore
     eyebrow: جرّب بنفسك
-    title: قارن شدّتي القوتين عند تغيّر الكتلة
-    body: الشدتان متساويتان دائماً، لكن الجسم الأخف يكتسب تسارعاً أكبر.
+    title: اضغط ليدفع المتزلجان بعضهما ولاحظ القوتين
+    body: الشدتان متساويتان دائماً، وتؤثر كل قوة على متزلج مختلف.
     mascotMood: think
-    figure: mass-k-vt
+    figure: two-skaters
     exploreControls:
-      - kind: slider
-        key: m
-        symbol: m
-        label: كتلة المتزلج
-        unit: kg
-        min: 50
-        max: 150
-        step: 10
-        initial: 80
+      - kind: toggle
+        key: pushSkaters
+        labelOn: "الدفع: مُفعّل"
+        labelOff: "ادفع المتزلجين"
+        initial: false
+    exploreGoal:
+      label: "الهدف: فعّل الدفع لتظهر القوتان المتبادلتان."
+      key: pushSkaters
+      op: eq
+      target: true
+      doneLabel: "صحيح! تراجع المتزلجان مع تساوي الشدتين."
     ctaLabel: متابعة
 
   - id: lp4-name
@@ -63,7 +66,7 @@ screens:
     body: إذا أثّر جسم أول على جسم ثانٍ بقوة، فإن الثاني يؤثر على الأول بقوة تساويها شدة وتعاكسها جهة.
     formula: \vec{F}_{A/B} = -\vec{F}_{B/A}
     mascotMood: happy
-    figure: forces
+    figure: two-skaters
     ctaLabel: فهمت، اختبرني
 
   - id: lp4-check
@@ -71,7 +74,7 @@ screens:
     eyebrow: تحقّق سريع
     title: ما رد الفعل الموافق لقوة جذب الأرض لك؟
     mascotMood: think
-    figure: forces
+    figure: two-skaters
     choices:
       - id: earth-pull
         label: قوة جذبك للأرض نحو الأعلى
@@ -93,7 +96,7 @@ screens:
     title: التمييز بين القوى الداخلية والخارجية
     formula: \vec{F}_{A/B} = -\vec{F}_{B/A}
     mascotMood: happy
-    figure: forces
+    figure: two-skaters
     workedSteps:
       - label: "إذا كانت الجملة جسماً واحداً فالقوة المتبادلة خارجية."
       - label: "إذا شملت الجملة الجسمين معاً فتصبح القوتان داخليتين."
@@ -101,12 +104,13 @@ screens:
 
   - id: lp4-recap
     type: recap
-    eyebrow: أحسنت
-    title: أصبحت تفرّق بدقة بين القوى المتبادلة
+    eyebrow: مهمة المختبر
+    title: قارن الاحتكاك ورد الفعل عند 30°
     body: "احرص دائماً على تحديد الجملة قبل عدّ القوى الخارجية."
     formula: \vec{F}_{A/B} = -\vec{F}_{B/A}
     mascotMood: happy
-    figure: forces
+    figure: plane-lab-mission
+    missionId: compare-wood-rubber
     recipeSteps:
       - "قوتا الفعل وردّ الفعل لهما نفس الحامل ونفس الشدة وجهتان متعاكستان."
       - "تؤثران على جسمين مختلفين فلا تتعادلان."

@@ -2,6 +2,7 @@ id: lesson-plane-8
 slug: energy-conservation
 order: 10
 chapterSlug: mechanics
+topic: plane
 title: بأي سرعة يصل إلى الأسفل؟
 subtitle: عمل القوى ومعادلة انحفاظ الطاقة
 nextHref: /mechanics/exams/braking-car/
@@ -13,7 +14,7 @@ screens:
     title: عندما ينزلق جسم على مسار مائل دون احتكاك، هل تتغيّر سرعته النهائية بتغيّر المسار؟
     body: عمل الثقل يتعلق بالارتفاع فقط، لذلك تصل الأجسام بنفس السرعة عند نفس المستوى الأفقي.
     mascotMood: curious
-    figure: forces
+    figure: energy-bars
     ctaLabel: لنفهم الطاقة
 
   - id: lp8-predict
@@ -21,21 +22,18 @@ screens:
     eyebrow: توقّع قبل المحاكاة
     title: إذا أخذنا الجملة (جسم + أرض) دون احتكاك، كيف يتغيّر مجموع الطاقة الحركية والكامنة؟
     mascotMood: curious
-    figure: vt-plot
+    figure: energy-bars
     choices:
       - id: const
         label: يبقى ثابتاً دوماً
-        curve: flat
         correct: true
         feedback: صحيح. تتحوّل الطاقة الكامنة الثقالية إلى طاقة حركية دون ضياع.
       - id: inc
         label: يزداد مع الزمن
-        curve: linear
         correct: false
         feedback: لا تزداد الطاقة الكلية إلا بوجود عمل محرّك خارجي.
       - id: dec
         label: يتناقص حتى الصفر
-        curve: down
         correct: false
         feedback: التناقص يحدث فقط عند وجود احتكاك يحوّل جزءاً إلى حرارة.
     ctaLabel: تحقّق من توقّعك
@@ -43,18 +41,31 @@ screens:
   - id: lp8-explore
     type: explore
     eyebrow: جرّب بنفسك
-    title: قارن الطاقة الحركية مع عمل قوة الاحتكاك
-    body: عند وجود احتكاك يُنقص عمل الاحتكاك السالب من الطاقة النهائية للجملة.
+    title: حرّك الجسم على المائل وراقب تحوّل الطاقة
+    body: كلما نزل الجسم تحوّلت الطاقة الكامنة الثقالية إلى طاقة حركية.
     mascotMood: think
-    figure: av-plot
-    exploreParam:
-      symbol: k
-      label: قوة الاحتكاك
-      unit: N
-      min: 40
-      max: 140
-      step: 5
-      initial: 80
+    figure: energy-bars
+    exploreControls:
+      - kind: slider
+        key: posFrac
+        symbol: x/L
+        label: موضع الجسم على المائل
+        unit: ""
+        min: 0
+        max: 1
+        step: 0.1
+        initial: 0.1
+      - kind: toggle
+        key: systemEarth
+        labelOn: "الجملة: جسم + أرض"
+        labelOff: "الجملة: جسم فقط"
+        initial: true
+    exploreGoal:
+      label: "الهدف: حرّك الموضع إلى 0.8 أو أكثر لملاحظة غلبة الطاقة الحركية."
+      key: posFrac
+      op: gte
+      target: 0.8
+      doneLabel: "أحسنت! تحوّلت معظم الطاقة الكامنة إلى طاقة حركية."
     ctaLabel: متابعة
 
   - id: lp8-name
@@ -64,7 +75,7 @@ screens:
     body: الطاقة الابتدائية زائد العمل المستقبل ناقص العمل المقدّم تساوي الطاقة النهائية.
     formula: E_{c1} + W(\vec{P}) - |W(\vec{f})| = E_{c2}
     mascotMood: happy
-    figure: forces
+    figure: energy-bars
     ctaLabel: فهمت، اختبرني
 
   - id: lp8-check
@@ -72,7 +83,7 @@ screens:
     eyebrow: تحقّق سريع
     title: ما الخطأ الشائع عند اختيار الجملة (جسم + أرض)؟
     mascotMood: think
-    figure: forces
+    figure: energy-bars
     choices:
       - id: both
         label: حساب الطاقة الكامنة وعمل الثقل معاً
@@ -94,7 +105,7 @@ screens:
     title: حساب مسافة التوقف من معادلة الطاقة
     formula: \frac{1}{2}m\,v_0^2 = f\,d
     mascotMood: happy
-    figure: forces
+    figure: energy-bars
     workedSteps:
       - label: "حدّد الجملة (الجسم) والموضعين الابتدائي والنهائي."
       - label: "اكتب معادلة انحفاظ الطاقة مع إهمال عمل الثقل على الأفقي."
@@ -105,12 +116,13 @@ screens:
 
   - id: lp8-recap
     type: recap
-    eyebrow: أحسنت
-    title: أصبحت تحلّ مسائل الطاقة دون تكرار الثقل
+    eyebrow: مهمة المختبر
+    title: وازن الاحتكاك عند 30°
     body: "ابدأ دائماً بتحديد الجملة قبل كتابة معادلة انحفاظ الطاقة."
     formula: \frac{1}{2}m\,v_0^2 = f\,d
     mascotMood: happy
-    figure: forces
+    figure: plane-lab-mission
+    missionId: compare-wood-rubber
     recipeSteps:
       - "اختر الجملة (جسم فقط أو جسم + أرض)."
       - "لا تحسب عمل الثقل والطاقة الكامنة الثقالية معاً."

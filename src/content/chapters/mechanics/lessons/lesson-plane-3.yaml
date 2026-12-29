@@ -2,6 +2,7 @@ id: lesson-plane-3
 slug: second-law
 order: 3
 chapterSlug: mechanics
+topic: plane
 title: دفعتان مختلفتان، أيّ تسارع؟
 subtitle: القانون الثاني لنيوتن
 nextHref: /mechanics/lessons/action-reaction/
@@ -13,7 +14,7 @@ screens:
     title: إذا دفعت عربة فارغة وأخرى محمّلة بنفس القوة، أيهما تتسارع أسرع؟
     body: كلما كبرت الكتلة قلّ التسارع تحت نفس محصلة القوى.
     mascotMood: curious
-    figure: forces
+    figure: flat-surface
     ctaLabel: لنختبر العلاقة
 
   - id: lp3-predict
@@ -21,7 +22,7 @@ screens:
     eyebrow: توقّع قبل المحاكاة
     title: إذا ضاعفنا محصلة القوى وبقيت الكتلة ثابتة، ماذا يحدث للتسارع؟
     mascotMood: curious
-    figure: vt-plot
+    figure: plane-vt
     choices:
       - id: double
         label: يتضاعف التسارع
@@ -43,29 +44,35 @@ screens:
   - id: lp3-explore
     type: explore
     eyebrow: جرّب بنفسك
-    title: غيّر الكتلة والقوة ولاحظ تغيّر التسارع
-    body: النسبة بين محصلة القوى والكتلة تحدد مقدار التسارع في كل لحظة.
+    title: غيّر زاوية الميل والاحتكاك لمشاهدة التسارع في البيان
+    body: ميل خط السرعة يمثّل التسارع الناتج عن محصلة القوى.
     mascotMood: think
-    figure: mass-k-vt
+    figure: plane-vt
     exploreControls:
       - kind: slider
-        key: m
-        symbol: m
-        label: الكتلة
-        unit: kg
-        min: 50
-        max: 150
-        step: 10
-        initial: 100
-      - kind: slider
-        key: k
-        symbol: k
-        label: القوة المقاومة
-        unit: N
-        min: 40
-        max: 140
+        key: angleDeg
+        symbol: \alpha
+        label: زاوية الميل
+        unit: "°"
+        min: 10
+        max: 45
         step: 5
-        initial: 80
+        initial: 20
+      - kind: slider
+        key: frictionN
+        symbol: f
+        label: الاحتكاك
+        unit: N
+        min: 0
+        max: 12
+        step: 2
+        initial: 4
+    exploreGoal:
+      label: "الهدف: اجعل الاحتكاك 0 N لترى أعلى تسارع عند هذه الزاوية."
+      key: frictionN
+      op: eq
+      target: 0
+      doneLabel: "ممتاز! انعدم الاحتكاك فبلغ التسارع أقصاه."
     ctaLabel: متابعة
 
   - id: lp3-name
@@ -75,7 +82,7 @@ screens:
     body: في مرجع غاليلي، المجموع الشعاعي للقوى الخارجية يساوي جداء الكتلة في شعاع التسارع.
     formula: \sum \vec{F}_{\mathrm{ext}} = m\,\vec{a}_G
     mascotMood: happy
-    figure: forces
+    figure: incline-scene
     ctaLabel: فهمت، اختبرني
 
   - id: lp3-check
@@ -83,7 +90,7 @@ screens:
     eyebrow: تحقّق سريع
     title: ما جهة شعاع التسارع مقارنة بجهة محصلة القوى؟
     mascotMood: think
-    figure: forces
+    figure: incline-scene
     choices:
       - id: same-dir
         label: نفس جهة محصلة القوى دوماً
@@ -105,7 +112,7 @@ screens:
     title: حساب التسارع من القانون الثاني
     formula: a = \frac{\sum F_x}{m}
     mascotMood: happy
-    figure: forces
+    figure: incline-scene
     workedSteps:
       - label: "اكتب العلاقة الشعاعية للقانون الثاني."
         tex: \sum \vec{F}_{\mathrm{ext}} = m\,\vec{a}
@@ -115,12 +122,13 @@ screens:
 
   - id: lp3-recap
     type: recap
-    eyebrow: أحسنت
-    title: أصبحت جاهزاً لتطبيق القانون الثاني لنيوتن
+    eyebrow: مهمة المختبر
+    title: اختبر التسارع على الجليد دون احتكاك
     body: "هذا القانون هو حجر الأساس في كل تمارين الميكانيك."
     formula: \sum \vec{F}_{\mathrm{ext}} = m\,\vec{a}
     mascotMood: happy
-    figure: forces
+    figure: plane-lab-mission
+    missionId: ice-frictionless
     recipeSteps:
       - "حدّد الجملة والمرجع الغاليلي وأحصِ القوى الخارجية."
       - "اكتب العلاقة الشعاعية للقانون الثاني لنيوتن."

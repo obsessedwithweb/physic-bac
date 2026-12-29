@@ -2,6 +2,7 @@ id: lesson-plane-1
 slug: inertia
 order: 1
 chapterSlug: mechanics
+topic: plane
 title: لماذا يتوقف الصندوق الذي دفعته؟
 subtitle: مبدأ العطالة والمرجع الغاليلي
 nextHref: /mechanics/lessons/galilean-frame/
@@ -13,7 +14,7 @@ screens:
     title: لماذا يتوقف صندوق دفعته على الأرض ولا يتوقف قرص على الجليد؟
     body: الجسم لا يتوقف من تلقاء نفسه، بل توقفه محصلة القوى التي تعاكس حركته.
     mascotMood: curious
-    figure: forces
+    figure: flat-surface
     ctaLabel: لنكتشف السبب
 
   - id: lp1-predict
@@ -21,7 +22,7 @@ screens:
     eyebrow: توقّع قبل المحاكاة
     title: إذا أزلنا الاحتكاك تماماً عن جسم متحرّك، كيف تبقى سرعته؟
     mascotMood: curious
-    figure: vt-plot
+    figure: plane-vt
     choices:
       - id: const
         label: ثابتة لا تتغيّر
@@ -43,18 +44,26 @@ screens:
   - id: lp1-explore
     type: explore
     eyebrow: جرّب بنفسك
-    title: قلّل الاحتكاك وشاهد تغيّر ميل منحنى السرعة
-    body: كلما صغرت مقاومة السطح اقترب المنحنى من الخط الأفقي ذي السرعة الثابتة.
+    title: قلّل الاحتكاك خطوة بخطوة حتى تنعدم محصلة القوى
+    body: عندما يصبح الاحتكاك معادلاً لقوة الدفع تنعدم المحصلة وتثبت السرعة.
     mascotMood: think
-    figure: av-plot
-    exploreParam:
-      symbol: k
-      label: معامل المقاومة
-      unit: N
-      min: 40
-      max: 140
-      step: 5
-      initial: 80
+    figure: flat-surface
+    exploreControls:
+      - kind: slider
+        key: frictionN
+        symbol: f
+        label: قوة الاحتكاك
+        unit: N
+        min: 0
+        max: 12
+        step: 2
+        initial: 10
+    exploreGoal:
+      label: "الهدف: اضبط الاحتكاك على 6 N لتتعادل القوى (محصلة القوى = 0)."
+      key: frictionN
+      op: eq
+      target: 6
+      doneLabel: "رائع! تعادلت قوة الدفع والاحتكاك فانعدمت محصلة القوى."
     ctaLabel: متابعة
 
   - id: lp1-name
@@ -64,7 +73,7 @@ screens:
     body: يحافظ كل جسم على سكونه أو حركته المستقيمة المنتظمة إذا انعدمت محصلة القوى الخارجية المؤثرة عليه.
     formula: \sum \vec{F}_{\mathrm{ext}} = \vec{0}
     mascotMood: happy
-    figure: forces
+    figure: flat-surface
     ctaLabel: فهمت، اختبرني
 
   - id: lp1-check
@@ -72,7 +81,7 @@ screens:
     eyebrow: تحقّق سريع
     title: ما الشرط الدقيق ليبقى جسم في حركة مستقيمة منتظمة؟
     mascotMood: think
-    figure: forces
+    figure: flat-surface
     choices:
       - id: sum-zero
         label: انعدام محصلة القوى الخارجية
@@ -94,7 +103,7 @@ screens:
     title: تحليل جسم يتحرك بسرعة ثابتة
     formula: \vec{P} + \vec{R} + \vec{f} = \vec{0}
     mascotMood: happy
-    figure: forces
+    figure: flat-surface
     workedSteps:
       - label: نتحقّق أن المسار مستقيم والسرعة ثابتة.
       - label: نطبّق مبدأ العطالة فنكتب أن محصلة القوى معدومة.
@@ -103,12 +112,13 @@ screens:
 
   - id: lp1-recap
     type: recap
-    eyebrow: أحسنت
-    title: أصبحت تميّز شرط التوازن والحركة المنتظمة
+    eyebrow: مهمة المختبر
+    title: أوقف الصندوق عند البداية بتوازن القوى
     body: "قل دائماً محصلة القوى الخارجية عند صياغة القانون الأول لنيوتن."
     formula: \sum \vec{F}_{\mathrm{ext}} = \vec{0}
     mascotMood: happy
-    figure: forces
+    figure: plane-lab-mission
+    missionId: keep-static
     recipeSteps:
       - "تحقّق من المرجع الغاليلي قبل تطبيق مبدأ العطالة."
       - "استعمل عبارة محصلة القوى لا عبارة قوة واحدة."

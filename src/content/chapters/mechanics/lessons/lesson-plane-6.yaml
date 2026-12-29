@@ -2,6 +2,7 @@ id: lesson-plane-6
 slug: inclined-plane
 order: 8
 chapterSlug: mechanics
+topic: plane
 title: لماذا ينزلق الصندوق على المستوي المائل؟
 subtitle: تحليل الثقل وحساب التسارع على المائل
 nextHref: /mechanics/exams/incline-camera/
@@ -13,7 +14,7 @@ screens:
     title: لماذا يبدأ الصندوق بالانزلاق عندما نميل السطح أكثر؟
     body: كلما زادت زاوية الميل كبرت مركبة الثقل الموازية للسطح حتى تتغلب على الاحتكاك.
     mascotMood: curious
-    figure: forces
+    figure: incline-scene
     ctaLabel: لنحلّل الثقل
 
   - id: lp6-predict
@@ -21,21 +22,18 @@ screens:
     eyebrow: توقّع قبل المحاكاة
     title: إذا ضاعفنا الكتلة على مستوٍ أملس دون احتكاك، ماذا يحدث للتسارع؟
     mascotMood: curious
-    figure: forces
+    figure: incline-scene
     choices:
       - id: same
         label: يبقى التسارع نفسه
-        curve: flat
         correct: true
         feedback: صحيح. تختزل الكتلة من طرفي المعادلة فيبقى التسارع g sin α.
       - id: double
         label: يتضاعف التسارع
-        curve: linear
         correct: false
         feedback: يزيد الثقل لكن تزداد العطالة بنفس النسبة.
       - id: half
         label: ينقص إلى النصف
-        curve: down
         correct: false
         feedback: القوة المحرّكة تزداد مع الكتلة فتوازنها.
     ctaLabel: تحقّق من توقّعك
@@ -43,18 +41,31 @@ screens:
   - id: lp6-explore
     type: explore
     eyebrow: جرّب بنفسك
-    title: قارن مركبة الثقل مع الاحتكاك على المستوي
-    body: يمكنك تجربة ذلك مباشرة في مختبر المستوي المائل.
+    title: حلّل الثقل إلى مركبتيه وغيّر زاوية الميل
+    body: راقب كيف تكبر المركبة الموازية للسطح كلما زادت الزاوية α.
     mascotMood: think
-    figure: av-plot
-    exploreParam:
-      symbol: k
-      label: معامل الاحتكاك
-      unit: N
-      min: 40
-      max: 140
-      step: 5
-      initial: 80
+    figure: incline-scene
+    exploreControls:
+      - kind: slider
+        key: angleDeg
+        symbol: \alpha
+        label: زاوية الميل
+        unit: "°"
+        min: 10
+        max: 45
+        step: 5
+        initial: 15
+      - kind: toggle
+        key: splitP
+        labelOn: "تحليل P: ظاهر"
+        labelOff: "أظهر تحليل P"
+        initial: false
+    exploreGoal:
+      label: "الهدف: فعّل «تحليل P» لإظهار المركبتين الموازية والعمودية."
+      key: splitP
+      op: eq
+      target: true
+      doneLabel: "ممتاز! Px هي المركبة الموازية التي تحرّك الصندوق."
     ctaLabel: متابعة
 
   - id: lp6-name
@@ -64,7 +75,7 @@ screens:
     body: عند الإسقاط على محور موازٍ للمستوي نحو الأسفل نحصل على عبارة التسارع.
     formula: a = g \sin\alpha - \frac{f}{m}
     mascotMood: happy
-    figure: forces
+    figure: incline-scene
     ctaLabel: فهمت، اختبرني
 
   - id: lp6-check
@@ -72,7 +83,7 @@ screens:
     eyebrow: تحقّق سريع
     title: ما عبارة التسارع عندما يكون السطح أملس دون احتكاك؟
     mascotMood: think
-    figure: forces
+    figure: incline-scene
     choices:
       - id: gsin
         label: يساوي g sin α
@@ -94,7 +105,7 @@ screens:
     title: إيجاد التسارع على مستوٍ مائل
     formula: a = g\sin\alpha - \frac{f}{m}
     mascotMood: happy
-    figure: forces
+    figure: incline-scene
     workedSteps:
       - label: "نحلّل الثقل إلى مركبتين: موازية للسطح وعمودية عليه."
         tex: P_x = m\,g\sin\alpha
@@ -106,12 +117,13 @@ screens:
 
   - id: lp6-recap
     type: recap
-    eyebrow: أحسنت
-    title: أنت جاهز لحل تمرين المستوي المائل
-    body: "طبّق الآن قراءة البيان وحساب الاحتكاك على تمرين بكالوريا."
+    eyebrow: مهمة المختبر
+    title: حلّل شعاع الثقل أثناء الانزلاق
+    body: "طبّق الآن تحليل الثقل وحساب التسارع في المختبر."
     formula: a = g\sin\alpha - \frac{f}{m}
     mascotMood: happy
-    figure: av-plot
+    figure: plane-lab-mission
+    missionId: split-weight-slide
     recipeSteps:
       - "حلّل الثقل إلى مركبة موازية للمائل (sin) وعمودية (cos)."
       - "أسقط القوى على محور الحركة الموازي للسطح."

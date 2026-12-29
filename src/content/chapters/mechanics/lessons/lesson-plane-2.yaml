@@ -2,6 +2,7 @@ id: lesson-plane-2
 slug: galilean-frame
 order: 2
 chapterSlug: mechanics
+topic: plane
 title: لماذا يميل الخيط في الحافلة؟
 subtitle: المرجع الغاليلي ونسبية الحركة
 nextHref: /mechanics/lessons/second-law/
@@ -13,7 +14,7 @@ screens:
     title: عندما تتسارع الحافلة فجأة، لماذا يميل خيط معلّق بسقفها نحو الخلف؟
     body: المشاهد داخل الحافلة المتسارعة يرى حركة لا تفسّرها القوى الحقيقية وحدها.
     mascotMood: curious
-    figure: forces
+    figure: cart-pendulum
     ctaLabel: لنكتشف السبب
 
   - id: lp2-predict
@@ -21,7 +22,7 @@ screens:
     eyebrow: توقّع قبل المحاكاة
     title: أي المرجعين يُعتبر غاليلياً لدراسة حركة الخيط أثناء تسارع الحافلة؟
     mascotMood: curious
-    figure: forces
+    figure: cart-pendulum
     choices:
       - id: ground
         label: المرجع السطحي الأرضي
@@ -40,18 +41,31 @@ screens:
   - id: lp2-explore
     type: explore
     eyebrow: جرّب بنفسك
-    title: قارن الحركة من الأرض ومن داخل الحافلة
-    body: في المرجع السطحي الأرضي تنطبق قوانين نيوتن دون الحاجة لأي قوى وهمية.
+    title: بدّل بين منظر الأرض ومنظر داخل الحافلة
+    body: كلما زاد تسارع الحافلة زادت زاوية ميل الخيط نحو الخلف.
     mascotMood: think
-    figure: vt-plot
-    exploreParam:
-      symbol: k
-      label: تسارع المرجع
-      unit: m/s²
-      min: 40
-      max: 140
-      step: 5
-      initial: 80
+    figure: cart-pendulum
+    exploreControls:
+      - kind: slider
+        key: cartAccel
+        symbol: a
+        label: تسارع الحافلة
+        unit: m/s²
+        min: 0
+        max: 10
+        step: 1
+        initial: 4
+      - kind: toggle
+        key: busView
+        labelOn: "المنظر: داخل الحافلة"
+        labelOff: "المنظر: من الأرض"
+        initial: false
+    exploreGoal:
+      label: "الهدف: بدّل إلى منظر داخل الحافلة لمقارنة المرجعين."
+      key: busView
+      op: eq
+      target: true
+      doneLabel: "أحسنت! الحافلة المتسارعة مرجع غير غاليلي."
     ctaLabel: متابعة
 
   - id: lp2-name
@@ -61,7 +75,7 @@ screens:
     body: المرجع الغاليلي هو مرجع يتحقق فيه مبدأ العطالة، ونختاره حسب مدة ومكان الحركة.
     formula: \sum \vec{F}_{\mathrm{ext}} = m\,\vec{a}
     mascotMood: happy
-    figure: forces
+    figure: cart-pendulum
     ctaLabel: فهمت، اختبرني
 
   - id: lp2-check
@@ -69,7 +83,7 @@ screens:
     eyebrow: تحقّق سريع
     title: أي مرجع نختاره لدراسة حركة صندوق على مستوٍ مائل؟
     mascotMood: think
-    figure: forces
+    figure: incline-scene
     choices:
       - id: surface
         label: المرجع السطحي الأرضي
@@ -90,7 +104,7 @@ screens:
     eyebrow: مثال محلول
     title: صياغة اختيار المرجع في ورقة الامتحان
     mascotMood: happy
-    figure: forces
+    figure: cart-pendulum
     workedSteps:
       - label: "ندرس حركة مركز عطالة الجسم في مرجع سطحي أرضي."
       - label: "نعتبره غاليلياً لأن مدة الحركة قصيرة جداً."
@@ -98,11 +112,12 @@ screens:
 
   - id: lp2-recap
     type: recap
-    eyebrow: أحسنت
-    title: أصبحت تختار المرجع المناسب بثقة
+    eyebrow: مهمة المختبر
+    title: طبّق دراسة الحركة في مرجع سطحي أرضي
     body: "في الميكانيك الأرضي نستعمل المرجع السطحي الأرضي دائماً دون أي قوى وهمية."
     mascotMood: happy
-    figure: forces
+    figure: plane-lab-mission
+    missionId: wood-incline-slide
     recipeSteps:
       - "اذكر اسم المرجع (سطحي أرضي للحركات الأرضية)."
       - "برّر اعتباره غاليلياً بقصر مدة التجربة."

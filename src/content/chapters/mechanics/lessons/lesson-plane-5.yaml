@@ -2,6 +2,7 @@ id: lesson-plane-5
 slug: pull-force
 order: 7
 chapterSlug: mechanics
+topic: plane
 title: كيف نسحب بأقل جهد؟
 subtitle: الإسقاط على محورين مع قوة جرّ مائلة واحتكاك
 nextHref: /mechanics/lessons/inclined-plane/
@@ -13,7 +14,7 @@ screens:
     title: لماذا يسهل سحب صندوق بحبل مائل للأعلى بدل سحبه أفقياً؟
     body: المركبة العمودية لقوة الجر تخفّض رد الفعل الناظمي وتجعل تحريك الصندوق أيسر.
     mascotMood: curious
-    figure: forces
+    figure: angled-pull
     ctaLabel: لنحلّل القوى
 
   - id: lp5-predict
@@ -21,21 +22,18 @@ screens:
     eyebrow: توقّع قبل المحاكاة
     title: عندما نُسقط قوة جرّ مائلة بزاوية على المحور الأفقي، أي دالة نستعمل؟
     mascotMood: curious
-    figure: forces
+    figure: angled-pull
     choices:
       - id: cos
         label: جيب التمام
-        curve: linear
         correct: true
         feedback: صحيح. المركبة المجاورة للزاوية تعطى بدالة جيب التمام cos.
       - id: sin
         label: الجيب
-        curve: down
         correct: false
         feedback: دالة الجيب sin تخص المركبة العمودية المقابلة للزاوية.
       - id: none
         label: لا نُسقطها
-        curve: flat
         correct: false
         feedback: القوة المائلة لها مركبتان على المحورين الأفقي والعمودي.
     ctaLabel: تحقّق من توقّعك
@@ -43,18 +41,26 @@ screens:
   - id: lp5-explore
     type: explore
     eyebrow: جرّب بنفسك
-    title: راقب كيف تتغيّر محصلة القوى على المحور الأفقي
-    body: كلما زادت المركبة الأفقية لقوة الجر زاد التسارع.
+    title: غيّر زاوية الحبل وراقب المركبتين الأفقية والعمودية
+    body: كلما زادت زاوية الجرّ، كبرت المركبة العمودية وصغرت المركبة الأفقية.
     mascotMood: think
-    figure: av-plot
-    exploreParam:
-      symbol: k
-      label: شدّة المقاومة
-      unit: N
-      min: 40
-      max: 140
-      step: 5
-      initial: 80
+    figure: angled-pull
+    exploreControls:
+      - kind: slider
+        key: pullAngleDeg
+        symbol: \beta
+        label: زاوية الحبل
+        unit: "°"
+        min: 0
+        max: 60
+        step: 5
+        initial: 10
+    exploreGoal:
+      label: "الهدف: ارفع زاوية الحبل إلى 30° أو أكثر لملاحظة كِبر المركبة العمودية."
+      key: pullAngleDeg
+      op: gte
+      target: 30
+      doneLabel: "أحسنت! عند هذه الزاوية تظهر المركبتان بوضوح."
     ctaLabel: متابعة
 
   - id: lp5-name
@@ -64,7 +70,7 @@ screens:
     body: نسقط جميع القوى الخارجية على محور الحركة الأفقي لحساب التسارع.
     formula: F \cos\beta - f = m\,a
     mascotMood: happy
-    figure: forces
+    figure: angled-pull
     ctaLabel: فهمت، اختبرني
 
   - id: lp5-check
@@ -72,7 +78,7 @@ screens:
     eyebrow: تحقّق سريع
     title: ما إشارة قوة الاحتكاك عند الإسقاط في جهة الحركة؟
     mascotMood: think
-    figure: forces
+    figure: angled-pull
     choices:
       - id: neg
         label: سالبة لأنها تعاكس الحركة
@@ -94,7 +100,7 @@ screens:
     title: خطوات حساب التسارع مع قوة مائلة
     formula: a = \frac{F\cos\beta - f}{m}
     mascotMood: happy
-    figure: forces
+    figure: angled-pull
     workedSteps:
       - label: "حدّد الجملة والمرجع السطحي الأرضي وأحصِ القوى."
       - label: "أسقط القانون الثاني لنيوتن على محور الحركة."
@@ -105,12 +111,13 @@ screens:
 
   - id: lp5-recap
     type: recap
-    eyebrow: أحسنت
-    title: أصبحت تسقط القوى المائلة بدقة
-    body: "في الدرس التالي نطبّق نفس الفكرة على المستوي المائل."
+    eyebrow: مهمة المختبر
+    title: اجعل الصندوق ينزلق على سطح الخشب
+    body: "في الدرس التالي نطبّق نفس فكرة الإسقاط على المستوي المائل."
     formula: F\cos\beta - f = m\,a
     mascotMood: happy
-    figure: forces
+    figure: plane-lab-mission
+    missionId: wood-incline-slide
     recipeSteps:
       - "ارسم محوراً موجّهاً في جهة الحركة ومحور ناظمي عمودي عليه."
       - "أسقط القوة المائلة باستعمال cos للجهة الأفقية و sin للعمودية."

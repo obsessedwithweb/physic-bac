@@ -2,6 +2,7 @@ id: lesson-plane-7
 slug: chronophotography
 order: 9
 chapterSlug: mechanics
+topic: plane
 title: "آلة صوّرت الحركة: ماذا نعرف؟"
 subtitle: التصوير المتعاقب وبناء منحنى السرعة
 nextHref: /mechanics/lessons/energy-conservation/
@@ -13,7 +14,7 @@ screens:
     title: صورة واحدة تسجّل موضع الجسم كل ثمانية أجزاء من الثانية — كيف نحسب سرعته وتسارعه؟
     body: تباعد النقاط يدلّ على تسارع الحركة، ومن المسافات نحسب السرعة اللحظية والتسارع.
     mascotMood: curious
-    figure: vt-plot
+    figure: chrono-dots
     ctaLabel: لنقيس الحركة
 
   - id: lp7-predict
@@ -21,21 +22,18 @@ screens:
     eyebrow: توقّع قبل المحاكاة
     title: عندما يتسارع جسم من السكون، كيف تتغيّر المسافات بين النقاط المتتالية؟
     mascotMood: curious
-    figure: vt-plot
+    figure: chrono-dots
     choices:
       - id: grow
         label: تتزايد تدريجياً
-        curve: linear
         correct: true
         feedback: صحيح. كلما زادت السرعة قطع الجسم مسافة أكبر في نفس الزمن τ.
       - id: equal
         label: تبقى متساوية
-        curve: flat
         correct: false
         feedback: المسافات المتساوية تميّز الحركة المنتظمة ذات التسارع المعدوم.
       - id: shrink
         label: تتناقص تدريجياً
-        curve: down
         correct: false
         feedback: التناقص يدل على حركة متباطئة.
     ctaLabel: تحقّق من توقّعك
@@ -43,21 +41,26 @@ screens:
   - id: lp7-explore
     type: explore
     eyebrow: جرّب بنفسك
-    title: قارن ميل المماس على بيان السرعة مع التسارع
-    body: التسارع هو ميل المستقيم في بيان السرعة بدلالة الزمن.
+    title: قلل الاحتكاك وشاهد تباعد المواضع المتعاقبة
+    body: كلما صغرت قوة الاحتكاك زاد التسارع فتباعدت النقاط أكثر.
     mascotMood: think
-    figure: graph-workshop
+    figure: chrono-dots
     exploreControls:
-      - kind: toggle
-        key: tangent
-        labelOn: "المماس: ظاهر"
-        labelOff: "المماس: مخفي"
-        initial: true
-      - kind: toggle
-        key: asymptote
-        labelOn: "المرجع: ظاهر"
-        labelOff: "المرجع: مخفي"
-        initial: true
+      - kind: slider
+        key: frictionN
+        symbol: f
+        label: قوة الاحتكاك
+        unit: N
+        min: 0
+        max: 12
+        step: 2
+        initial: 8
+    exploreGoal:
+      label: "الهدف: اجعل الاحتكاك 0 N لترى أكبر تباعد بين النقاط."
+      key: frictionN
+      op: eq
+      target: 0
+      doneLabel: "ممتاز! غياب الاحتكاك يرفع التسارع فتتباعد النقاط بوضوح."
     ctaLabel: متابعة
 
   - id: lp7-name
@@ -67,7 +70,7 @@ screens:
     body: تقترب السرعة اللحظية عند موضع من السرعة المتوسطة بين الموضعين المجاورين له.
     formula: v_i = \frac{M_{i-1} M_{i+1}}{2\,\tau}
     mascotMood: happy
-    figure: vt-plot
+    figure: chrono-dots
     ctaLabel: فهمت، اختبرني
 
   - id: lp7-check
@@ -75,7 +78,7 @@ screens:
     eyebrow: تحقّق سريع
     title: ماذا نقسم على الزمن في حساب السرعة اللحظية بين نقطتين مجاورتين للموضع؟
     mascotMood: think
-    figure: vt-plot
+    figure: chrono-dots
     choices:
       - id: two-tau
         label: اثنان ضرب الزمن المتعاقب 2τ
@@ -94,10 +97,10 @@ screens:
   - id: lp7-worked
     type: worked
     eyebrow: مثال محلول
-    title: حساب التسارع من سرعتين مجاورتين
+    title: حساب التسارع من بيان السرعة بدلالة الزمن
     formula: a_i = \frac{v_{i+1} - v_{i-1}}{2\,\tau}
     mascotMood: happy
-    figure: vt-plot
+    figure: plane-vt
     workedSteps:
       - label: "اقرأ المسافة بين الموضعين المجاورين بوحدة المتر."
       - label: "احسب السرعة اللحظية بقسمة المسافة على 2τ."
@@ -108,12 +111,13 @@ screens:
 
   - id: lp7-recap
     type: recap
-    eyebrow: أحسنت
-    title: أصبحت تحلّل صور الحركة المتعاقبة
+    eyebrow: مهمة المختبر
+    title: شاهد تباعد صور التسارع
     body: "حوّل دائماً السنتيمترات والميلي ثوانٍ إلى المتر والثانية قبل الحساب."
     formula: v_i = \frac{M_{i-1} M_{i+1}}{2\,\tau}
     mascotMood: happy
-    figure: vt-plot
+    figure: plane-lab-mission
+    missionId: strobe-acceleration
     recipeSteps:
       - "حوّل المسافات إلى المتر والزمن τ إلى الثانية."
       - "احسب كل سرعة لحظية من الموضعين المجاورين والقسمة على 2τ."

@@ -1,7 +1,8 @@
-import { CheckCircle2Icon, SlidersHorizontalIcon, SparklesIcon } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { CheckCircle2Icon, SlidersHorizontalIcon, SparklesIcon, TargetIcon } from "lucide-react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
-import { DesignMascot } from "@/components/design/DesignMascot"
+import { Mascot } from "@/components/brand/Mascot"
+import { PlaneLabScene } from "@/components/labs/PlaneLabScene"
 import {
   AVPlotSvg,
   BuoyancySphereSvg,
@@ -12,13 +13,28 @@ import {
   VacuumCompareSvg,
   VTPlotSvg,
 } from "@/components/lesson/LessonFigures"
-import { Formula } from "@/components/primitives/Formula"
+import {
+  AngledPullSvg,
+  CartPendulumSvg,
+  ChronoDotsSvg,
+  EnergyBarsSvg,
+  FlatSurfaceSvg,
+  InclineSceneSvg,
+  PlaneVTSvg,
+  TwoSkatersSvg,
+} from "@/components/lesson/PlaneFigures"
 import { RecipeCard } from "@/components/pattern/RecipeCard"
+import { Formula } from "@/components/primitives/Formula"
 import { FocusScreenShell } from "@/components/shell/FocusScreenShell"
 import { generateE10 } from "@/engine/generate/e10"
+import {
+  getPlaneMission,
+  type PlaneLabSnapshot,
+} from "@/engine/missions/plane"
+import { Plane } from "@/engine/physics/plane"
 import { VerticalMotion } from "@/engine/physics/vertical-motion"
 import { formatNumber } from "@/engine/units"
-import type { LessonData, LessonScreen } from "@/lib/lessons"
+import type { ExploreGoal, LessonData, LessonScreen } from "@/lib/lessons"
 import { cn } from "@/lib/utils"
 import {
   markLessonCompleted,
@@ -34,78 +50,76 @@ interface ExploreState {
   k: number
   m: number
   submersion: number
+  frictionN: number
+  angleDeg: number
+  pullAngleDeg: number
+  cartAccel: number
+  posFrac: number
   vacuum: boolean
   tangent: boolean
   asymptote: boolean
   tau: boolean
   buoyancy: boolean
+  busView: boolean
+  splitP: boolean
+  pushSkaters: boolean
+  systemEarth: boolean
 }
 
-function renderFigure(screen: LessonScreen, st: ExploreState) {
-  switch (screen.figure) {
-    case "parachutist":
-    case "forces":
-      return (
-        <ParachutistSvg
-          pLen={48}
-          fLen={Math.min(48, Math.max(18, Math.round((st.k / 120) * 44)))}
-          showF={!st.vacuum}
-        />
-      )
-    case "vt-plot":
-      return <VTPlotSvg k={st.k} />
-    case "av-plot":
-      return <AVPlotSvg k={st.k} />
-    case "buoyancy-sphere":
-      return <BuoyancySphereSvg submersion={st.submersion} showBuoyancy={st.buoyancy} />
-    case "mass-k-vt":
-      return <MassAndKExploreSvg m={st.m} k={st.k} />
-    case "graph-workshop":
-      return (
-        <GraphWorkshopSvg
-          showTangent={st.tangent}
-          showAsymptote={st.asymptote}
-          showTau={st.tau}
-        />
-      )
-    case "vacuum-compare":
-      return <VacuumCompareSvg vacuum={st.vacuum} />
-    case "split-vt":
-      return (
-        <div className="grid h-full max-h-full w-full grid-cols-12 items-center gap-2">
-          <div className="col-span-5 flex h-full max-h-full min-h-0 items-center justify-center">
-            <ParachutistSvg
-              pLen={46}
-              fLen={Math.min(46, Math.max(14, Math.round((st.k / 120) * 46)))}
-              showF={true}
-            />
-          </div>
-          <div className="col-span-7 flex h-full max-h-full min-h-0 items-center justify-center">
-            <VTPlotSvg k={st.k} />
-          </div>
-        </div>
-      )
+const DEFAULT_EXPLORE: ExploreState = {
+  k: 80,
+  m: 100,
+  submersion: 0.7,
+  frictionN: 6,
+  angleDeg: 30,
+  pullAngleDeg: 30,
+  cartAccel: 4,
+  posFrac: 0.5,
+  vacuum: false,
+  tangent: true,
+  asymptote: true,
+  tau: true,
+  buoyancy: true,
+  busView: false,
+  splitP: true,
+  pushSkaters: false,
+  systemEarth: true,
+}
+
+function checkExploreGoal(goal: ExploreGoal | undefined, st: ExploreState): boolean {
+  if (!goal) return true
+  const val = st[goal.key]
+  if (typeof goal.target === "boolean") return val === goal.target
+  if (typeof val !== "number") return false
+  if (goal.op === "eq") return Math.abs(val - goal.target) < 0.05
+  if (goal.op === "lte") return val <= goal.target + 1e-6
+  return val >= goal.target - 1e-6
+}
+
+function applyExploreInitials(base: ExploreState, sc: LessonScreen): ExploreState {
+  if (!sc.exploreControls || sc.exploreControls.length === 0) return base
+  const next = { ...base }
+  for (const c of sc.exploreControls) {
+    if (c.kind === "slider") {
+      next[c.key] = c.initial
+    } else {
+      next[c.key] = c.initial
+    }
   }
+  return next
 }
 
 export function LessonPlayer({ lesson }: LessonPlayerProps) {
   const progress = useLessonProgress()
   const savedIdx = progress.screenBySlug[lesson.slug] ?? 0
-  const [index, setIndex] = useState<number>(() =>
-    Math.min(lesson.screens.length - 1, Math.max(0, savedIdx))
-  )
+  const initialIdx = Math.min(lesson.screens.length - 1, Math.max(0, savedIdx))
+  const [index, setIndex] = useState<number>(initialIdx)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [checked, setChecked] = useState<boolean>(false)
-  const [explore, setExplore] = useState<ExploreState>({
-    k: 80,
-    m: 100,
-    submersion: 0.7,
-    vacuum: false,
-    tangent: true,
-    asymptote: true,
-    tau: true,
-    buoyancy: true,
-  })
+  const [explore, setExplore] = useState<ExploreState>(() =>
+    applyExploreInitials(DEFAULT_EXPLORE, lesson.screens[initialIdx])
+  )
+  const [missionPassed, setMissionPassed] = useState<boolean>(false)
 
   const screen = lesson.screens[index]
   const isLast = index === lesson.screens.length - 1
@@ -113,6 +127,21 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
   const exploreDerived = useMemo(
     () => VerticalMotion.derive({ ...e10.params, m: explore.m, k: explore.k }),
     [e10.params, explore.m, explore.k]
+  )
+  const planeAccel = useMemo(
+    () => Plane.forces({ angleDeg: explore.angleDeg, massKg: 2, g: 10, frictionN: explore.frictionN }).a,
+    [explore.angleDeg, explore.frictionN]
+  )
+
+  const missionSpec = screen.missionId ? getPlaneMission(screen.missionId) : null
+
+  const handleMissionSnapshot = useCallback(
+    (snap: PlaneLabSnapshot) => {
+      if (missionSpec && missionSpec.check(snap)) {
+        setMissionPassed(true)
+      }
+    },
+    [missionSpec]
   )
 
   useEffect(() => {
@@ -127,6 +156,90 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
     (screen.type === "predict" || screen.type === "check") &&
     Boolean(screen.choices?.length)
   const isCorrect = Boolean(selectedChoice?.correct)
+  const goalMet = checkExploreGoal(screen.exploreGoal, explore)
+
+  function renderFigure(sc: LessonScreen) {
+    switch (sc.figure) {
+      // Falling-body figures
+      case "parachutist":
+      case "forces":
+        return (
+          <ParachutistSvg
+            pLen={48}
+            fLen={Math.min(48, Math.max(18, Math.round((explore.k / 120) * 44)))}
+            showF={!explore.vacuum}
+          />
+        )
+      case "vt-plot":
+        return <VTPlotSvg k={explore.k} />
+      case "av-plot":
+        return <AVPlotSvg k={explore.k} />
+      case "buoyancy-sphere":
+        return <BuoyancySphereSvg submersion={explore.submersion} showBuoyancy={explore.buoyancy} />
+      case "mass-k-vt":
+        return <MassAndKExploreSvg m={explore.m} k={explore.k} />
+      case "graph-workshop":
+        return (
+          <GraphWorkshopSvg
+            showTangent={explore.tangent}
+            showAsymptote={explore.asymptote}
+            showTau={explore.tau}
+          />
+        )
+      case "vacuum-compare":
+        return <VacuumCompareSvg vacuum={explore.vacuum} />
+      case "split-vt":
+        return (
+          <div className="grid h-full max-h-full w-full grid-cols-12 items-center gap-2">
+            <div className="col-span-5 flex h-full max-h-full min-h-0 items-center justify-center">
+              <ParachutistSvg
+                pLen={46}
+                fLen={Math.min(46, Math.max(14, Math.round((explore.k / 120) * 46)))}
+                showF={true}
+              />
+            </div>
+            <div className="col-span-7 flex h-full max-h-full min-h-0 items-center justify-center">
+              <VTPlotSvg k={explore.k} />
+            </div>
+          </div>
+        )
+
+      // Plane figures
+      case "flat-surface":
+        return <FlatSurfaceSvg frictionN={explore.frictionN} pushN={6} />
+      case "incline-scene":
+        return (
+          <InclineSceneSvg
+            angleDeg={explore.angleDeg}
+            frictionN={explore.frictionN}
+            splitP={explore.splitP}
+          />
+        )
+      case "angled-pull":
+        return <AngledPullSvg pullAngleDeg={explore.pullAngleDeg} />
+      case "cart-pendulum":
+        return <CartPendulumSvg cartAccel={explore.cartAccel} busView={explore.busView} />
+      case "two-skaters":
+        return <TwoSkatersSvg pushed={explore.pushSkaters} massA={explore.m} />
+      case "energy-bars":
+        return <EnergyBarsSvg posFrac={explore.posFrac} systemEarth={explore.systemEarth} />
+      case "plane-vt":
+        return <PlaneVTSvg accel={Math.max(0, planeAccel)} v0={0} />
+      case "chrono-dots":
+        return <ChronoDotsSvg mode={explore.frictionN >= 8 ? "uniform" : "accel"} />
+      case "plane-lab-mission":
+        return (
+          <div className="h-full min-h-[260px] w-full flex-1">
+            <PlaneLabScene
+              initialSnapshot={missionSpec?.initial}
+              resetKey={sc.id}
+              onSnapshotChange={handleMissionSnapshot}
+              compact
+            />
+          </div>
+        )
+    }
+  }
 
   function handlePrimary() {
     if (needsAnswer && !checked) {
@@ -135,7 +248,6 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       return
     }
     if (needsAnswer && checked && !isCorrect) {
-      // Zero-penalty retry
       setChecked(false)
       setSelectedId(null)
       return
@@ -145,18 +257,23 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       window.location.href = lesson.nextHref
       return
     }
-    setIndex((i) => Math.min(lesson.screens.length - 1, i + 1))
+    const nextIdx = Math.min(lesson.screens.length - 1, index + 1)
+    const nextScreen = lesson.screens[nextIdx]
+    setIndex(nextIdx)
     setSelectedId(null)
     setChecked(false)
+    setMissionPassed(false)
+    setExplore((prev) => applyExploreInitials(prev, nextScreen))
   }
 
-  const ctaText = needsAnswer && !checked
-    ? (screen.ctaLabel ?? "تحقّق")
-    : needsAnswer && checked && !isCorrect
-      ? "جرّب مرة أخرى"
-      : isLast
-        ? lesson.nextLabel
-        : (screen.ctaLabel ?? "متابعة")
+  const ctaText =
+    needsAnswer && !checked
+      ? (screen.ctaLabel ?? "تحقّق")
+      : needsAnswer && checked && !isCorrect
+        ? "جرّب مرة أخرى"
+        : isLast
+          ? lesson.nextLabel
+          : (screen.ctaLabel ?? "متابعة")
 
   const ctaDisabled = needsAnswer && !checked && !selectedChoice
 
@@ -166,7 +283,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       closeHref="/mechanics/"
       step={index + 1}
       totalSteps={lesson.screens.length}
-      figure={renderFigure(screen, explore)}
+      figure={renderFigure(screen)}
       action={
         <button
           type="button"
@@ -186,7 +303,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
     >
       {/* Mascot + eyebrow + question */}
       <div className="flex items-center gap-3">
-        <DesignMascot
+        <Mascot
           variant="noqta"
           mood={checked ? (isCorrect ? "happy" : "think") : screen.mascotMood}
           size={44}
@@ -202,19 +319,16 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </div>
       </div>
 
-      {/* Short body (at most 2 sentences) */}
-      {screen.body && (
+      {screen.body && !missionSpec && (
         <p className="text-base leading-relaxed text-[#334155]">{screen.body}</p>
       )}
 
-      {/* Formula pill */}
-      {screen.formula && (
+      {screen.formula && !missionSpec && (
         <div className="rounded-xl border border-indigo-100 bg-white px-4 py-2.5 text-center">
           <Formula tex={screen.formula} display />
         </div>
       )}
 
-      {/* Worked example steps */}
       {screen.workedSteps && screen.workedSteps.length > 0 && (
         <ol className="flex flex-col gap-2">
           {screen.workedSteps.map((st, idx) => (
@@ -234,10 +348,34 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </ol>
       )}
 
-      {/* Recap celebration banner + copyable code-free recipe card */}
-      {screen.type === "recap" && (
+      {/* Embedded lab mission status on recap screen */}
+      {missionSpec && (
+        <div
+          data-testid="lesson-mission-status"
+          className={cn(
+            "flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-base font-bold",
+            missionPassed
+              ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+              : "border-amber-300 bg-amber-50 text-amber-950"
+          )}
+        >
+          {missionPassed ? (
+            <>
+              <CheckCircle2Icon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+              <span>{missionSpec.whyQuestion}</span>
+            </>
+          ) : (
+            <>
+              <TargetIcon className="size-5 shrink-0 text-amber-700" aria-hidden="true" />
+              <span>مهمة المختبر: {missionSpec.goal}</span>
+            </>
+          )}
+        </div>
+      )}
+
+      {screen.type === "recap" && !missionSpec && (
         <div className="flex flex-col gap-2.5">
-          <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-base font-bold text-emerald-900">
+          <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-base font-bold text-emerald-900">
             <SparklesIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
             <span>أكملت هذا الدرس بنجاح</span>
           </div>
@@ -247,7 +385,27 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </div>
       )}
 
-      {/* Explore multi-control (sliders + toggles) */}
+      {/* Explore goal banner */}
+      {screen.type === "explore" && screen.exploreGoal && (
+        <div
+          data-testid="explore-goal-banner"
+          className={cn(
+            "flex items-center gap-2 rounded-xl border px-3.5 py-2 text-base font-bold",
+            goalMet
+              ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+              : "border-indigo-200 bg-indigo-50 text-[#312E81]"
+          )}
+        >
+          {goalMet ? (
+            <CheckCircle2Icon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+          ) : (
+            <TargetIcon className="size-5 shrink-0 text-[#4338CA]" aria-hidden="true" />
+          )}
+          <span>{goalMet ? screen.exploreGoal.doneLabel : screen.exploreGoal.label}</span>
+        </div>
+      )}
+
+      {/* Multi-control explore */}
       {screen.type === "explore" && screen.exploreControls && screen.exploreControls.length > 0 && (
         <div
           data-testid="screen-choices"
@@ -266,8 +424,8 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
                     {ctrl.symbol && <Formula tex={ctrl.symbol} />}
                   </label>
                   <span dir="ltr" className="font-bold text-[#4338CA] tabular-nums">
-                    {ctrl.key === "submersion"
-                      ? `${Math.round(explore.submersion * 100)}%`
+                    {ctrl.key === "submersion" || ctrl.key === "posFrac"
+                      ? `${Math.round(explore[ctrl.key] * 100)}%`
                       : `${formatNumber(explore[ctrl.key])} ${ctrl.unit}`}
                   </span>
                 </div>
@@ -325,7 +483,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </div>
       )}
 
-      {/* Legacy single explore slider (Lessons 1 & 3) */}
+      {/* Legacy single explore slider (vertical-fall Lessons 1 & 3) */}
       {screen.type === "explore" && !screen.exploreControls?.length && screen.exploreParam && (
         <div
           data-testid="screen-choices"
@@ -363,7 +521,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </div>
       )}
 
-      {/* Predict curve choices (3 side-by-side) or check text choices */}
+      {/* Choices */}
       {needsAnswer && screen.choices && (
         <div
           data-testid="screen-choices"
@@ -387,9 +545,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
                 aria-checked={active}
                 disabled={checked && isCorrect}
                 onClick={() => {
-                  if (checked) {
-                    setChecked(false)
-                  }
+                  if (checked) setChecked(false)
                   setSelectedId(opt.id)
                 }}
                 className={cn(
@@ -415,7 +571,6 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </div>
       )}
 
-      {/* Feedback why */}
       {checked && selectedChoice && (
         <div
           role="status"

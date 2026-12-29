@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { computePlaneForces, planeStateAt } from "@/components/design/plane-lab-math"
+import { Plane } from "@/engine/physics/plane"
 import { applyKeypadKey, toPreviewTex, type KeypadKey } from "@/components/inputs/keypad-config"
 import { parseNumber } from "@/engine/units"
 
@@ -32,11 +32,11 @@ describe("Fix 0A: keypad independence and scientific notation", () => {
 describe("Plane lab preview kinematics & static friction (Amendment A)", () => {
   it("balances static friction exactly so net force is zero when g sin α <= f/m", () => {
     // m = 2 kg, g = 10, α = 15° → Px = 20 * sin(15°) ≈ 5.176 N <= rubber f_max = 12 N
-    const forces = computePlaneForces({
+    const forces = Plane.forces({
       angleDeg: 15,
       massKg: 2,
       g: 10,
-      frictionMaxN: 12,
+      frictionN: 12,
       lengthM: 4,
     })
     expect(forces.isStatic).toBe(true)
@@ -44,11 +44,11 @@ describe("Plane lab preview kinematics & static friction (Amendment A)", () => {
     expect(forces.netFx).toBeCloseTo(0, 6)
     expect(forces.a).toBe(0)
 
-    const st = planeStateAt(2.5, {
+    const st = Plane.state(2.5, {
       angleDeg: 15,
       massKg: 2,
       g: 10,
-      frictionMaxN: 12,
+      frictionN: 12,
       lengthM: 4,
     })
     expect(st.x).toBe(0)
@@ -56,8 +56,8 @@ describe("Plane lab preview kinematics & static friction (Amendment A)", () => {
   })
 
   it("matches frictionless kinematics a = g sin α and x = 0.5 a t²", () => {
-    const p = { angleDeg: 30, massKg: 2, g: 10, frictionMaxN: 0, lengthM: 4 }
-    const st = planeStateAt(1.0, p)
+    const p = { angleDeg: 30, massKg: 2, g: 10, frictionN: 0, lengthM: 4 }
+    const st = Plane.state(1.0, p)
     expect(st.isStatic).toBe(false)
     expect(st.a).toBeCloseTo(5.0, 5)
     expect(st.x).toBeCloseTo(2.5, 5)
@@ -67,11 +67,11 @@ describe("Plane lab preview kinematics & static friction (Amendment A)", () => {
 
   it("uses kinetic friction when sliding down with friction", () => {
     // m = 2 kg, g = 10, α = 30° → Px = 10 N > wood f = 4 N → netFx = 6 N, a = 3 m/s²
-    const st = planeStateAt(1.0, {
+    const st = Plane.state(1.0, {
       angleDeg: 30,
       massKg: 2,
       g: 10,
-      frictionMaxN: 4,
+      frictionN: 4,
       lengthM: 4,
     })
     expect(st.isStatic).toBe(false)

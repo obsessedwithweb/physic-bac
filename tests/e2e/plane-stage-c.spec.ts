@@ -53,7 +53,7 @@ test.describe("Plane Chapter Stage C", () => {
     // Lab page with missions 1-6
     await page.goto("/mechanics/labs/plane/")
     await page.evaluate(() => document.fonts.ready)
-    await expect(page.getByRole("button", { name: "مهمة 6" })).toBeVisible()
+    await expect(page.getByRole("button", { name: "6", exact: true })).toBeVisible()
     const labScroll = await page.evaluate(
       () => document.documentElement.scrollHeight - window.innerHeight
     )

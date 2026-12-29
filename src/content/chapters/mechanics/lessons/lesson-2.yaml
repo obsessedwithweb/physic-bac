@@ -2,6 +2,7 @@ id: lesson-2
 slug: forces-buoyancy
 order: 2
 chapterSlug: mechanics
+topic: fall
 title: ما الذي يشدّه وما الذي يقاومه؟
 subtitle: الثقل ودافعة أرخميدس وقوة الاحتكاك
 nextHref: /mechanics/lessons/differential-equation/
