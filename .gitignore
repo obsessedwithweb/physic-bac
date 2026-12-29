@@ -1,5 +1,7 @@
 # build output
 dist/
+# offline USB bundle source (copied into dist/ by scripts/copy-offline.mjs)
+offline-src/
 # generated types
 .astro/
 # test artifacts
