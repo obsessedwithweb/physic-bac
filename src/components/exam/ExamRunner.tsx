@@ -15,6 +15,7 @@ import { generateE13 } from "@/engine/generate/e13"
 import { generateE54 } from "@/engine/generate/e54"
 import { generateE58 } from "@/engine/generate/e58"
 import { generateE06, generateE14, generateE21, generateE32 } from "@/engine/generate/wave2"
+import { generateE25, generateE29, generateE39, generateE56 } from "@/engine/generate/wave3"
 import { isWithinBand } from "@/engine/measure/graph"
 import { VerticalMotion } from "@/engine/physics/vertical-motion"
 import { formatNumber, parseNumber } from "@/engine/units"
@@ -58,6 +59,22 @@ function generateBySpec(id: VerticalFallExamSpec["generatorId"], seed: number) {
     }
     case "e32": {
       const v = generateE32(seed)
+      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+    }
+    case "e25": {
+      const v = generateE25(seed)
+      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+    }
+    case "e29": {
+      const v = generateE29(seed)
+      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+    }
+    case "e39": {
+      const v = generateE39(seed)
+      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+    }
+    case "e56": {
+      const v = generateE56(seed)
       return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
     }
   }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { DesignMascot } from "@/components/design/DesignMascot"
 import { SkipQuizDialog } from "@/components/mechanics/SkipQuizDialog"
 import { DirectionProvider } from "@/components/ui/direction"
-import { WAVE_2_EXAMS } from "@/lib/exams"
+import { EXTRA_VERTICAL_FALL_EXAMS } from "@/lib/exams"
 import {
   getMechanicsCounts,
   MECHANICS_PATH_NODES,
@@ -181,7 +181,7 @@ export function ChapterPath() {
             تمارين تطبيقية إضافية
           </h2>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-            {WAVE_2_EXAMS.map((ex) => {
+            {EXTRA_VERTICAL_FALL_EXAMS.map((ex) => {
               const done = progress.completedExams.includes(ex.slug)
               return (
                 <a

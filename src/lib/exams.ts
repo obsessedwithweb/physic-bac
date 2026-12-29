@@ -17,7 +17,19 @@ export interface VerticalFallExamSpec {
   href: string
   titleAr: string
   headerLabel: string
-  generatorId: "e10" | "e13" | "e54" | "e58" | "e06" | "e14" | "e21" | "e32"
+  generatorId:
+    | "e10"
+    | "e13"
+    | "e54"
+    | "e58"
+    | "e06"
+    | "e14"
+    | "e21"
+    | "e32"
+    | "e25"
+    | "e29"
+    | "e39"
+    | "e56"
   plotKind: "av" | "vt"
   showTauTool?: boolean
   statementBodyAr: string
@@ -382,9 +394,197 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
   },
 ]
 
+export const WAVE_3_EXAMS: VerticalFallExamSpec[] = [
+  {
+    slug: "ball-velocity-plateau",
+    href: "/mechanics/exams/ball-velocity-plateau/",
+    titleAr: "كيف تستقرّ سرعة الكرة؟",
+    headerLabel: "تمرين تطبيقي · استقرار سرعة الكرة",
+    generatorId: "e25",
+    plotKind: "vt",
+    showTauTool: true,
+    statementBodyAr: "تسقط كرية في الهواء باحتكاك خطي وتُهمل دافعة أرخميدس.",
+    questions: [
+      {
+        id: "vlim",
+        promptAr: "عيّن بيانياً قيمة السرعة الحدية للكرية.",
+        symbolTex: "v_{\\ell}",
+        unitTex: "\\mathrm{m/s}",
+        metric: "v_lim",
+        relTol: 0.05,
+        absTolFloor: 0.8,
+        hintAr: "اقرأ قيمة المستقيم المقارب الأفقي الذي تؤول إليه السرعة.",
+        decimals: 2,
+      },
+      {
+        id: "a0",
+        promptAr: "حدّد قيمة التسارع الابتدائي للكرية.",
+        symbolTex: "a_0",
+        unitTex: "\\mathrm{m/s^2}",
+        metric: "a0",
+        relTol: 0.06,
+        absTolFloor: 0.5,
+        hintAr: "عند إهمال الدافعة والانطلاق من السكون يساوي التسارع الابتدائي الجاذبية الأرضية.",
+        decimals: 2,
+      },
+      {
+        id: "k",
+        promptAr: "احسب قيمة معامل الاحتكاك الخطي.",
+        symbolTex: "k",
+        unitTex: "\\mathrm{kg/s}",
+        metric: "k",
+        relTol: 0.06,
+        absTolFloor: 0.001,
+        hintAr: "في النظام الدائم اقسم الثقل على السرعة الحدية.",
+        decimals: 4,
+      },
+    ],
+  },
+  {
+    slug: "helicopter-parachute-drop",
+    href: "/mechanics/exams/helicopter-parachute-drop/",
+    titleAr: "قفزة المظلي من المروحية",
+    headerLabel: "تمرين تطبيقي · قفزة المظلي",
+    generatorId: "e29",
+    plotKind: "vt",
+    showTauTool: true,
+    statementBodyAr: "يهبط مظلي من مروحية ساكنة دون سرعة ابتدائية باحتكاك خطي وتُهمل الدافعة.",
+    questions: [
+      {
+        id: "vlim",
+        promptAr: "استخرج من البيان قيمة السرعة الحدية للمظلي.",
+        symbolTex: "v_{\\ell}",
+        unitTex: "\\mathrm{m/s}",
+        metric: "v_lim",
+        relTol: 0.05,
+        absTolFloor: 2,
+        hintAr: "اقرأ السقف الأفقي لمنحنى السرعة في النظام الدائم.",
+        decimals: 1,
+      },
+      {
+        id: "tau",
+        promptAr: "عيّن بيانياً الزمن المميز للحركة.",
+        symbolTex: "\\tau",
+        unitTex: "\\mathrm{s}",
+        metric: "tau",
+        relTol: 0.08,
+        absTolFloor: 0.3,
+        hintAr: "اقرأ فاصلة تقاطع المماس الابتدائي مع خط السرعة الحدية.",
+        decimals: 2,
+      },
+      {
+        id: "k",
+        promptAr: "احسب معامل الاحتكاك الخطي للهواء.",
+        symbolTex: "k",
+        unitTex: "\\mathrm{kg/s}",
+        metric: "k",
+        relTol: 0.06,
+        absTolFloor: 0.8,
+        hintAr: "استعمل العلاقة بين الكتلة والزمن المميز في الاحتكاك الخطي.",
+        decimals: 2,
+      },
+    ],
+  },
+  {
+    slug: "small-ball-fall",
+    href: "/mechanics/exams/small-ball-fall/",
+    titleAr: "كرية تهبط في الهواء",
+    headerLabel: "تمرين تطبيقي · هبوط الكرية",
+    generatorId: "e39",
+    plotKind: "vt",
+    showTauTool: true,
+    statementBodyAr: "تُترك كرية تسقط شاقولياً في الهواء دون سرعة ابتدائية باحتكاك خطي ودون دافعة.",
+    questions: [
+      {
+        id: "vlim",
+        promptAr: "عيّن بيانياً السرعة الحدية للكرية.",
+        symbolTex: "v_{\\ell}",
+        unitTex: "\\mathrm{m/s}",
+        metric: "v_lim",
+        relTol: 0.05,
+        absTolFloor: 0.1,
+        hintAr: "السرعة الحدية توافق المستقيم المقارب الأفقي للمنحنى.",
+        decimals: 2,
+      },
+      {
+        id: "tau",
+        promptAr: "استنتج قيمة الزمن المميز للحركة.",
+        symbolTex: "\\tau",
+        unitTex: "\\mathrm{s}",
+        metric: "tau",
+        relTol: 0.08,
+        absTolFloor: 0.02,
+        hintAr: "اقرأ فاصلة تقاطع المماس عند اللحظة صفر مع خط السرعة الحدية.",
+        decimals: 2,
+      },
+      {
+        id: "a0",
+        promptAr: "حدّد قيمة التسارع الابتدائي للكرية.",
+        symbolTex: "a_0",
+        unitTex: "\\mathrm{m/s^2}",
+        metric: "a0",
+        relTol: 0.05,
+        absTolFloor: 0.4,
+        hintAr: "عند إهمال الدافعة يساوي التسارع الابتدائي قيمة الجاذبية.",
+        decimals: 2,
+      },
+    ],
+  },
+  {
+    slug: "weather-probe-fall",
+    href: "/mechanics/exams/weather-probe-fall/",
+    titleAr: "هبوط مسبار الأرصاد الجوية",
+    headerLabel: "تمرين تطبيقي · مسبار الأرصاد",
+    generatorId: "e56",
+    plotKind: "vt",
+    statementBodyAr: "يهبط مسبار أرصاد بمظلة في الهواء باحتكاك تربيعي مع أخذ دافعة أرخميدس بعين الاعتبار.",
+    questions: [
+      {
+        id: "a0",
+        promptAr: "احسب التسارع الابتدائي للمسبار.",
+        symbolTex: "a_0",
+        unitTex: "\\mathrm{m/s^2}",
+        metric: "a0",
+        relTol: 0.05,
+        absTolFloor: 0.3,
+        hintAr: "اطرح دافعة أرخميدس من الثقل ثم اقسم الناتج على الكتلة.",
+        decimals: 2,
+      },
+      {
+        id: "vlim",
+        promptAr: "عيّن بيانياً السرعة الحدية للمسبار.",
+        symbolTex: "v_{\\ell}",
+        unitTex: "\\mathrm{m/s}",
+        metric: "v_lim",
+        relTol: 0.06,
+        absTolFloor: 0.2,
+        hintAr: "اقرأ السقف الأفقي لمنحنى السرعة في النظام الدائم.",
+        decimals: 2,
+      },
+      {
+        id: "k",
+        promptAr: "احسب معامل الاحتكاك التربيعي للهواء.",
+        symbolTex: "k",
+        unitTex: "\\mathrm{kg/m}",
+        metric: "k",
+        relTol: 0.06,
+        absTolFloor: 0.08,
+        hintAr: "في الاحتكاك التربيعي اقسم محصلة الثقل والدافعة على مربع السرعة الحدية.",
+        decimals: 2,
+      },
+    ],
+  },
+]
+
+export const EXTRA_VERTICAL_FALL_EXAMS: VerticalFallExamSpec[] = [
+  ...WAVE_2_EXAMS,
+  ...WAVE_3_EXAMS,
+]
+
 export const ALL_VERTICAL_FALL_EXAMS: VerticalFallExamSpec[] = [
   ...WAVE_1_EXAMS,
   ...WAVE_2_EXAMS,
+  ...WAVE_3_EXAMS,
 ]
 
 export function getExamBySlug(slug: string): VerticalFallExamSpec | undefined {
