@@ -2,6 +2,7 @@ import { CheckCircle2Icon, SlidersHorizontalIcon, SparklesIcon, TargetIcon } fro
 import { useCallback, useEffect, useMemo, useState } from "react"
 
 import { Mascot } from "@/components/brand/Mascot"
+import { OrbitLabScene } from "@/components/labs/OrbitLabScene"
 import { PlaneLabScene } from "@/components/labs/PlaneLabScene"
 import {
   AVPlotSvg,
@@ -13,6 +14,7 @@ import {
   VacuumCompareSvg,
   VTPlotSvg,
 } from "@/components/lesson/LessonFigures"
+import { OrbitCannonPreviewSvg } from "@/components/lesson/OrbitFigures"
 import {
   AngledPullSvg,
   CartPendulumSvg,
@@ -23,21 +25,28 @@ import {
   PlaneVTSvg,
   TwoSkatersSvg,
 } from "@/components/lesson/PlaneFigures"
+import { TeachBackCard } from "@/components/lesson/TeachBackCard"
 import { RecipeCard } from "@/components/pattern/RecipeCard"
 import { Formula } from "@/components/primitives/Formula"
 import { FocusScreenShell } from "@/components/shell/FocusScreenShell"
 import { generateE10 } from "@/engine/generate/e10"
+import {
+  getOrbitMission,
+  type OrbitLabSnapshot,
+} from "@/engine/missions/orbits"
 import {
   getPlaneMission,
   type PlaneLabSnapshot,
 } from "@/engine/missions/plane"
 import { Plane } from "@/engine/physics/plane"
 import { VerticalMotion } from "@/engine/physics/vertical-motion"
+import { getOrbitTeach } from "@/engine/teach/orbits"
 import { formatNumber } from "@/engine/units"
 import type { ExploreGoal, LessonData, LessonScreen } from "@/lib/lessons"
 import { cn } from "@/lib/utils"
 import {
   markLessonCompleted,
+  markMissionCompleted,
   saveLessonScreen,
   useLessonProgress,
 } from "@/stores/progress"
@@ -55,6 +64,10 @@ interface ExploreState {
   pullAngleDeg: number
   cartAccel: number
   posFrac: number
+  altitudeKm: number
+  launchSpeedKms: number
+  satMassKg: number
+  eccentricity: number
   vacuum: boolean
   tangent: boolean
   asymptote: boolean
@@ -64,6 +77,10 @@ interface ExploreState {
   splitP: boolean
   pushSkaters: boolean
   systemEarth: boolean
+  showGravity: boolean
+  showVelocity: boolean
+  helioView: boolean
+  equatorialPlane: boolean
 }
 
 const DEFAULT_EXPLORE: ExploreState = {
@@ -75,6 +92,10 @@ const DEFAULT_EXPLORE: ExploreState = {
   pullAngleDeg: 30,
   cartAccel: 4,
   posFrac: 0.5,
+  altitudeKm: 400,
+  launchSpeedKms: 6.2,
+  satMassKg: 500,
+  eccentricity: 0.3,
   vacuum: false,
   tangent: true,
   asymptote: true,
@@ -84,6 +105,10 @@ const DEFAULT_EXPLORE: ExploreState = {
   splitP: true,
   pushSkaters: false,
   systemEarth: true,
+  showGravity: true,
+  showVelocity: true,
+  helioView: false,
+  equatorialPlane: true,
 }
 
 function checkExploreGoal(goal: ExploreGoal | undefined, st: ExploreState): boolean {
@@ -120,6 +145,8 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
     applyExploreInitials(DEFAULT_EXPLORE, lesson.screens[initialIdx])
   )
   const [missionPassed, setMissionPassed] = useState<boolean>(false)
+  const [orbitProofPassed, setOrbitProofPassed] = useState<boolean>(false)
+  const [teachStep, setTeachStep] = useState<1 | 2 | 3>(1)
 
   const screen = lesson.screens[index]
   const isLast = index === lesson.screens.length - 1
@@ -134,6 +161,8 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
   )
 
   const missionSpec = screen.missionId ? getPlaneMission(screen.missionId) : null
+  const orbitMissionSpec = screen.orbitMissionId ? getOrbitMission(screen.orbitMissionId) : null
+  const teachSpec = screen.teachId ? getOrbitTeach(screen.teachId) : null
 
   const handleMissionSnapshot = useCallback(
     (snap: PlaneLabSnapshot) => {
@@ -142,6 +171,19 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       }
     },
     [missionSpec]
+  )
+
+  const handleOrbitSnapshot = useCallback(
+    (snap: OrbitLabSnapshot) => {
+      if (orbitMissionSpec && orbitMissionSpec.check(snap)) {
+        setMissionPassed(true)
+        markMissionCompleted(orbitMissionSpec.id)
+      }
+      if (teachSpec && teachSpec.checkProof(snap)) {
+        setOrbitProofPassed(true)
+      }
+    },
+    [orbitMissionSpec, teachSpec]
   )
 
   useEffect(() => {
@@ -238,6 +280,45 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
             />
           </div>
         )
+
+      // Orbit figures (deep-space dark in both themes)
+      case "orbit-cannon":
+      case "orbit-gravity":
+      case "orbit-centripetal":
+      case "orbit-speed":
+      case "orbit-kepler-plot":
+      case "orbit-frames":
+      case "orbit-geostationary":
+      case "orbit-ellipse-areas":
+        return (
+          <OrbitCannonPreviewSvg
+            highlightSpeedKms={sc.type === "explore" ? explore.launchSpeedKms : undefined}
+          />
+        )
+      case "orbit-lab-mission":
+        return (
+          <div className="h-full min-h-[260px] w-full flex-1">
+            <OrbitLabScene
+              initialSnapshot={orbitMissionSpec?.initial}
+              resetKey={sc.id}
+              onSnapshotChange={handleOrbitSnapshot}
+              compact
+            />
+          </div>
+        )
+      case "orbit-teach":
+        return teachStep === 2 ? (
+          <div className="h-full min-h-[260px] w-full flex-1">
+            <OrbitLabScene
+              initialSnapshot={teachSpec?.proofInitial}
+              resetKey={sc.id}
+              onSnapshotChange={handleOrbitSnapshot}
+              compact
+            />
+          </div>
+        ) : (
+          <OrbitCannonPreviewSvg />
+        )
     }
   }
 
@@ -263,6 +344,8 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
     setSelectedId(null)
     setChecked(false)
     setMissionPassed(false)
+    setOrbitProofPassed(false)
+    setTeachStep(1)
     setExplore((prev) => applyExploreInitials(prev, nextScreen))
   }
 
@@ -319,11 +402,11 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </div>
       </div>
 
-      {screen.body && !missionSpec && (
+      {screen.body && !missionSpec && !orbitMissionSpec && !teachSpec && (
         <p className="text-base leading-relaxed text-[#334155]">{screen.body}</p>
       )}
 
-      {screen.formula && !missionSpec && (
+      {screen.formula && !missionSpec && !orbitMissionSpec && !teachSpec && (
         <div className="rounded-xl border border-indigo-100 bg-white px-4 py-2.5 text-center">
           <Formula tex={screen.formula} display />
         </div>
@@ -373,7 +456,41 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         </div>
       )}
 
-      {screen.type === "recap" && !missionSpec && (
+      {/* Embedded Orbit lab mission status */}
+      {orbitMissionSpec && (
+        <div
+          data-testid="lesson-mission-status"
+          className={cn(
+            "flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-base font-bold",
+            missionPassed
+              ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+              : "border-amber-300 bg-amber-50 text-amber-950"
+          )}
+        >
+          {missionPassed ? (
+            <>
+              <CheckCircle2Icon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+              <span>{orbitMissionSpec.whyQuestion}</span>
+            </>
+          ) : (
+            <>
+              <TargetIcon className="size-5 shrink-0 text-amber-700" aria-hidden="true" />
+              <span>مهمة المختبر: {orbitMissionSpec.goal}</span>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Embedded «علّمه» teach-back card */}
+      {teachSpec && (
+        <TeachBackCard
+          spec={teachSpec}
+          proofPassed={orbitProofPassed}
+          onStepChange={setTeachStep}
+        />
+      )}
+
+      {screen.type === "recap" && !missionSpec && !orbitMissionSpec && (
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-base font-bold text-emerald-900">
             <SparklesIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />

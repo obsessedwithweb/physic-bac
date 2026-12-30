@@ -1,0 +1,12 @@
+---
+import FocusLayout from "@/layouts/focus.astro"
+import { OrbitLabWorkbench } from "@/components/labs/OrbitLabWorkbench"
+---
+
+<FocusLayout
+  title="عالمي | مختبر الكواكب والأقمار"
+  description="مختبر تفاعلي للمدارات الدائرية والإهليلجية وقوانين كبلر."
+  canvasClass="bg-[#0B1220]"
+>
+  <OrbitLabWorkbench client:load />
+</FocusLayout>

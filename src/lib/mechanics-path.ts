@@ -5,6 +5,7 @@ export interface MechanicsPathNode {
   title: string
   meta: string
   href: string
+  comingSoon?: boolean
 }
 
 /**
@@ -177,6 +178,97 @@ export const PLANE_PATH_NODES: MechanicsPathNode[] = [
   },
 ]
 
+export const ORBITS_PATH_NODES: MechanicsPathNode[] = [
+  {
+    id: "lo1",
+    slug: "orbit-cannon",
+    kind: "lesson",
+    title: "لماذا لا يسقط القمر الصناعي؟",
+    meta: "درس تفاعلي",
+    href: "/mechanics/lessons/orbit-cannon/",
+  },
+  {
+    id: "lo2",
+    slug: "universal-gravitation",
+    kind: "lesson",
+    title: "ما الذي يشدّه؟",
+    meta: "قريباً",
+    href: "/mechanics/labs/orbits/",
+    comingSoon: true,
+  },
+  {
+    id: "lo3",
+    slug: "centripetal-acceleration",
+    kind: "lesson",
+    title: "كيف يتسارع وسرعته ثابتة؟",
+    meta: "قريباً",
+    href: "/mechanics/labs/orbits/",
+    comingSoon: true,
+  },
+  {
+    id: "lo4",
+    slug: "orbital-speed",
+    kind: "lesson",
+    title: "كم يجب أن تكون سرعته؟",
+    meta: "قريباً",
+    href: "/mechanics/labs/orbits/",
+    comingSoon: true,
+  },
+  {
+    id: "lo5",
+    slug: "kepler-third-law",
+    kind: "lesson",
+    title: "كيف نزن كوكباً لا نلمسه؟",
+    meta: "قريباً",
+    href: "/mechanics/labs/orbits/",
+    comingSoon: true,
+  },
+  {
+    id: "lo6",
+    slug: "reference-frames",
+    kind: "lesson",
+    title: "من أين ننظر؟",
+    meta: "قريباً",
+    href: "/mechanics/labs/orbits/",
+    comingSoon: true,
+  },
+  {
+    id: "lo7",
+    slug: "geostationary",
+    kind: "lesson",
+    title: "لماذا يبقى الصحن موجّهاً؟",
+    meta: "قريباً",
+    href: "/mechanics/labs/orbits/",
+    comingSoon: true,
+  },
+  {
+    id: "lo8",
+    slug: "kepler-first-second",
+    kind: "lesson",
+    title: "لماذا يسرع ثم يبطئ؟",
+    meta: "قريباً",
+    href: "/mechanics/labs/orbits/",
+    comingSoon: true,
+  },
+  {
+    id: "lab-orbits",
+    slug: "orbits-lab",
+    kind: "lab",
+    title: "عالمي",
+    meta: "مختبر تفاعلي",
+    href: "/mechanics/labs/orbits/",
+  },
+  {
+    id: "ex-orbits-soon",
+    slug: "orbits-exams-soon",
+    kind: "exam",
+    title: "تمارين الأقمار والكواكب",
+    meta: "قريباً",
+    href: "/mechanics/labs/orbits/",
+    comingSoon: true,
+  },
+]
+
 export const ALL_LESSON_SLUGS = MECHANICS_PATH_NODES.filter((n) => n.kind === "lesson").map(
   (n) => n.slug
 )
@@ -184,7 +276,8 @@ export const ALL_LESSON_SLUGS = MECHANICS_PATH_NODES.filter((n) => n.kind === "l
 export function getMechanicsCounts() {
   const lessonCount =
     MECHANICS_PATH_NODES.filter((n) => n.kind === "lesson").length +
-    PLANE_PATH_NODES.filter((n) => n.kind === "lesson").length
+    PLANE_PATH_NODES.filter((n) => n.kind === "lesson").length +
+    ORBITS_PATH_NODES.filter((n) => n.kind === "lesson" && !n.comingSoon).length
   const examCount =
     MECHANICS_PATH_NODES.filter((n) => n.kind === "exam").length +
     PLANE_PATH_NODES.filter((n) => n.kind === "exam").length

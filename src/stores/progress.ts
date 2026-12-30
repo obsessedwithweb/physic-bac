@@ -116,9 +116,19 @@ export interface LessonProgressState {
   completed: string[]
   /** Slugs of completed exam exercises */
   completedExams: string[]
+  /** IDs of completed interactive lab missions */
+  completedMissions: string[]
+  /** IDs of completed «علّمه» teach-back challenges */
+  completedTeach: string[]
 }
 
-const EMPTY_LESSONS: LessonProgressState = { screenBySlug: {}, completed: [], completedExams: [] }
+const EMPTY_LESSONS: LessonProgressState = {
+  screenBySlug: {},
+  completed: [],
+  completedExams: [],
+  completedMissions: [],
+  completedTeach: [],
+}
 
 function safeDecodeLessons(raw: string): LessonProgressState {
   try {
@@ -134,17 +144,31 @@ function safeDecodeLessons(raw: string): LessonProgressState {
         screenBySlug: p.screenBySlug ?? {},
         completed: p.completed ?? [],
         completedExams: Array.isArray(p.completedExams) ? p.completedExams : [],
+        completedMissions: Array.isArray(p.completedMissions) ? p.completedMissions : [],
+        completedTeach: Array.isArray(p.completedTeach) ? p.completedTeach : [],
       }
     }
   } catch {
     // Fallback to empty progress.
   }
-  return { screenBySlug: {}, completed: [], completedExams: [] }
+  return {
+    screenBySlug: {},
+    completed: [],
+    completedExams: [],
+    completedMissions: [],
+    completedTeach: [],
+  }
 }
 
 export const lessonProgressStore = persistentAtom<LessonProgressState>(
   LESSON_KEY,
-  { screenBySlug: {}, completed: [], completedExams: [] },
+  {
+    screenBySlug: {},
+    completed: [],
+    completedExams: [],
+    completedMissions: [],
+    completedTeach: [],
+  },
   {
     encode: (v) => JSON.stringify(v),
     decode: safeDecodeLessons,
@@ -184,5 +208,23 @@ export function markExamCompleted(slug: string) {
   lessonProgressStore.set({
     ...cur,
     completedExams: [...cur.completedExams, slug],
+  })
+}
+
+export function markMissionCompleted(id: string) {
+  const cur = lessonProgressStore.get()
+  if (cur.completedMissions.includes(id)) return
+  lessonProgressStore.set({
+    ...cur,
+    completedMissions: [...cur.completedMissions, id],
+  })
+}
+
+export function markTeachCompleted(id: string) {
+  const cur = lessonProgressStore.get()
+  if (cur.completedTeach.includes(id)) return
+  lessonProgressStore.set({
+    ...cur,
+    completedTeach: [...cur.completedTeach, id],
   })
 }

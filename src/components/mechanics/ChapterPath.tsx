@@ -1,4 +1,4 @@
-import { CheckIcon, FastForwardIcon, FlaskConicalIcon, PlayIcon } from "lucide-react"
+import { CheckIcon, FastForwardIcon, FlaskConicalIcon, Globe2Icon, PlayIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { Mascot } from "@/components/brand/Mascot"
@@ -7,6 +7,7 @@ import { DirectionProvider } from "@/components/ui/direction"
 import { EXTRA_VERTICAL_FALL_EXAMS } from "@/lib/exams"
 import {
   MECHANICS_PATH_NODES,
+  ORBITS_PATH_NODES,
   PLANE_PATH_NODES,
   type MechanicsPathNode,
 } from "@/lib/mechanics-path"
@@ -14,7 +15,7 @@ import { PLANE_EXAMS } from "@/lib/plane-exams"
 import { cn } from "@/lib/utils"
 import { useLessonProgress } from "@/stores/progress"
 
-type TopicId = "fall" | "plane"
+type TopicId = "fall" | "plane" | "orbits"
 
 export function ChapterPath() {
   const progress = useLessonProgress()
@@ -22,7 +23,12 @@ export function ChapterPath() {
   const [skipOpen, setSkipOpen] = useState(false)
   const [topic, setTopic] = useState<TopicId>("fall")
 
-  const nodes = topic === "fall" ? MECHANICS_PATH_NODES : PLANE_PATH_NODES
+  const nodes =
+    topic === "fall"
+      ? MECHANICS_PATH_NODES
+      : topic === "plane"
+        ? PLANE_PATH_NODES
+        : ORBITS_PATH_NODES
   const isNodeDone = (node: MechanicsPathNode) =>
     node.kind === "lesson"
       ? progress.completed.includes(node.slug)
@@ -31,7 +37,7 @@ export function ChapterPath() {
         : false
 
   const completedCount = nodes.filter(isNodeDone).length
-  const currentNode = nodes.find((n) => !isNodeDone(n)) ?? nodes[0]
+  const currentNode = nodes.find((n) => !n.comingSoon && !isNodeDone(n)) ?? nodes[0]
 
   useEffect(() => {
     if (window.innerWidth < 1024 && currentRef.current) {
@@ -46,32 +52,44 @@ export function ChapterPath() {
   const extraExams =
     topic === "fall"
       ? EXTRA_VERTICAL_FALL_EXAMS.map((e) => ({ slug: e.slug, href: e.href, titleAr: e.titleAr }))
-      : PLANE_EXAMS.map((e) => ({ slug: e.slug, href: e.href, titleAr: e.titleAr }))
+      : topic === "plane"
+        ? PLANE_EXAMS.map((e) => ({ slug: e.slug, href: e.href, titleAr: e.titleAr }))
+        : []
 
   function renderCircleNode(node: MechanicsPathNode, compact = false) {
     const isDone = isNodeDone(node)
-    const isCurrent = node.id === currentNode.id
+    const isSoon = Boolean(node.comingSoon)
+    const isCurrent = !isSoon && node.id === currentNode.id
     const isExam = node.kind === "exam"
     const isLab = node.kind === "lab"
 
     const circleClass = cn(
-      "flex items-center justify-center rounded-full border-b-4 transition-transform duration-100 active:translate-y-[2px] active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]",
+      "flex items-center justify-center rounded-full border-b-4 transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]",
+      !isSoon && "active:translate-y-[2px] active:border-b-2",
       compact ? "size-14" : "size-16",
-      isDone
-        ? "border-emerald-700 bg-emerald-600 text-white"
-        : isCurrent
-          ? "border-[#312E81] bg-[#4338CA] text-white"
-          : isLab
-            ? "border-amber-600 bg-amber-100 text-amber-900 ring-2 ring-amber-200"
-            : isExam
-              ? "border-[#111827]/70 bg-white text-[#111827] ring-2 ring-slate-200"
-              : "border-slate-300 bg-white text-[#4338CA] ring-2 ring-indigo-100"
+      isSoon
+        ? "cursor-default border-slate-200 bg-slate-100 text-slate-400"
+        : isDone
+          ? "border-emerald-700 bg-emerald-600 text-white"
+          : isCurrent
+            ? "border-[#312E81] bg-[#4338CA] text-white"
+            : isLab
+              ? "border-amber-600 bg-amber-100 text-amber-900 ring-2 ring-amber-200"
+              : isExam
+                ? "border-[#111827]/70 bg-white text-[#111827] ring-2 ring-slate-200"
+                : "border-slate-300 bg-white text-[#4338CA] ring-2 ring-indigo-100"
     )
 
-    const innerIcon = isDone ? (
+    const innerIcon = isSoon ? (
+      <PlayIcon className="size-5 opacity-45" aria-hidden="true" />
+    ) : isDone ? (
       <CheckIcon className="size-6" aria-hidden="true" />
     ) : isLab ? (
-      <FlaskConicalIcon className="size-6" aria-hidden="true" />
+      topic === "orbits" ? (
+        <Globe2Icon className="size-6" aria-hidden="true" />
+      ) : (
+        <FlaskConicalIcon className="size-6" aria-hidden="true" />
+      )
     ) : isCurrent ? (
       <PlayIcon className="size-6 fill-current" aria-hidden="true" />
     ) : (
@@ -87,14 +105,20 @@ export function ChapterPath() {
         ) : compact ? (
           <span className="h-7" aria-hidden="true" />
         ) : null}
-        <a
-          ref={isCurrent ? currentRef : undefined}
-          href={node.href}
-          aria-label={node.title}
-          className={circleClass}
-        >
-          {innerIcon}
-        </a>
+        {isSoon ? (
+          <span aria-label={`${node.title} (قريباً)`} className={circleClass}>
+            {innerIcon}
+          </span>
+        ) : (
+          <a
+            ref={isCurrent ? currentRef : undefined}
+            href={node.href}
+            aria-label={node.title}
+            className={circleClass}
+          >
+            {innerIcon}
+          </a>
+        )}
         <div className={compact ? "max-w-[168px]" : "max-w-52"}>
           <p className="text-base font-bold leading-snug text-[#0F172A]">
             {node.title}
@@ -135,7 +159,7 @@ export function ChapterPath() {
               aria-selected={topic === "plane"}
               onClick={() => setTopic("plane")}
               className={cn(
-                "min-h-9 rounded-xl px-4 text-base font-bold transition-colors",
+                "min-h-9 rounded-xl px-3.5 text-sm font-bold transition-colors sm:px-4 sm:text-base",
                 topic === "plane"
                   ? "bg-[#4338CA] text-white"
                   : "text-[#334155] hover:bg-indigo-50"
@@ -143,16 +167,40 @@ export function ChapterPath() {
             >
               قوانين نيوتن والمستوي
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={topic === "orbits"}
+              onClick={() => setTopic("orbits")}
+              className={cn(
+                "min-h-9 rounded-xl px-3.5 text-sm font-bold transition-colors sm:px-4 sm:text-base",
+                topic === "orbits"
+                  ? "bg-[#4338CA] text-white"
+                  : "text-[#334155] hover:bg-indigo-50"
+              )}
+            >
+              الكواكب والأقمار
+            </button>
           </div>
 
-          <a
-            href="/mechanics/labs/plane/"
-            data-testid="open-plane-lab-link"
-            className="inline-flex min-h-10 items-center gap-2 rounded-2xl border-2 border-amber-400 bg-amber-50 px-4 text-base font-bold text-amber-950 transition-transform active:scale-[0.98]"
-          >
-            <FlaskConicalIcon className="size-4 shrink-0" aria-hidden="true" />
-            <span>مختبر المستوي</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/mechanics/labs/plane/"
+              data-testid="open-plane-lab-link"
+              className="inline-flex min-h-10 items-center gap-2 rounded-2xl border-2 border-amber-400 bg-amber-50 px-3.5 text-sm font-bold text-amber-950 transition-transform active:scale-[0.98] sm:text-base"
+            >
+              <FlaskConicalIcon className="size-4 shrink-0" aria-hidden="true" />
+              <span>مختبر المستوي</span>
+            </a>
+            <a
+              href="/mechanics/labs/orbits/"
+              data-testid="open-orbits-lab-link"
+              className="inline-flex min-h-10 items-center gap-2 rounded-2xl border-2 border-sky-400 bg-[#0B1220] px-3.5 text-sm font-bold text-sky-100 transition-transform active:scale-[0.98] sm:text-base"
+            >
+              <Globe2Icon className="size-4 shrink-0 text-sky-400" aria-hidden="true" />
+              <span>عالمي</span>
+            </a>
+          </div>
         </div>
 
         {/* Header card with mascot + Arabic progress badge (0 من 10) + skip quiz */}
@@ -161,11 +209,15 @@ export function ChapterPath() {
             <Mascot variant="noqta" mood="happy" size={44} />
             <div className="flex flex-col">
               <h1 className="text-xl font-bold text-[#0F172A] sm:text-2xl">
-                {topic === "fall" ? "السقوط الشاقولي" : "قوانين نيوتن والمستوي"}
+                {topic === "fall"
+                  ? "السقوط الشاقولي"
+                  : topic === "plane"
+                    ? "قوانين نيوتن والمستوي"
+                    : "حركة الكواكب والأقمار"}
               </h1>
               <p className="text-base text-[#475569]">
-                {nodes.filter((n) => n.kind === "lesson").length} دروس تفاعلية ·{" "}
-                {nodes.filter((n) => n.kind === "exam").length + extraExams.length} تمارين تطبيقية
+                {nodes.filter((n) => n.kind === "lesson" && !n.comingSoon).length} دروس تفاعلية ·{" "}
+                {nodes.filter((n) => n.kind === "exam" && !n.comingSoon).length + extraExams.length} تمارين تطبيقية
               </p>
             </div>
           </div>
@@ -238,38 +290,40 @@ export function ChapterPath() {
         </ol>
 
         {/* Extra practice exercises for the active topic */}
-        <section
-          aria-labelledby="extra-exercises-heading"
-          className="flex flex-col gap-3 rounded-2xl border border-indigo-100 bg-white p-4"
-        >
-          <h2 id="extra-exercises-heading" className="text-lg font-bold text-[#0F172A]">
-            تمارين تطبيقية إضافية
-          </h2>
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {extraExams.map((ex) => {
-              const done = progress.completedExams.includes(ex.slug)
-              return (
-                <a
-                  key={ex.slug}
-                  href={ex.href}
-                  className={cn(
-                    "flex min-h-14 items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5 text-base font-bold transition-transform active:scale-[0.98]",
-                    done
-                      ? "border-emerald-300 bg-emerald-50 text-emerald-950"
-                      : "border-slate-200 bg-[#FAFAF9] text-[#0F172A] hover:border-[#4338CA]"
-                  )}
-                >
-                  <span className="leading-snug">{ex.titleAr}</span>
-                  {done ? (
-                    <CheckIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
-                  ) : (
-                    <PlayIcon className="size-4 shrink-0 text-[#4338CA]" aria-hidden="true" />
-                  )}
-                </a>
-              )
-            })}
-          </div>
-        </section>
+        {extraExams.length > 0 && (
+          <section
+            aria-labelledby="extra-exercises-heading"
+            className="flex flex-col gap-3 rounded-2xl border border-indigo-100 bg-white p-4"
+          >
+            <h2 id="extra-exercises-heading" className="text-lg font-bold text-[#0F172A]">
+              تمارين تطبيقية إضافية
+            </h2>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {extraExams.map((ex) => {
+                const done = progress.completedExams.includes(ex.slug)
+                return (
+                  <a
+                    key={ex.slug}
+                    href={ex.href}
+                    className={cn(
+                      "flex min-h-14 items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5 text-base font-bold transition-transform active:scale-[0.98]",
+                      done
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+                        : "border-slate-200 bg-[#FAFAF9] text-[#0F172A] hover:border-[#4338CA]"
+                    )}
+                  >
+                    <span className="leading-snug">{ex.titleAr}</span>
+                    {done ? (
+                      <CheckIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+                    ) : (
+                      <PlayIcon className="size-4 shrink-0 text-[#4338CA]" aria-hidden="true" />
+                    )}
+                  </a>
+                )
+              })}
+            </div>
+          </section>
+        )}
       </div>
 
       <SkipQuizDialog

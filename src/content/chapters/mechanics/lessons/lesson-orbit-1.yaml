@@ -1,0 +1,140 @@
+id: lesson-orbit-1
+slug: orbit-cannon
+order: 1
+chapterSlug: mechanics
+topic: orbits
+title: لماذا لا يسقط القمر الصناعي؟
+subtitle: مدفع نيوتن والمدار كسقوط دائم نحو الأرض
+nextHref: /mechanics/labs/orbits/
+nextLabel: افتح مختبر عالمي
+screens:
+  - id: lo1-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: لماذا لا يسقط القمر الصناعي على الأرض رغم أن الجاذبية تشده إليها؟
+    body: القمر يسقط فعلاً نحو الأرض في كل لحظة، لكن سرعته المماسية الكبيرة تجعل سطح الأرض ينحني تحته باستمرار.
+    mascotMood: curious
+    figure: orbit-cannon
+    ctaLabel: لنتوقع المسار
+
+  - id: lo1-predict
+    type: predict
+    eyebrow: توقّع قبل الإطلاق
+    title: إذا أطلقنا قذيفة أفقياً من جبل عالٍ وزدنا سرعتها تدريجياً، ماذا يحدث؟
+    mascotMood: curious
+    figure: orbit-cannon
+    choices:
+      - id: orbit
+        label: تسقط أبعد فأبعد حتى تدور حول الأرض دون أن تصطدم بها
+        correct: true
+        feedback: صحيح! عند سرعة معينة يساوي انحناء السقوط انحناء الأرض فيتشكّل مدار دائم.
+      - id: straight
+        label: تنطلق في خط مستقيم فور زيادة سرعتها
+        correct: false
+        feedback: الجاذبية تظل تؤثر عليها وتنحني بمسارها ما دامت قريبة من الأرض.
+      - id: same
+        label: تسقط دائماً في نفس المكان مهما زادت سرعتها
+        correct: false
+        feedback: كلما زادت السرعة المماسية قطعت مسافة أفقية أكبر قبل الهبوط.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lo1-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: ارفع السرعة المماسية حتى يدخل القمر في مدار
+    body: عند ارتفاع 400 km يحتاج القمر إلى سرعة تقارب 7,67 km/s ليبقى في مدار دائري.
+    mascotMood: think
+    figure: orbit-cannon
+    exploreControls:
+      - kind: slider
+        key: launchSpeedKms
+        symbol: v_0
+        label: السرعة المماسية
+        unit: km/s
+        min: 4
+        max: 11.5
+        step: 0.1
+        initial: 5.4
+    exploreGoal:
+      label: "الهدف: ارفع السرعة المماسية إلى 7,6 km/s أو أكثر لتدخل المدار."
+      key: launchSpeedKms
+      op: gte
+      target: 7.6
+      doneLabel: "ممتاز! عند هذه السرعة يتشكل مدار حول الأرض."
+    ctaLabel: متابعة
+
+  - id: lo1-name
+    type: name
+    eyebrow: القاعدة
+    title: المدار هو سقوط دائم تحت الجاذبية وحدها
+    body: القوة الوحيدة المؤثرة على القمر هي قوة جذب الأرض نحو المركز، والسرعة الدائرية تحقق العلاقة التالية للمدارات الدائرية فقط.
+    formula: v = \sqrt{\frac{G M}{r}}
+    mascotMood: happy
+    figure: orbit-cannon
+    ctaLabel: فهمت، اختبرني
+
+  - id: lo1-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما القوة التي تُبقي القمر الصناعي منحنياً في مداره حول الأرض؟
+    mascotMood: think
+    figure: orbit-cannon
+    choices:
+      - id: gravity-only
+        label: قوة جذب الأرض وحدها نحو المركز
+        correct: true
+        feedback: "صحيح! في المرجع الجيومركزي الغاليلي، الجاذبية هي القوة الوحيدة المؤثرة على القمر."
+      - id: centrifugal
+        label: قوة طاردة مركزية تعادل الجاذبية
+        correct: false
+        feedback: لا توجد قوة طاردة مركزية في مرجع غاليلي؛ لو تعادلت القوى لسار القمر في خط مستقيم.
+      - id: engines
+        label: محركات صاروخية تعمل باستمرار
+        correct: false
+        feedback: بعد الإطلاق تُطفأ المحركات ويكمل القمر حركته تحت الجاذبية وحدها.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lo1-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: مقارنة السرعات عند ارتفاع 400 km
+    formula: r = R_T + h = 6,771 \times 10^{6}\,\mathrm{m}
+    mascotMood: happy
+    figure: orbit-cannon
+    workedSteps:
+      - label: "بسرعة أقل من 7,67 km/s: يسقط الجسم ويعود إلى سطح الأرض."
+      - label: "بسرعة 7,67 km/s: يدخل في مدار دائري دائم حول الأرض."
+      - label: "بسرعة أكبر من 10,85 km/s: يفلت من جاذبية الأرض نهائياً."
+    ctaLabel: ابدأ مهمة المختبر
+
+  - id: lo1-mission
+    type: mission
+    eyebrow: مهمة المختبر
+    title: ضع القمر في مدار دائري على ارتفاع 800 km
+    mascotMood: curious
+    figure: orbit-lab-mission
+    orbitMissionId: circular-800km
+    ctaLabel: متابعة إلى علّمه
+
+  - id: lo1-teach
+    type: teach
+    eyebrow: علّمه
+    title: صحّح فكرة خاطئة لدى زميلك أمين
+    mascotMood: think
+    figure: orbit-teach
+    teachId: no-gravity-in-orbit
+    ctaLabel: متابعة إلى الخلاصة
+
+  - id: lo1-recap
+    type: recap
+    eyebrow: بطاقة الخطوات
+    title: أصبحت تفهم لماذا يدور القمر ولا يسقط
+    body: "طبّق ما تعلمته في مختبر عالمي أو جرّب المهمات الخمس."
+    formula: v = \sqrt{\frac{G M}{r}}
+    mascotMood: happy
+    figure: orbit-cannon
+    recipeSteps:
+      - "تحقّق أن القوة الوحيدة في المرجع الجيومركزي هي قوة جذب الأرض."
+      - "لا تذكر أي قوة طاردة مركزية."
+      - "ميّز بين السقوط والمدار الدائري والإهليلجي والإفلات حسب السرعة v₀."
+    ctaLabel: افتح مختبر عالمي
