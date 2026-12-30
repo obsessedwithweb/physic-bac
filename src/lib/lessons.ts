@@ -126,7 +126,17 @@ export const exploreGoalSchema = z.object({
 
 export const lessonScreenSchema = z.object({
   id: z.string(),
-  type: z.enum(["hook", "predict", "explore", "name", "check", "worked", "mission", "teach", "recap"]),
+  type: z.enum([
+    "hook",
+    "predict",
+    "explore",
+    "name",
+    "check",
+    "worked",
+    "mission",
+    "teach",
+    "recap",
+  ]),
   eyebrow: z.string(),
   title: z.string(),
   body: z.string().optional(),
@@ -223,21 +233,33 @@ export const lessonSchema = z
           message: `Figure "${screen.figure}" is not allowed in topic "${lesson.topic}" (screen "${screen.id}").`,
         })
       }
-      if ((lesson.topic === "plane" || lesson.topic === "orbits") && screen.type === "explore" && !screen.exploreGoal) {
+      if (
+        (lesson.topic === "plane" || lesson.topic === "orbits") &&
+        screen.type === "explore" &&
+        !screen.exploreGoal
+      ) {
         ctx.addIssue({
           code: "custom",
           path: ["screens", idx, "exploreGoal"],
           message: `${lesson.topic} explore screen "${screen.id}" must declare an exploreGoal.`,
         })
       }
-      if (lesson.topic === "orbits" && screen.type === "mission" && !screen.orbitMissionId) {
+      if (
+        lesson.topic === "orbits" &&
+        screen.type === "mission" &&
+        !screen.orbitMissionId
+      ) {
         ctx.addIssue({
           code: "custom",
           path: ["screens", idx, "orbitMissionId"],
           message: `Orbit mission screen "${screen.id}" must declare an orbitMissionId.`,
         })
       }
-      if (lesson.topic === "orbits" && screen.type === "teach" && !screen.teachId) {
+      if (
+        lesson.topic === "orbits" &&
+        screen.type === "teach" &&
+        !screen.teachId
+      ) {
         ctx.addIssue({
           code: "custom",
           path: ["screens", idx, "teachId"],

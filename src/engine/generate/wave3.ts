@@ -1,5 +1,8 @@
 import type { ExamGraphScale } from "@/engine/measure/graph"
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 import type { VerticalFallVariant } from "@/engine/generate/e13"
 
 function makeVariant(
@@ -57,7 +60,8 @@ export function generateE29(seed: number): VerticalFallVariant {
 export function generateE39(seed: number): VerticalFallVariant {
   const m = seed === 0 ? 0.02 : 0.02 + (Math.abs(Math.trunc(seed)) % 4) * 0.005
   const g = 10
-  const tauTarget = seed === 0 ? 0.2 : 0.2 + (Math.abs(Math.trunc(seed)) % 3) * 0.05
+  const tauTarget =
+    seed === 0 ? 0.2 : 0.2 + (Math.abs(Math.trunc(seed)) % 3) * 0.05
   const k = m / tauTarget
   return makeVariant(
     seed,

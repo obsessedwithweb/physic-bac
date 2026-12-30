@@ -16,7 +16,9 @@ const VIEWPORTS = [
 test.describe("Satellites Stage 2", () => {
   test.setTimeout(120_000)
 
-  test("path switcher exposes orbits tab and عالمي lab with zero forbidden codes", async ({ page }) => {
+  test("path switcher exposes orbits tab and عالمي lab with zero forbidden codes", async ({
+    page,
+  }) => {
     mkdirSync(OUT_DIR, { recursive: true })
     await page.setViewportSize({ width: 1366, height: 650 })
     await page.goto("/mechanics/")
@@ -24,16 +26,23 @@ test.describe("Satellites Stage 2", () => {
 
     await expect(page.getByTestId("open-orbits-lab-link")).toBeVisible()
     await page.getByRole("tab", { name: "الكواكب والأقمار" }).click()
-    await expect(page.getByRole("heading", { name: "حركة الكواكب والأقمار" })).toBeVisible()
+    await expect(
+      page.getByRole("heading", { name: "حركة الكواكب والأقمار" })
+    ).toBeVisible()
 
     const text = await page.locator("body").innerText()
     expect(text).not.toMatch(FORBIDDEN_CODE_PATTERN)
     expect(text).not.toContain("المرحلة")
 
-    await page.screenshot({ path: resolve(OUT_DIR, "path-orbits-1366x650.png"), fullPage: false })
+    await page.screenshot({
+      path: resolve(OUT_DIR, "path-orbits-1366x650.png"),
+      fullPage: false,
+    })
   })
 
-  test("عالمي lab & orbit-cannon lesson have zero page scroll across all 5 viewports", async ({ page }) => {
+  test("عالمي lab & orbit-cannon lesson have zero page scroll across all 5 viewports", async ({
+    page,
+  }) => {
     mkdirSync(OUT_DIR, { recursive: true })
 
     for (const vp of VIEWPORTS) {
@@ -47,7 +56,9 @@ test.describe("Satellites Stage 2", () => {
       )
       expect(labScroll, `lab scroll @ ${vp.name}`).toBeLessThanOrEqual(2)
       const labText = await page.locator("body").innerText()
-      expect(labText, `lab clean text @ ${vp.name}`).not.toMatch(FORBIDDEN_CODE_PATTERN)
+      expect(labText, `lab clean text @ ${vp.name}`).not.toMatch(
+        FORBIDDEN_CODE_PATTERN
+      )
 
       // Lesson 1
       await page.goto("/mechanics/lessons/orbit-cannon/")
@@ -61,12 +72,17 @@ test.describe("Satellites Stage 2", () => {
         await page.goto("/mechanics/labs/orbits/")
         await page.evaluate(() => document.fonts.ready)
         await page.waitForTimeout(150)
-        await page.screenshot({ path: resolve(OUT_DIR, `lab-orbits-${vp.name}.png`), fullPage: false })
+        await page.screenshot({
+          path: resolve(OUT_DIR, `lab-orbits-${vp.name}.png`),
+          fullPage: false,
+        })
       }
     }
   })
 
-  test("walks all 9 screens of orbit-cannon lesson @ 360x800 and screenshots key screens", async ({ page }) => {
+  test("walks all 9 screens of orbit-cannon lesson @ 360x800 and screenshots key screens", async ({
+    page,
+  }) => {
     mkdirSync(OUT_DIR, { recursive: true })
     await page.setViewportSize({ width: 360, height: 800 })
     await page.goto("/mechanics/lessons/orbit-cannon/")
@@ -79,9 +95,14 @@ test.describe("Satellites Stage 2", () => {
     for (let s = 1; s <= 9; s++) {
       await page.waitForTimeout(150)
       const text = await page.locator("body").innerText()
-      expect(text, `screen ${s} forbidden code`).not.toMatch(FORBIDDEN_CODE_PATTERN)
+      expect(text, `screen ${s} forbidden code`).not.toMatch(
+        FORBIDDEN_CODE_PATTERN
+      )
       expect(text, `screen ${s} forbidden word`).not.toContain("المرحلة")
-      await page.screenshot({ path: resolve(OUT_DIR, `orbit-cannon-s${s}.png`), fullPage: false })
+      await page.screenshot({
+        path: resolve(OUT_DIR, `orbit-cannon-s${s}.png`),
+        fullPage: false,
+      })
       if (s === 9) break
 
       const targetBadge = `${s + 1} من 9`
@@ -89,7 +110,9 @@ test.describe("Satellites Stage 2", () => {
       for (let guard = 0; guard < 10; guard++) {
         const header = await page.locator("header").innerText()
         if (header.includes(targetBadge)) break
-        const radios = page.locator('[data-testid="screen-choices"] button[role="radio"]')
+        const radios = page.locator(
+          '[data-testid="screen-choices"] button[role="radio"]'
+        )
         const count = await radios.count()
         if (count > 0 && (await cta.isDisabled())) {
           await radios.nth(guard % count).click()

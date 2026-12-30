@@ -38,7 +38,10 @@ describe("E10 variant generator", () => {
       // Graph readings must land cleanly on grid or half-grid multiples
       const stepV = v.graph.xMajorStep / 2
       expect(
-        Math.abs(v.derived.v_lim.value / stepV - Math.round(v.derived.v_lim.value / stepV))
+        Math.abs(
+          v.derived.v_lim.value / stepV -
+            Math.round(v.derived.v_lim.value / stepV)
+        )
       ).toBeLessThan(1e-6)
 
       // Mistake outputs for slope A must stay pairwise distinguishable
@@ -48,7 +51,10 @@ describe("E10 variant generator", () => {
         E10_MISTAKE_RULES.swappedInterceptAndSlopeForA(),
         E10_MISTAKE_RULES.readGridSquaresNotUnitsForA(v.graph),
       ]
-      const values = [v.derived.A.value, ...slopeRules.map((r) => r.compute(v.params) as number)]
+      const values = [
+        v.derived.A.value,
+        ...slopeRules.map((r) => r.compute(v.params) as number),
+      ]
       for (let i = 0; i < values.length; i++) {
         for (let j = i + 1; j < values.length; j++) {
           expect(Math.abs(values[i] - values[j])).toBeGreaterThan(1e-3)
@@ -111,7 +117,9 @@ describe("measurement layer and F2/F9 checkers", () => {
     expect(addedPi.diagnosis?.id).toBe("added-buoyancy-when-neglected")
 
     const concludeStep = steps[6]
-    expect(checkStep(concludeStep, { A: -0.8, B: 10 }, ctx.params).correct).toBe(true)
+    expect(
+      checkStep(concludeStep, { A: -0.8, B: 10 }, ctx.params).correct
+    ).toBe(true)
     const lostSign = checkStep(concludeStep, { A: 0.8, B: 10 }, ctx.params)
     expect(lostSign.correct).toBe(false)
     expect(lostSign.diagnosis?.id).toBe("lost-sign-of-a")
@@ -153,7 +161,12 @@ describe("mastery state and export/import", () => {
     expect(p.patterns.F2.level).toBe("mastered")
     expect(p.patterns.F2.consecutiveUnhinted).toBe(2)
 
-    p = recordAttempt(p, "F2", { mode: "solve", solved: false, hintsUsed: 0, mistakeId: "lost-sign-of-a" })
+    p = recordAttempt(p, "F2", {
+      mode: "solve",
+      solved: false,
+      hintsUsed: 0,
+      mistakeId: "lost-sign-of-a",
+    })
     expect(p.patterns.F2.level).toBe("solo")
     expect(p.patterns.F2.consecutiveUnhinted).toBe(0)
     expect(p.patterns.F2.mistakesHit).toContain("lost-sign-of-a")

@@ -1,5 +1,10 @@
 import { useState } from "react"
-import { CheckCircle2Icon, AlertCircleIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import {
+  CheckCircle2Icon,
+  AlertCircleIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from "lucide-react"
 
 import { Formula } from "@/components/primitives/Formula"
 import { HintLadder } from "@/components/pattern/HintLadder"
@@ -49,7 +54,9 @@ export function PatternPlayer({
   const [feedback, setFeedback] = useState<CheckResult | null>(null)
   const [hintsUsed, setHintsUsed] = useState(0)
   const [stepHintsRevealed, setStepHintsRevealed] = useState(0)
-  const [firstMistakeId, setFirstMistakeId] = useState<string | undefined>(undefined)
+  const [firstMistakeId, setFirstMistakeId] = useState<string | undefined>(
+    undefined
+  )
   const [finished, setFinished] = useState(false)
 
   const currentStep = steps[Math.min(activeIndex, steps.length - 1)]
@@ -76,7 +83,9 @@ export function PatternPlayer({
   }
 
   function handleWatchNext() {
-    setCompletedSteps((prev) => (prev.includes(activeIndex) ? prev : [...prev, activeIndex]))
+    setCompletedSteps((prev) =>
+      prev.includes(activeIndex) ? prev : [...prev, activeIndex]
+    )
     advanceTo(activeIndex + 1)
   }
 
@@ -99,7 +108,9 @@ export function PatternPlayer({
 
     if (result.correct) {
       onHighlightChange(currentStep.highlight)
-      setCompletedSteps((prev) => (prev.includes(activeIndex) ? prev : [...prev, activeIndex]))
+      setCompletedSteps((prev) =>
+        prev.includes(activeIndex) ? prev : [...prev, activeIndex]
+      )
       return
     }
 
@@ -122,7 +133,11 @@ export function PatternPlayer({
     if (spec.type === "choice") {
       const selected = String(draftAnswer ?? "")
       return (
-        <div className="flex flex-col gap-2" role="radiogroup" aria-label={step.titleAr}>
+        <div
+          className="flex flex-col gap-2"
+          role="radiogroup"
+          aria-label={step.titleAr}
+        >
           {spec.options.map((opt) => {
             const active = selected === opt.id
             return (
@@ -152,7 +167,9 @@ export function PatternPlayer({
     }
 
     if (spec.type === "multi-select") {
-      const selected = Array.isArray(draftAnswer) ? (draftAnswer as string[]) : []
+      const selected = Array.isArray(draftAnswer)
+        ? (draftAnswer as string[])
+        : []
       const toggle = (id: string) => {
         setFeedback(null)
         setDraftAnswer(
@@ -253,7 +270,10 @@ export function PatternPlayer({
               }}
               className="min-h-11 max-w-44 rounded-md border border-input px-3 text-start tabular-nums"
             />
-            <Formula tex={`\\mathrm{${spec.unit}}`} className="text-sm text-muted-foreground" />
+            <Formula
+              tex={`\\mathrm{${spec.unit}}`}
+              className="text-sm text-muted-foreground"
+            />
           </div>
         </div>
       )
@@ -304,14 +324,20 @@ export function PatternPlayer({
       {completedSteps.length > 0 && (
         <ol className="flex flex-col gap-2" aria-label="الخطوات المكتملة">
           {steps
-            .filter((_, i) => completedSteps.includes(i) && (finished || i < activeIndex))
+            .filter(
+              (_, i) =>
+                completedSteps.includes(i) && (finished || i < activeIndex)
+            )
             .map((step, i) => (
               <li
                 key={step.id}
                 className="flex flex-col gap-1 rounded-md border border-border bg-muted/40 p-3 text-sm"
               >
                 <div className="flex items-center gap-2 font-medium text-foreground">
-                  <CheckCircle2Icon className="size-4 shrink-0 text-vec-v" aria-hidden="true" />
+                  <CheckCircle2Icon
+                    className="size-4 shrink-0 text-vec-v"
+                    aria-hidden="true"
+                  />
                   <span className="tabular-nums">{i + 1}.</span>
                   <span>{step.titleAr}</span>
                 </div>
@@ -330,7 +356,10 @@ export function PatternPlayer({
             aria-live="polite"
             className="flex items-center gap-2 rounded-lg border border-vec-v/50 bg-vec-v/10 p-4 text-sm font-medium text-foreground"
           >
-            <CheckCircle2Icon className="size-5 shrink-0 text-vec-v" aria-hidden="true" />
+            <CheckCircle2Icon
+              className="size-5 shrink-0 text-vec-v"
+              aria-hidden="true"
+            />
             <span>
               {mode === "watch"
                 ? `انتهيت من مشاهدة النمط ${pattern.id}. انتقل إلى «موجّه» أو «حلّ بنفسك».`
@@ -390,7 +419,9 @@ export function PatternPlayer({
                   className="min-h-11 gap-2 rounded-md bg-primary px-5 text-primary-foreground active:scale-[0.98]"
                 >
                   <span>
-                    {activeIndex === steps.length - 1 ? "إنهاء العرض" : "الخطوة التالية"}
+                    {activeIndex === steps.length - 1
+                      ? "إنهاء العرض"
+                      : "الخطوة التالية"}
                   </span>
                   <ChevronLeftIcon className="size-4" aria-hidden="true" />
                 </Button>
@@ -430,7 +461,9 @@ export function PatternPlayer({
                     className="min-h-11 gap-1.5 rounded-md px-4 active:scale-[0.97]"
                   >
                     <span>
-                      {activeIndex === steps.length - 1 ? "إنهاء النمط" : "الخطوة التالية"}
+                      {activeIndex === steps.length - 1
+                        ? "إنهاء النمط"
+                        : "الخطوة التالية"}
                     </span>
                     <ChevronLeftIcon className="size-4" aria-hidden="true" />
                   </Button>
@@ -450,9 +483,15 @@ export function PatternPlayer({
                   )}
                 >
                   {feedback.correct ? (
-                    <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-vec-v" aria-hidden="true" />
+                    <CheckCircle2Icon
+                      className="mt-0.5 size-4 shrink-0 text-vec-v"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <AlertCircleIcon className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <AlertCircleIcon
+                      className="mt-0.5 size-4 shrink-0 text-destructive"
+                      aria-hidden="true"
+                    />
                   )}
                   <div className="flex flex-col gap-1">
                     <p>{feedback.feedbackAr}</p>

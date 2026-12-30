@@ -28,10 +28,22 @@ const EARTH = BODIES.earth
 const G0 = CircularOrbit.gravityAccel(EARTH.massKg, EARTH.radiusM)
 
 const OUTCOME_LABELS: Record<OrbitOutcome, { text: string; cls: string }> = {
-  impact: { text: "يسقط", cls: "bg-rose-500/20 text-rose-200 border-rose-400/40" },
-  circle: { text: "مدار دائري", cls: "bg-emerald-500/20 text-emerald-200 border-emerald-400/40" },
-  ellipse: { text: "مدار إهليلجي", cls: "bg-amber-500/20 text-amber-200 border-amber-400/40" },
-  escape: { text: "يفلت", cls: "bg-violet-500/20 text-violet-200 border-violet-400/40" },
+  impact: {
+    text: "يسقط",
+    cls: "bg-rose-500/20 text-rose-200 border-rose-400/40",
+  },
+  circle: {
+    text: "مدار دائري",
+    cls: "bg-emerald-500/20 text-emerald-200 border-emerald-400/40",
+  },
+  ellipse: {
+    text: "مدار إهليلجي",
+    cls: "bg-amber-500/20 text-amber-200 border-amber-400/40",
+  },
+  escape: {
+    text: "يفلت",
+    cls: "bg-violet-500/20 text-violet-200 border-violet-400/40",
+  },
 }
 
 const TIME_SPEEDS = [0.5, 1, 3, 6] as const
@@ -62,18 +74,33 @@ function OrbitLabSceneInner({
   controlledAltitudeKm,
   requireGuess = false,
 }: OrbitLabSceneProps) {
-  const [altitudeKm, setAltitudeKm] = useState<number>(initialSnapshot?.altitudeKm ?? 400)
+  const [altitudeKm, setAltitudeKm] = useState<number>(
+    initialSnapshot?.altitudeKm ?? 400
+  )
   const [launchSpeedKms, setLaunchSpeedKms] = useState<number>(
     initialSnapshot?.launchSpeedKms ?? 7.67
   )
-  const [satMassKg, setSatMassKg] = useState<number>(initialSnapshot?.satMassKg ?? 500)
-  const [latitudeDeg, setLatitudeDeg] = useState<number>(initialSnapshot?.latitudeDeg ?? 0)
-  const [prograde, setPrograde] = useState<boolean>(initialSnapshot?.prograde ?? true)
+  const [satMassKg, setSatMassKg] = useState<number>(
+    initialSnapshot?.satMassKg ?? 500
+  )
+  const [latitudeDeg, setLatitudeDeg] = useState<number>(
+    initialSnapshot?.latitudeDeg ?? 0
+  )
+  const [prograde, setPrograde] = useState<boolean>(
+    initialSnapshot?.prograde ?? true
+  )
   const [running, setRunning] = useState<boolean>(false)
-  const [launched, setLaunched] = useState<boolean>(initialSnapshot?.launched ?? false)
+  const [launched, setLaunched] = useState<boolean>(
+    initialSnapshot?.launched ?? false
+  )
   const [speedMult, setSpeedMult] = useState<number>(1)
   const [guess, setGuess] = useState<OrbitOutcome | null>(null)
-  const [readout, setReadout] = useState({ t: 0, hKm: altitudeKm, vKms: launchSpeedKms, gRatio: 1 })
+  const [readout, setReadout] = useState({
+    t: 0,
+    hKm: altitudeKm,
+    vKms: launchSpeedKms,
+    gRatio: 1,
+  })
 
   const activeAltKm = controlledAltitudeKm ?? altitudeKm
   const activeSpeedKms = controlledSpeedKms ?? launchSpeedKms
@@ -88,8 +115,16 @@ function OrbitLabSceneInner({
   )
 
   const rk4Data = useMemo(() => {
-    if (orbitSpec.outcome === "circle" || orbitSpec.outcome === "ellipse") return null
-    return EllipticOrbit.integrateRK4(body.massKg, body.radiusM, r0, v0, 20, 420)
+    if (orbitSpec.outcome === "circle" || orbitSpec.outcome === "ellipse")
+      return null
+    return EllipticOrbit.integrateRK4(
+      body.massKg,
+      body.radiusM,
+      r0,
+      v0,
+      20,
+      420
+    )
   }, [orbitSpec.outcome, body.massKg, body.radiusM, r0, v0])
 
   // Choose scale so Earth + orbit stay cleanly inside the dark viewport and to scale.
@@ -113,7 +148,9 @@ function OrbitLabSceneInner({
   const draggingRef = useRef<boolean>(false)
   const inViewRef = useRef<boolean>(true)
   const reducedMotionRef = useRef<boolean>(false)
-  const starsRef = useRef<Array<{ x: number; y: number; r: number; a: number }>>([])
+  const starsRef = useRef<
+    Array<{ x: number; y: number; r: number; a: number }>
+  >([])
   const trailRef = useRef<Array<{ x: number; y: number; dot: boolean }>>([])
   const lastDotTimeRef = useRef<number>(-9999)
 
@@ -128,7 +165,16 @@ function OrbitLabSceneInner({
       prograde,
       launched,
     })
-  }, [body.id, activeAltKm, activeSpeedKms, satMassKg, latitudeDeg, prograde, launched, onSnapshotChange])
+  }, [
+    body.id,
+    activeAltKm,
+    activeSpeedKms,
+    satMassKg,
+    latitudeDeg,
+    prograde,
+    launched,
+    onSnapshotChange,
+  ])
 
   // Deterministic quiet starfield generated once
   useEffect(() => {
@@ -253,7 +299,10 @@ function OrbitLabSceneInner({
       const sx = CX + st.x * pxPerM
       const sy = CY - st.y * pxPerM
       if (satRef.current) {
-        satRef.current.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`)
+        satRef.current.setAttribute(
+          "transform",
+          `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`
+        )
       }
       if (gravRef.current) {
         const gVal = CircularOrbit.gravityAccel(body.massKg, st.r)
@@ -290,7 +339,14 @@ function OrbitLabSceneInner({
     const st = getOrbitState(simTimeRef.current)
     applySatDOM(st)
     paintCanvas()
-  }, [activeAltKm, activeSpeedKms, running, getOrbitState, applySatDOM, paintCanvas])
+  }, [
+    activeAltKm,
+    activeSpeedKms,
+    running,
+    getOrbitState,
+    applySatDOM,
+    paintCanvas,
+  ])
 
   // Main 60 fps RAF loop
   useEffect(() => {
@@ -307,7 +363,8 @@ function OrbitLabSceneInner({
       }
       const realDt = Math.min(0.05, (now - lastTs) / 1000)
       lastTs = now
-      const simDt = realDt * physRate * speedMult * (reducedMotionRef.current ? 0.5 : 1)
+      const simDt =
+        realDt * physRate * speedMult * (reducedMotionRef.current ? 0.5 : 1)
       simTimeRef.current += simDt
       const st = getOrbitState(simTimeRef.current)
       const sx = CX + st.x * pxPerM
@@ -338,7 +395,16 @@ function OrbitLabSceneInner({
 
     rafId = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafId)
-  }, [running, speedMult, getOrbitState, applySatDOM, paintCanvas, body.massKg, body.radiusM, pxPerM])
+  }, [
+    running,
+    speedMult,
+    getOrbitState,
+    applySatDOM,
+    paintCanvas,
+    body.massKg,
+    body.radiusM,
+    pxPerM,
+  ])
 
   // Pointer-capture slingshot velocity arrow drag along tangent (+x at launch point)
   const updateSpeedFromPointer = useCallback((clientX: number) => {
@@ -402,7 +468,9 @@ function OrbitLabSceneInner({
       t: 0,
       hKm: Math.round(activeAltKm),
       vKms: Number(activeSpeedKms.toFixed(2)),
-      gRatio: Number((CircularOrbit.gravityAccel(body.massKg, r0) / G0).toFixed(2)),
+      gRatio: Number(
+        (CircularOrbit.gravityAccel(body.massKg, r0) / G0).toFixed(2)
+      ),
     })
   }
 
@@ -412,7 +480,10 @@ function OrbitLabSceneInner({
     if (orbitSpec.outcome === "circle" || orbitSpec.outcome === "ellipse") {
       const steps = 96
       for (let i = 0; i <= steps; i++) {
-        const st = EllipticOrbit.stateAt((orbitSpec.periodS * i) / steps, orbitSpec)
+        const st = EllipticOrbit.stateAt(
+          (orbitSpec.periodS * i) / steps,
+          orbitSpec
+        )
         const sx = CX + st.x * pxPerM
         const sy = CY - st.y * pxPerM
         pts.push(`${i === 0 ? "M" : "L"}${sx.toFixed(1)},${sy.toFixed(1)}`)
@@ -429,7 +500,10 @@ function OrbitLabSceneInner({
   }, [orbitSpec, rk4Data, pxPerM])
 
   const startY = CY - r0 * pxPerM
-  const arrowLenPx = Math.max(20, Math.min(130, 20 + ((activeSpeedKms - 4) / 8) * 110))
+  const arrowLenPx = Math.max(
+    20,
+    Math.min(130, 20 + ((activeSpeedKms - 4) / 8) * 110)
+  )
   const outcomeInfo = OUTCOME_LABELS[orbitSpec.outcome]
   const launchBlockedByGuess = requireGuess && !launched && guess === null
   const displayGRatio = launched
@@ -498,8 +572,18 @@ function OrbitLabSceneInner({
 
             {/* Live gravity force vector toward center */}
             <g ref={gravRef}>
-              <line x1={CX} y1={startY} x2={CX} y2={startY + 34} stroke="#FB7185" strokeWidth="2.8" />
-              <polygon points={`${CX},${startY + 40} ${CX - 4},${startY + 32} ${CX + 4},${startY + 32}`} fill="#FB7185" />
+              <line
+                x1={CX}
+                y1={startY}
+                x2={CX}
+                y2={startY + 34}
+                stroke="#FB7185"
+                strokeWidth="2.8"
+              />
+              <polygon
+                points={`${CX},${startY + 40} ${CX - 4},${startY + 32} ${CX + 4},${startY + 32}`}
+                fill="#FB7185"
+              />
             </g>
 
             {/* Slingshot tangential velocity handle (pre-launch only) */}
@@ -524,7 +608,9 @@ function OrbitLabSceneInner({
                   fill="rgba(56, 189, 248, 0.22)"
                   stroke="#7DD3FC"
                   strokeWidth="2"
-                  className={controlledSpeedKms === undefined ? "cursor-ew-resize" : ""}
+                  className={
+                    controlledSpeedKms === undefined ? "cursor-ew-resize" : ""
+                  }
                   tabIndex={controlledSpeedKms === undefined ? 0 : -1}
                   role="slider"
                   aria-label="اسحب لتغيير السرعة المماسية الابتدائية"
@@ -536,8 +622,14 @@ function OrbitLabSceneInner({
                   onPointerUp={onHandlePointerUp}
                   onKeyDown={(e) => {
                     if (controlledSpeedKms !== undefined) return
-                    if (e.key === "ArrowRight") setLaunchSpeedKms((s) => Math.min(12, Number((s + 0.1).toFixed(2))))
-                    if (e.key === "ArrowLeft") setLaunchSpeedKms((s) => Math.max(4, Number((s - 0.1).toFixed(2))))
+                    if (e.key === "ArrowRight")
+                      setLaunchSpeedKms((s) =>
+                        Math.min(12, Number((s + 0.1).toFixed(2)))
+                      )
+                    if (e.key === "ArrowLeft")
+                      setLaunchSpeedKms((s) =>
+                        Math.max(4, Number((s - 0.1).toFixed(2)))
+                      )
                   }}
                 />
                 <text
@@ -557,11 +649,28 @@ function OrbitLabSceneInner({
             <g ref={satRef} transform={`translate(${CX}, ${startY})`}>
               <rect x="-11" y="-3" width="6" height="6" rx="1" fill="#38BDF8" />
               <rect x="5" y="-3" width="6" height="6" rx="1" fill="#38BDF8" />
-              <rect x="-4" y="-4" width="8" height="8" rx="2" fill="#F8FAFC" stroke="#0F172A" strokeWidth="1" />
+              <rect
+                x="-4"
+                y="-4"
+                width="8"
+                height="8"
+                rx="2"
+                fill="#F8FAFC"
+                stroke="#0F172A"
+                strokeWidth="1"
+              />
             </g>
 
             {/* Enlarged icon label / solar-system scale badge (RTL start = right edge) */}
-            <text x={VIEW_W - 12} y={18} direction="rtl" fill="#CBD5E1" fontSize="11" fontWeight="600" textAnchor="start">
+            <text
+              x={VIEW_W - 12}
+              y={18}
+              direction="rtl"
+              fill="#CBD5E1"
+              fontSize="11"
+              fontWeight="600"
+              textAnchor="start"
+            >
               {body.isScaleAccurate ? "الأيقونة مكبّرة" : "ليس بالمقياس"}
             </text>
           </svg>
@@ -573,13 +682,15 @@ function OrbitLabSceneInner({
           className="pointer-events-none absolute start-2 top-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/80 px-2.5 py-1 text-xs font-semibold text-slate-100 tabular-nums sm:text-sm"
         >
           <span>h={launched ? readout.hKm : Math.round(activeAltKm)}km</span>
-          <span>v={launched ? readout.vKms : activeSpeedKms.toFixed(2)}km/s</span>
+          <span>
+            v={launched ? readout.vKms : activeSpeedKms.toFixed(2)}km/s
+          </span>
           <span className="text-rose-300">g/g₀={displayGRatio}</span>
         </div>
 
         <span
           className={cn(
-            "pointer-events-none absolute bottom-2 start-2 rounded-full border px-2.5 py-0.5 text-xs font-bold sm:text-sm",
+            "pointer-events-none absolute start-2 bottom-2 rounded-full border px-2.5 py-0.5 text-xs font-bold sm:text-sm",
             outcomeInfo.cls
           )}
         >
@@ -591,21 +702,23 @@ function OrbitLabSceneInner({
       {requireGuess && !launched && (
         <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm">
           <span className="font-bold text-slate-200">توقّع المسار:</span>
-          {(["impact", "circle", "ellipse", "escape"] as OrbitOutcome[]).map((opt) => (
-            <button
-              key={opt}
-              type="button"
-              onClick={() => setGuess(opt)}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-bold",
-                guess === opt
-                  ? "border-sky-400 bg-sky-500/30 text-white"
-                  : "border-slate-700 bg-slate-800 text-slate-300"
-              )}
-            >
-              {OUTCOME_LABELS[opt].text}
-            </button>
-          ))}
+          {(["impact", "circle", "ellipse", "escape"] as OrbitOutcome[]).map(
+            (opt) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => setGuess(opt)}
+                className={cn(
+                  "rounded-lg border px-2.5 py-1 font-bold",
+                  guess === opt
+                    ? "border-sky-400 bg-sky-500/30 text-white"
+                    : "border-slate-700 bg-slate-800 text-slate-300"
+                )}
+              >
+                {OUTCOME_LABELS[opt].text}
+              </button>
+            )
+          )}
         </div>
       )}
 
@@ -613,7 +726,10 @@ function OrbitLabSceneInner({
       <div className="flex flex-col gap-1.5 rounded-2xl border border-slate-700/80 bg-slate-900 px-3 py-2 text-slate-100">
         {controlledAltitudeKm === undefined && (
           <div className="flex items-center gap-2 text-sm">
-            <label htmlFor="orbit-alt" className="shrink-0 font-bold text-slate-200">
+            <label
+              htmlFor="orbit-alt"
+              className="shrink-0 font-bold text-slate-200"
+            >
               الارتفاع
             </label>
             <input
@@ -632,7 +748,10 @@ function OrbitLabSceneInner({
               }}
               className="h-7 flex-1 accent-sky-400"
             />
-            <span dir="ltr" className="w-16 text-end font-bold text-sky-300 tabular-nums">
+            <span
+              dir="ltr"
+              className="w-16 text-end font-bold text-sky-300 tabular-nums"
+            >
               {altitudeKm} km
             </span>
           </div>
@@ -640,7 +759,10 @@ function OrbitLabSceneInner({
 
         {controlledSpeedKms === undefined && (
           <div className="flex items-center gap-2 text-sm">
-            <label htmlFor="orbit-spd" className="shrink-0 font-bold text-slate-200">
+            <label
+              htmlFor="orbit-spd"
+              className="shrink-0 font-bold text-slate-200"
+            >
               السرعة
             </label>
             <input
@@ -659,7 +781,10 @@ function OrbitLabSceneInner({
               }}
               className="h-7 flex-1 accent-sky-400"
             />
-            <span dir="ltr" className="w-20 text-end font-bold text-sky-300 tabular-nums">
+            <span
+              dir="ltr"
+              className="w-20 text-end font-bold text-sky-300 tabular-nums"
+            >
               {launchSpeedKms.toFixed(2)} km/s
             </span>
           </div>
@@ -688,7 +813,10 @@ function OrbitLabSceneInner({
                 </>
               ) : (
                 <>
-                  <PlayIcon className="size-4 fill-current" aria-hidden="true" />
+                  <PlayIcon
+                    className="size-4 fill-current"
+                    aria-hidden="true"
+                  />
                   <span>{launched ? "متابعة" : "إطلاق"}</span>
                 </>
               )}

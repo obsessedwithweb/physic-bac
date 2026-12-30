@@ -44,7 +44,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
     headerLabel: "تمرين تطبيقي · المظلي ومنحنى التسارع",
     generatorId: "e10",
     plotKind: "av",
-    statementBodyAr: "يسقط مظلي دون سرعة ابتدائية باحتكاك خطي وتُهمل دافعة أرخميدس.",
+    statementBodyAr:
+      "يسقط مظلي دون سرعة ابتدائية باحتكاك خطي وتُهمل دافعة أرخميدس.",
     questions: [
       {
         id: "a0",
@@ -54,7 +55,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
         metric: "a0",
         relTol: 0.04,
         absTolFloor: 0.4,
-        hintAr: "اقرأ نقطة تقاطع المستقيم مع محور التسارع عندما تكون السرعة معدومة.",
+        hintAr:
+          "اقرأ نقطة تقاطع المستقيم مع محور التسارع عندما تكون السرعة معدومة.",
       },
       {
         id: "vlim",
@@ -64,7 +66,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
         metric: "v_lim",
         relTol: 0.04,
         absTolFloor: 0.5,
-        hintAr: "السرعة الحدية هي نقطة تقاطع المستقيم مع محور السرعة عندما ينعدم التسارع.",
+        hintAr:
+          "السرعة الحدية هي نقطة تقاطع المستقيم مع محور السرعة عندما ينعدم التسارع.",
       },
       {
         id: "k",
@@ -74,7 +77,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
         metric: "k",
         relTol: 0.04,
         absTolFloor: 1,
-        hintAr: "في النظام الدائم ينعدم التسارع، إذن حاصل قسمة الثقل على السرعة الحدية يعطي معامل الاحتكاك.",
+        hintAr:
+          "في النظام الدائم ينعدم التسارع، إذن حاصل قسمة الثقل على السرعة الحدية يعطي معامل الاحتكاك.",
       },
     ],
   },
@@ -85,7 +89,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
     headerLabel: "تمرين تطبيقي · سقوط الجسم في الهواء",
     generatorId: "e13",
     plotKind: "vt",
-    statementBodyAr: "يسقط جسم صلب شاقولياً في الهواء باحتكاك خطي مع أخذ دافعة أرخميدس بعين الاعتبار.",
+    statementBodyAr:
+      "يسقط جسم صلب شاقولياً في الهواء باحتكاك خطي مع أخذ دافعة أرخميدس بعين الاعتبار.",
     questions: [
       {
         id: "vlim",
@@ -95,7 +100,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
         metric: "v_lim",
         relTol: 0.05,
         absTolFloor: 0.06,
-        hintAr: "اقرأ قيمة المستقيم المقارب الأفقي الذي تثبت عنده السرعة في النظام الدائم.",
+        hintAr:
+          "اقرأ قيمة المستقيم المقارب الأفقي الذي تثبت عنده السرعة في النظام الدائم.",
         decimals: 3,
       },
       {
@@ -106,7 +112,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
         metric: "Pi",
         relTol: 0.05,
         absTolFloor: 0.002,
-        hintAr: "استعمل العلاقة بين الكتلة والجاذبية والتسارع الابتدائي لحساب الدافعة.",
+        hintAr:
+          "استعمل العلاقة بين الكتلة والجاذبية والتسارع الابتدائي لحساب الدافعة.",
         decimals: 4,
       },
       {
@@ -117,7 +124,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
         metric: "k",
         relTol: 0.05,
         absTolFloor: 0.008,
-        hintAr: "في النظام الدائم تتحقق المساواة بين الثقل ومجموع الدافعة والاحتكاك.",
+        hintAr:
+          "في النظام الدائم تتحقق المساواة بين الثقل ومجموع الدافعة والاحتكاك.",
         decimals: 3,
       },
     ],
@@ -129,7 +137,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
     headerLabel: "تمرين تطبيقي · الكرة الخفيفة ودافعة أرخميدس",
     generatorId: "e54",
     plotKind: "vt",
-    statementBodyAr: "تسقط كرة خفيفة شاقولياً في الهواء من السكون باحتكاك خطي ودافعة أرخميدس غير مهملة.",
+    statementBodyAr:
+      "تسقط كرة خفيفة شاقولياً في الهواء من السكون باحتكاك خطي ودافعة أرخميدس غير مهملة.",
     questions: [
       {
         id: "a0",
@@ -174,7 +183,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
     generatorId: "e58",
     plotKind: "vt",
     showTauTool: true,
-    statementBodyAr: "يهبط بالون مطاطي مملوء بالهواء دون سرعة ابتدائية مع احتكاك خطي ودافعة أرخميدس.",
+    statementBodyAr:
+      "يهبط بالون مطاطي مملوء بالهواء دون سرعة ابتدائية مع احتكاك خطي ودافعة أرخميدس.",
     questions: [
       {
         id: "tau",
@@ -195,7 +205,8 @@ export const WAVE_1_EXAMS: VerticalFallExamSpec[] = [
         metric: "k",
         relTol: 0.06,
         absTolFloor: 0.002,
-        hintAr: "في الاحتكاك الخطي يساوي الزمن المميز نسبة الكتلة إلى معامل الاحتكاك.",
+        hintAr:
+          "في الاحتكاك الخطي يساوي الزمن المميز نسبة الكتلة إلى معامل الاحتكاك.",
         decimals: 3,
       },
       {
@@ -222,7 +233,8 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
     generatorId: "e06",
     plotKind: "vt",
     showTauTool: true,
-    statementBodyAr: "يُدرس سقوط بالون في الهواء بنموذج احتكاك خطي وتُهمل دافعة أرخميدس.",
+    statementBodyAr:
+      "يُدرس سقوط بالون في الهواء بنموذج احتكاك خطي وتُهمل دافعة أرخميدس.",
     questions: [
       {
         id: "vlim",
@@ -267,7 +279,8 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
     generatorId: "e14",
     plotKind: "vt",
     showTauTool: true,
-    statementBodyAr: "سُجّلت حركة سقوط جسم صلب في الهواء باحتكاك خطي ودون دافعة أرخميدس.",
+    statementBodyAr:
+      "سُجّلت حركة سقوط جسم صلب في الهواء باحتكاك خطي ودون دافعة أرخميدس.",
     questions: [
       {
         id: "vlim",
@@ -288,7 +301,8 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
         metric: "a0",
         relTol: 0.06,
         absTolFloor: 0.5,
-        hintAr: "عند إهمال الدافعة والانطلاق من السكون يساوي التسارع الابتدائي الجاذبية الأرضية.",
+        hintAr:
+          "عند إهمال الدافعة والانطلاق من السكون يساوي التسارع الابتدائي الجاذبية الأرضية.",
         decimals: 2,
       },
       {
@@ -299,7 +313,8 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
         metric: "tau",
         relTol: 0.08,
         absTolFloor: 0.2,
-        hintAr: "اقسم السرعة الحدية على التسارع الابتدائي أو اقرأ تقاطع المماس.",
+        hintAr:
+          "اقسم السرعة الحدية على التسارع الابتدائي أو اقرأ تقاطع المماس.",
         decimals: 2,
       },
     ],
@@ -311,7 +326,8 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
     headerLabel: "تمرين تطبيقي · الاحتكاك التربيعي",
     generatorId: "e21",
     plotKind: "vt",
-    statementBodyAr: "تسقط كرة مطاطية في الهواء باحتكاك تربيعي مع أخذ دافعة أرخميدس بعين الاعتبار.",
+    statementBodyAr:
+      "تسقط كرة مطاطية في الهواء باحتكاك تربيعي مع أخذ دافعة أرخميدس بعين الاعتبار.",
     questions: [
       {
         id: "vlim",
@@ -343,7 +359,8 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
         metric: "k",
         relTol: 0.08,
         absTolFloor: 0.00005,
-        hintAr: "في الاحتكاك التربيعي اقسم محصلة الثقل والدافعة على مربع السرعة الحدية.",
+        hintAr:
+          "في الاحتكاك التربيعي اقسم محصلة الثقل والدافعة على مربع السرعة الحدية.",
         decimals: 5,
       },
     ],
@@ -355,7 +372,8 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
     headerLabel: "تمرين تطبيقي · سقوط حبة البرد",
     generatorId: "e32",
     plotKind: "vt",
-    statementBodyAr: "تسقط حبة برد كروية في الهواء باحتكاك تربيعي وتُهمل دافعة أرخميدس في دراسة السرعة الحدية.",
+    statementBodyAr:
+      "تسقط حبة برد كروية في الهواء باحتكاك تربيعي وتُهمل دافعة أرخميدس في دراسة السرعة الحدية.",
     questions: [
       {
         id: "vlim",
@@ -387,7 +405,8 @@ export const WAVE_2_EXAMS: VerticalFallExamSpec[] = [
         metric: "a0",
         relTol: 0.05,
         absTolFloor: 0.4,
-        hintAr: "عند الانطلاق من السكون وإهمال الدافعة يساوي التسارع الابتدائي الجاذبية الأرضية.",
+        hintAr:
+          "عند الانطلاق من السكون وإهمال الدافعة يساوي التسارع الابتدائي الجاذبية الأرضية.",
         decimals: 2,
       },
     ],
@@ -424,7 +443,8 @@ export const WAVE_3_EXAMS: VerticalFallExamSpec[] = [
         metric: "a0",
         relTol: 0.06,
         absTolFloor: 0.5,
-        hintAr: "عند إهمال الدافعة والانطلاق من السكون يساوي التسارع الابتدائي الجاذبية الأرضية.",
+        hintAr:
+          "عند إهمال الدافعة والانطلاق من السكون يساوي التسارع الابتدائي الجاذبية الأرضية.",
         decimals: 2,
       },
       {
@@ -448,7 +468,8 @@ export const WAVE_3_EXAMS: VerticalFallExamSpec[] = [
     generatorId: "e29",
     plotKind: "vt",
     showTauTool: true,
-    statementBodyAr: "يهبط مظلي من مروحية ساكنة دون سرعة ابتدائية باحتكاك خطي وتُهمل الدافعة.",
+    statementBodyAr:
+      "يهبط مظلي من مروحية ساكنة دون سرعة ابتدائية باحتكاك خطي وتُهمل الدافعة.",
     questions: [
       {
         id: "vlim",
@@ -493,7 +514,8 @@ export const WAVE_3_EXAMS: VerticalFallExamSpec[] = [
     generatorId: "e39",
     plotKind: "vt",
     showTauTool: true,
-    statementBodyAr: "تُترك كرية تسقط شاقولياً في الهواء دون سرعة ابتدائية باحتكاك خطي ودون دافعة.",
+    statementBodyAr:
+      "تُترك كرية تسقط شاقولياً في الهواء دون سرعة ابتدائية باحتكاك خطي ودون دافعة.",
     questions: [
       {
         id: "vlim",
@@ -537,7 +559,8 @@ export const WAVE_3_EXAMS: VerticalFallExamSpec[] = [
     headerLabel: "تمرين تطبيقي · مسبار الأرصاد",
     generatorId: "e56",
     plotKind: "vt",
-    statementBodyAr: "يهبط مسبار أرصاد بمظلة في الهواء باحتكاك تربيعي مع أخذ دافعة أرخميدس بعين الاعتبار.",
+    statementBodyAr:
+      "يهبط مسبار أرصاد بمظلة في الهواء باحتكاك تربيعي مع أخذ دافعة أرخميدس بعين الاعتبار.",
     questions: [
       {
         id: "a0",
@@ -569,7 +592,8 @@ export const WAVE_3_EXAMS: VerticalFallExamSpec[] = [
         metric: "k",
         relTol: 0.06,
         absTolFloor: 0.08,
-        hintAr: "في الاحتكاك التربيعي اقسم محصلة الثقل والدافعة على مربع السرعة الحدية.",
+        hintAr:
+          "في الاحتكاك التربيعي اقسم محصلة الثقل والدافعة على مربع السرعة الحدية.",
         decimals: 2,
       },
     ],

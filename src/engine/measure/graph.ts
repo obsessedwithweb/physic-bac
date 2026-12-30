@@ -1,4 +1,7 @@
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 
 export interface Point2D {
   x: number
@@ -18,16 +21,16 @@ export interface ExamGraphScale {
   aTolerance: number
 }
 
-export function aOfVSeries(
-  p: VerticalMotionParams,
-  samples = 24
-): Point2D[] {
+export function aOfVSeries(p: VerticalMotionParams, samples = 24): Point2D[] {
   const d = VerticalMotion.derive(p)
-  const vMax = Number.isFinite(d.v_lim.value) && d.v_lim.value > 0 ? d.v_lim.value : 20
+  const vMax =
+    Number.isFinite(d.v_lim.value) && d.v_lim.value > 0 ? d.v_lim.value : 20
   const points: Point2D[] = []
   for (let i = 0; i <= samples; i++) {
     const v = (vMax * i) / samples
-    const a = d.g_prime.value - (p.k / p.m) * (p.drag === "quadratic" ? v * Math.abs(v) : v)
+    const a =
+      d.g_prime.value -
+      (p.k / p.m) * (p.drag === "quadratic" ? v * Math.abs(v) : v)
     points.push({ x: v, y: a })
   }
   return points

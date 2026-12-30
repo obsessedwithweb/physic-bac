@@ -5,7 +5,10 @@ import { parse } from "yaml"
 import { FALL_FIGURES, lessonSchema, PLANE_FIGURES } from "@/lib/lessons"
 import { PLANE_MISSIONS, type PlaneLabSnapshot } from "@/engine/missions/plane"
 
-const LESSONS_DIR = resolve(process.cwd(), "src/content/chapters/mechanics/lessons")
+const LESSONS_DIR = resolve(
+  process.cwd(),
+  "src/content/chapters/mechanics/lessons"
+)
 
 describe("plane lesson schema and figure isolation", () => {
   const files = readdirSync(LESSONS_DIR).filter((f) => f.endsWith(".yaml"))
@@ -24,22 +27,30 @@ describe("plane lesson schema and figure isolation", () => {
       for (const screen of data.screens) {
         expect(
           PLANE_FIGURES,
-          `${file}:${screen.id} used non-plane figure "${screen.figure}"`,
+          `${file}:${screen.id} used non-plane figure "${screen.figure}"`
         ).toContain(screen.figure)
         expect(
           FALL_FIGURES,
-          `${file}:${screen.id} leaked falling-body figure "${screen.figure}"`,
+          `${file}:${screen.id} leaked falling-body figure "${screen.figure}"`
         ).not.toContain(screen.figure)
       }
 
       const exploreScreens = data.screens.filter((s) => s.type === "explore")
-      expect(exploreScreens.length, `${file} should have an explore screen`).toBeGreaterThan(0)
+      expect(
+        exploreScreens.length,
+        `${file} should have an explore screen`
+      ).toBeGreaterThan(0)
       for (const s of exploreScreens) {
-        expect(s.exploreGoal, `${file}:${s.id} must have exploreGoal`).toBeDefined()
+        expect(
+          s.exploreGoal,
+          `${file}:${s.id} must have exploreGoal`
+        ).toBeDefined()
       }
 
       const recap = data.screens[data.screens.length - 1]
-      expect(recap?.figure, `${file} should end with plane-lab-mission`).toBe("plane-lab-mission")
+      expect(recap?.figure, `${file} should end with plane-lab-mission`).toBe(
+        "plane-lab-mission"
+      )
       expect(recap?.missionId, `${file} recap must set missionId`).toBeDefined()
     }
   })
@@ -96,19 +107,70 @@ describe("plane lesson schema and figure isolation", () => {
 
 describe("plane lab mission checks", () => {
   const validStates: Record<string, PlaneLabSnapshot> = {
-    "keep-static": { angleDeg: 20, surfaceId: "rubber", splitP: false, launched: false, massKg: 2, g: 10, lengthM: 4 },
-    "wood-incline-slide": { angleDeg: 30, surfaceId: "wood", splitP: false, launched: true, massKg: 2, g: 10, lengthM: 4 },
-    "ice-frictionless": { angleDeg: 25, surfaceId: "ice", splitP: false, launched: true, massKg: 2, g: 10, lengthM: 4 },
-    "split-weight-slide": { angleDeg: 35, surfaceId: "wood", splitP: true, launched: true, massKg: 2, g: 10, lengthM: 4 },
-    "compare-wood-rubber": { angleDeg: 30, surfaceId: "rubber", splitP: false, launched: false, massKg: 2, g: 10, lengthM: 4 },
-    "strobe-acceleration": { angleDeg: 30, surfaceId: "ice", splitP: false, launched: true, massKg: 2, g: 10, lengthM: 4 },
+    "keep-static": {
+      angleDeg: 20,
+      surfaceId: "rubber",
+      splitP: false,
+      launched: false,
+      massKg: 2,
+      g: 10,
+      lengthM: 4,
+    },
+    "wood-incline-slide": {
+      angleDeg: 30,
+      surfaceId: "wood",
+      splitP: false,
+      launched: true,
+      massKg: 2,
+      g: 10,
+      lengthM: 4,
+    },
+    "ice-frictionless": {
+      angleDeg: 25,
+      surfaceId: "ice",
+      splitP: false,
+      launched: true,
+      massKg: 2,
+      g: 10,
+      lengthM: 4,
+    },
+    "split-weight-slide": {
+      angleDeg: 35,
+      surfaceId: "wood",
+      splitP: true,
+      launched: true,
+      massKg: 2,
+      g: 10,
+      lengthM: 4,
+    },
+    "compare-wood-rubber": {
+      angleDeg: 30,
+      surfaceId: "rubber",
+      splitP: false,
+      launched: false,
+      massKg: 2,
+      g: 10,
+      lengthM: 4,
+    },
+    "strobe-acceleration": {
+      angleDeg: 30,
+      surfaceId: "ice",
+      splitP: false,
+      launched: true,
+      massKg: 2,
+      g: 10,
+      lengthM: 4,
+    },
   }
 
   for (const mission of PLANE_MISSIONS) {
     it(`${mission.id}: fails from initial state and passes from a valid state`, () => {
       expect(mission.check(mission.initial)).toBe(false)
       const valid = validStates[mission.id]
-      expect(valid, `missing valid state fixture for ${mission.id}`).toBeDefined()
+      expect(
+        valid,
+        `missing valid state fixture for ${mission.id}`
+      ).toBeDefined()
       expect(mission.check(valid)).toBe(true)
     })
   }

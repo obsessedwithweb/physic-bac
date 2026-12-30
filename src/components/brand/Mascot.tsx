@@ -7,11 +7,7 @@ interface MascotProps {
 /**
  * Original geometric SVG physics companions (no animal/bird copy).
  */
-export function Mascot({
-  variant,
-  mood = "curious",
-  size = 44,
-}: MascotProps) {
+export function Mascot({ variant, mood = "curious", size = 44 }: MascotProps) {
   if (variant === "noqta") {
     return (
       <svg
@@ -39,18 +35,41 @@ export function Mascot({
         <circle cx="29" cy="22" r="2.2" fill="#FFFFFF" />
         {mood === "curious" && (
           <>
-            <path d="M16 17.5 Q19 15.5 22 17" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
+            <path
+              d="M16 17.5 Q19 15.5 22 17"
+              stroke="#FFFFFF"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
             <circle cx="24" cy="29" r="2" fill="#FFFFFF" />
           </>
         )}
         {mood === "think" && (
           <>
-            <line x1="16" y1="17" x2="22" y2="17" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
-            <path d="M20 29 Q24 27 28 29.5" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+            <line
+              x1="16"
+              y1="17"
+              x2="22"
+              y2="17"
+              stroke="#FFFFFF"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M20 29 Q24 27 28 29.5"
+              stroke="#FFFFFF"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
           </>
         )}
         {mood === "happy" && (
-          <path d="M19 27.5 Q24 32.5 29 27.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+          <path
+            d="M19 27.5 Q24 32.5 29 27.5"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         )}
       </svg>
     )
@@ -72,10 +91,23 @@ export function Mascot({
       <rect x="27" y="19.5" width="4" height="4" rx="1.5" fill="#111827" />
       {mood === "curious" && <circle cx="24" cy="34" r="1.8" fill="#FFFFFF" />}
       {mood === "think" && (
-        <line x1="19" y1="34" x2="29" y2="33" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+        <line
+          x1="19"
+          y1="34"
+          x2="29"
+          y2="33"
+          stroke="#FFFFFF"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
       )}
       {mood === "happy" && (
-        <path d="M18.5 32.5 Q24 37 29.5 32.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+        <path
+          d="M18.5 32.5 Q24 37 29.5 32.5"
+          stroke="#FFFFFF"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
       )}
     </svg>
   )

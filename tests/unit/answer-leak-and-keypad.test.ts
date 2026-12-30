@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest"
 
 import { Plane } from "@/engine/physics/plane"
-import { applyKeypadKey, toPreviewTex, type KeypadKey } from "@/components/inputs/keypad-config"
+import {
+  applyKeypadKey,
+  toPreviewTex,
+  type KeypadKey,
+} from "@/components/inputs/keypad-config"
 import { parseNumber } from "@/engine/units"
 
 describe("Fix 0A: keypad independence and scientific notation", () => {

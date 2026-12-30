@@ -34,12 +34,15 @@ export function checkStep(
     return {
       correct: false,
       diagnosis: opt?.diagnosis ?? null,
-      feedbackAr: opt?.diagnosis?.feedbackAr ?? "اختيار غير صحيح. استعن بالتلميح التالي.",
+      feedbackAr:
+        opt?.diagnosis?.feedbackAr ?? "اختيار غير صحيح. استعن بالتلميح التالي.",
     }
   }
 
   if (step.interaction.type === "multi-select") {
-    const selected = Array.isArray(answer) ? [...new Set(answer.map(String))].sort() : []
+    const selected = Array.isArray(answer)
+      ? [...new Set(answer.map(String))].sort()
+      : []
     const expected = Array.isArray(step.expected)
       ? [...new Set(step.expected.map(String))].sort()
       : []
@@ -57,7 +60,8 @@ export function checkStep(
     return {
       correct: false,
       diagnosis: diag,
-      feedbackAr: diag?.feedbackAr ?? "مجموعة القوى غير مكتملة أو تحتوي على قوة زائدة.",
+      feedbackAr:
+        diag?.feedbackAr ?? "مجموعة القوى غير مكتملة أو تحتوي على قوة زائدة.",
     }
   }
 
@@ -109,7 +113,9 @@ export function checkStep(
     return {
       correct: false,
       diagnosis: diag,
-      feedbackAr: diag?.feedbackAr ?? "القيمة بعيدة عن النتيجة المتوقعة. تحقّق من التلميح.",
+      feedbackAr:
+        diag?.feedbackAr ??
+        "القيمة بعيدة عن النتيجة المتوقعة. تحقّق من التلميح.",
     }
   }
 

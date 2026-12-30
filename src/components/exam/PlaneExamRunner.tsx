@@ -143,7 +143,9 @@ export function PlaneExamRunner({ spec }: PlaneExamRunnerProps) {
         </div>
       ) : (
         <>
-          <h1 className="text-lg font-bold leading-snug text-[#0F172A]">{q.promptAr}</h1>
+          <h1 className="text-lg leading-snug font-bold text-[#0F172A]">
+            {q.promptAr}
+          </h1>
           <KeypadDisplayField
             symbolTex={q.symbolTex}
             value={typed}

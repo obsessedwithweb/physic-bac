@@ -18,10 +18,7 @@ export const chapterSchema = z
     patternCount: z.number().int().nonnegative(),
     exerciseCount: z.number().int().nonnegative(),
     badgeAr: z.string().min(1).optional(),
-    readyHref: z
-      .string()
-      .regex(/^\//)
-      .optional(),
+    readyHref: z.string().regex(/^\//).optional(),
   })
   .strict()
 

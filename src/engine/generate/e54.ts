@@ -1,5 +1,8 @@
 import type { ExamGraphScale } from "@/engine/measure/graph"
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 import type { VerticalFallVariant } from "@/engine/generate/e13"
 
 /**
@@ -32,7 +35,10 @@ function mulberry32(seed: number): () => number {
   }
 }
 
-function buildVTGraphScale(params: VerticalMotionParams): { graph: ExamGraphScale; tMax: number } {
+function buildVTGraphScale(params: VerticalMotionParams): {
+  graph: ExamGraphScale
+  tMax: number
+} {
   const d = VerticalMotion.derive(params)
   const vLim = d.v_lim.value
   const tau = d.tau.value
@@ -55,10 +61,16 @@ function buildVTGraphScale(params: VerticalMotionParams): { graph: ExamGraphScal
   }
 }
 
-const VALID_E54_VARIANTS: Array<{ m: number; k: number; g: number; rhoF: number; volume: number }> = [
+const VALID_E54_VARIANTS: Array<{
+  m: number
+  k: number
+  g: number
+  rhoF: number
+  volume: number
+}> = [
   { m: 0.0026, k: 0.0034822667, g: 9.8, rhoF: 1.3, volume: 3.6e-4 },
-  { m: 0.0032, k: 0.0040, g: 9.8, rhoF: 1.3, volume: 4.0e-4 },
-  { m: 0.0040, k: 0.0052, g: 10, rhoF: 1.3, volume: 5.0e-4 },
+  { m: 0.0032, k: 0.004, g: 9.8, rhoF: 1.3, volume: 4.0e-4 },
+  { m: 0.004, k: 0.0052, g: 10, rhoF: 1.3, volume: 5.0e-4 },
   { m: 0.0028, k: 0.0038, g: 10, rhoF: 1.3, volume: 3.0e-4 },
 ]
 
@@ -75,7 +87,8 @@ export function generateE54(seed: number): VerticalFallVariant {
     }
   }
   const rand = mulberry32(s)
-  const chosen = VALID_E54_VARIANTS[Math.floor(rand() * VALID_E54_VARIANTS.length)]
+  const chosen =
+    VALID_E54_VARIANTS[Math.floor(rand() * VALID_E54_VARIANTS.length)]
   const params: VerticalMotionParams = {
     drag: "linear",
     buoyancy: "on",
@@ -83,5 +96,11 @@ export function generateE54(seed: number): VerticalFallVariant {
     ...chosen,
   }
   const { graph, tMax } = buildVTGraphScale(params)
-  return { seed: s, params, derived: VerticalMotion.derive(params), graph, tMax }
+  return {
+    seed: s,
+    params,
+    derived: VerticalMotion.derive(params),
+    graph,
+    tMax,
+  }
 }

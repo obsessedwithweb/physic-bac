@@ -1,5 +1,17 @@
-import { PauseIcon, PlayIcon, RotateCcwIcon, SplitSquareHorizontalIcon } from "lucide-react"
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from "react"
+import {
+  PauseIcon,
+  PlayIcon,
+  RotateCcwIcon,
+  SplitSquareHorizontalIcon,
+} from "lucide-react"
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react"
 
 import {
   PLANE_SURFACES,
@@ -49,11 +61,19 @@ function PlaneLabSceneInner({
   onSnapshotChange,
   compact = false,
 }: PlaneLabSceneProps) {
-  const [angleDeg, setAngleDeg] = useState<number>(initialSnapshot?.angleDeg ?? 30)
-  const [surfaceId, setSurfaceId] = useState<SurfaceId>(initialSnapshot?.surfaceId ?? "wood")
-  const [splitP, setSplitP] = useState<boolean>(initialSnapshot?.splitP ?? false)
+  const [angleDeg, setAngleDeg] = useState<number>(
+    initialSnapshot?.angleDeg ?? 30
+  )
+  const [surfaceId, setSurfaceId] = useState<SurfaceId>(
+    initialSnapshot?.surfaceId ?? "wood"
+  )
+  const [splitP, setSplitP] = useState<boolean>(
+    initialSnapshot?.splitP ?? false
+  )
   const [running, setRunning] = useState<boolean>(false)
-  const [launched, setLaunched] = useState<boolean>(initialSnapshot?.launched ?? false)
+  const [launched, setLaunched] = useState<boolean>(
+    initialSnapshot?.launched ?? false
+  )
   const [readout, setReadout] = useState({ t: 0, x: 0, v: 0 })
 
   // Notify parent for live engine mission checks
@@ -105,7 +125,10 @@ function PlaneLabSceneInner({
   const getCratePose = useCallback(
     (xM: number) => {
       const distPx = xM * PX_PER_M + CRATE_W * 0.55
-      const clampedDist = Math.min(PLANE_LEN_PX - CRATE_W * 0.55, Math.max(CRATE_W * 0.55, distPx))
+      const clampedDist = Math.min(
+        PLANE_LEN_PX - CRATE_W * 0.55,
+        Math.max(CRATE_W * 0.55, distPx)
+      )
       const surfaceX = topLeftX + Math.cos(rad) * clampedDist
       const surfaceY = topLeftY + Math.sin(rad) * clampedDist
       const gx = surfaceX + Math.sin(rad) * (CRATE_H / 2)
@@ -158,7 +181,9 @@ function PlaneLabSceneInner({
           dustRef.current.push({
             x: rearX,
             y: rearY,
-            vx: -Math.cos(rad) * (16 + Math.random() * 14) + (Math.random() - 0.5) * 8,
+            vx:
+              -Math.cos(rad) * (16 + Math.random() * 14) +
+              (Math.random() - 0.5) * 8,
             vy: -Math.sin(rad) * 10 - 8 - Math.random() * 10,
             life: 0,
             maxLife: 0.45 + Math.random() * 0.25,
@@ -360,7 +385,7 @@ function PlaneLabSceneInner({
       {/* Layered bench stage */}
       <div
         data-testid="plane-lab-stage"
-        className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-indigo-200 bg-gradient-to-b from-[#EEF2F9] to-[#F8FAFC] [container-type:size] dark:border-slate-700 dark:from-[#0F172A] dark:to-[#1E293B]"
+        className="[container-type:size] relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-indigo-200 bg-gradient-to-b from-[#EEF2F9] to-[#F8FAFC] dark:border-slate-700 dark:from-[#0F172A] dark:to-[#1E293B]"
       >
         <div
           className="relative"
@@ -391,12 +416,38 @@ function PlaneLabSceneInner({
                 <stop offset="70%" stopColor="#F0F9FF" />
                 <stop offset="100%" stopColor="#7DD3FC" />
               </linearGradient>
-              <pattern id="surface-wood" width="24" height="10" patternUnits="userSpaceOnUse">
+              <pattern
+                id="surface-wood"
+                width="24"
+                height="10"
+                patternUnits="userSpaceOnUse"
+              >
                 <rect width="24" height="10" fill="#C7925B" />
-                <line x1="0" y1="3" x2="24" y2="3" stroke="#9A6633" strokeWidth="1" opacity="0.55" />
-                <line x1="0" y1="7" x2="24" y2="8" stroke="#784B20" strokeWidth="0.9" opacity="0.45" />
+                <line
+                  x1="0"
+                  y1="3"
+                  x2="24"
+                  y2="3"
+                  stroke="#9A6633"
+                  strokeWidth="1"
+                  opacity="0.55"
+                />
+                <line
+                  x1="0"
+                  y1="7"
+                  x2="24"
+                  y2="8"
+                  stroke="#784B20"
+                  strokeWidth="0.9"
+                  opacity="0.45"
+                />
               </pattern>
-              <pattern id="surface-rubber" width="12" height="10" patternUnits="userSpaceOnUse">
+              <pattern
+                id="surface-rubber"
+                width="12"
+                height="10"
+                patternUnits="userSpaceOnUse"
+              >
                 <rect width="12" height="10" fill="#334155" />
                 <circle cx="3" cy="3" r="1.2" fill="#64748B" />
                 <circle cx="9" cy="7" r="1.2" fill="#64748B" />
@@ -404,7 +455,15 @@ function PlaneLabSceneInner({
             </defs>
 
             {/* Floor & contact shadow */}
-            <rect x="20" y={FLOOR_Y} width={VIEW_W - 40} height="16" rx="3" fill="#CBD5E1" className="dark:fill-slate-700" />
+            <rect
+              x="20"
+              y={FLOOR_Y}
+              width={VIEW_W - 40}
+              height="16"
+              rx="3"
+              fill="#CBD5E1"
+              className="dark:fill-slate-700"
+            />
             <ellipse
               cx={(topLeftX + baseRightX) / 2}
               cy={FLOOR_Y + 2}
@@ -429,11 +488,29 @@ function PlaneLabSceneInner({
             />
 
             {/* Swappable surface strip + metre ruler */}
-            <g transform={`translate(${topLeftX}, ${topLeftY}) rotate(${angleDeg})`}>
-              <rect x="0" y="-1" width={PLANE_LEN_PX} height="8" rx="2" fill={surfaceFill} stroke="#1E293B" strokeWidth="1" />
+            <g
+              transform={`translate(${topLeftX}, ${topLeftY}) rotate(${angleDeg})`}
+            >
+              <rect
+                x="0"
+                y="-1"
+                width={PLANE_LEN_PX}
+                height="8"
+                rx="2"
+                fill={surfaceFill}
+                stroke="#1E293B"
+                strokeWidth="1"
+              />
               {[0, 1, 2, 3, 4].map((m) => (
                 <g key={m} transform={`translate(${m * PX_PER_M}, 8)`}>
-                  <line x1="0" y1="0" x2="0" y2="8" stroke="#F8FAFC" strokeWidth="1.6" />
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="8"
+                    stroke="#F8FAFC"
+                    strokeWidth="1.6"
+                  />
                   <text
                     x={m === 0 ? 12 : m === 4 ? -12 : 0}
                     y="21"
@@ -496,7 +573,15 @@ function PlaneLabSceneInner({
                   e.currentTarget.releasePointerCapture(e.pointerId)
                 }}
               />
-              <circle cx={topLeftX} cy={topLeftY} r="7.5" fill="#F59E0B" stroke="#1E293B" strokeWidth="2" pointerEvents="none" />
+              <circle
+                cx={topLeftX}
+                cy={topLeftY}
+                r="7.5"
+                fill="#F59E0B"
+                stroke="#1E293B"
+                strokeWidth="2"
+                pointerEvents="none"
+              />
             </g>
 
             {/* Wooden crate */}
@@ -515,24 +600,61 @@ function PlaneLabSceneInner({
                 stroke="#78350F"
                 strokeWidth="1.8"
               />
-              <line x1={-CRATE_W / 2 + 5} y1={-CRATE_H / 2 + 5} x2={CRATE_W / 2 - 5} y2={CRATE_H / 2 - 5} stroke="#92400E" strokeWidth="1.4" opacity="0.5" />
-              <line x1={CRATE_W / 2 - 5} y1={-CRATE_H / 2 + 5} x2={-CRATE_W / 2 + 5} y2={CRATE_H / 2 - 5} stroke="#92400E" strokeWidth="1.4" opacity="0.5" />
+              <line
+                x1={-CRATE_W / 2 + 5}
+                y1={-CRATE_H / 2 + 5}
+                x2={CRATE_W / 2 - 5}
+                y2={CRATE_H / 2 - 5}
+                stroke="#92400E"
+                strokeWidth="1.4"
+                opacity="0.5"
+              />
+              <line
+                x1={CRATE_W / 2 - 5}
+                y1={-CRATE_H / 2 + 5}
+                x2={-CRATE_W / 2 + 5}
+                y2={CRATE_H / 2 - 5}
+                stroke="#92400E"
+                strokeWidth="1.4"
+                opacity="0.5"
+              />
               {[
                 [-CRATE_W / 2, -CRATE_H / 2],
                 [CRATE_W / 2 - 7, -CRATE_H / 2],
                 [-CRATE_W / 2, CRATE_H / 2 - 7],
                 [CRATE_W / 2 - 7, CRATE_H / 2 - 7],
               ].map(([bx, by], i) => (
-                <rect key={i} x={bx} y={by} width="7" height="7" rx="1" fill="#475569" />
+                <rect
+                  key={i}
+                  x={bx}
+                  y={by}
+                  width="7"
+                  height="7"
+                  rx="1"
+                  fill="#475569"
+                />
               ))}
               <circle cx="0" cy="0" r="2.8" fill="#0F172A" />
             </g>
 
             {/* Scaled force vectors from center G */}
-            <g ref={forcesRef} transform={`translate(${startPose.gx}, ${startPose.gy})`}>
+            <g
+              ref={forcesRef}
+              transform={`translate(${startPose.gx}, ${startPose.gy})`}
+            >
               <g transform={`rotate(${angleDeg})`}>
-                <line x1="0" y1="0" x2="0" y2={-rLen} stroke="var(--force-r)" strokeWidth="2.8" />
-                <polygon points={`0,${-rLen - 7} -4.5,${-rLen + 2} 4.5,${-rLen + 2}`} fill="var(--force-r)" />
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2={-rLen}
+                  stroke="var(--force-r)"
+                  strokeWidth="2.8"
+                />
+                <polygon
+                  points={`0,${-rLen - 7} -4.5,${-rLen + 2} 4.5,${-rLen + 2}`}
+                  fill="var(--force-r)"
+                />
                 <text
                   x="11"
                   y={-rLen + 2}
@@ -548,8 +670,18 @@ function PlaneLabSceneInner({
 
                 {fLen > 1 && (
                   <g>
-                    <line x1="0" y1="0" x2={-fLen} y2="0" stroke="var(--force-f)" strokeWidth="2.8" />
-                    <polygon points={`${-fLen - 7},0 ${-fLen + 2},-4.5 ${-fLen + 2},4.5`} fill="var(--force-f)" />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2={-fLen}
+                      y2="0"
+                      stroke="var(--force-f)"
+                      strokeWidth="2.8"
+                    />
+                    <polygon
+                      points={`${-fLen - 7},0 ${-fLen + 2},-4.5 ${-fLen + 2},4.5`}
+                      fill="var(--force-f)"
+                    />
                     <text
                       x={-fLen - 5}
                       y="-10"
@@ -568,7 +700,15 @@ function PlaneLabSceneInner({
 
                 {splitP && (
                   <g data-testid="p-components">
-                    <line x1="0" y1="0" x2={pxLen} y2="0" stroke="var(--force-p)" strokeWidth="2.2" strokeDasharray="4 3" />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2={pxLen}
+                      y2="0"
+                      stroke="var(--force-p)"
+                      strokeWidth="2.2"
+                      strokeDasharray="4 3"
+                    />
                     <text
                       x={pxLen + 8}
                       y="5"
@@ -581,7 +721,15 @@ function PlaneLabSceneInner({
                     >
                       Px
                     </text>
-                    <line x1="0" y1="0" x2="0" y2={pyLen} stroke="var(--force-p)" strokeWidth="2.2" strokeDasharray="4 3" />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2={pyLen}
+                      stroke="var(--force-p)"
+                      strokeWidth="2.2"
+                      strokeDasharray="4 3"
+                    />
                     <text
                       x="-10"
                       y={pyLen + 4}
@@ -600,8 +748,18 @@ function PlaneLabSceneInner({
               </g>
 
               <g opacity={splitP ? 0.35 : 1}>
-                <line x1="0" y1="0" x2="0" y2={pLen} stroke="var(--force-p)" strokeWidth="3" />
-                <polygon points={`0,${pLen + 7} -4.8,${pLen - 2} 4.8,${pLen - 2}`} fill="var(--force-p)" />
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2={pLen}
+                  stroke="var(--force-p)"
+                  strokeWidth="3"
+                />
+                <polygon
+                  points={`0,${pLen + 7} -4.8,${pLen - 2} 4.8,${pLen - 2}`}
+                  fill="var(--force-p)"
+                />
                 <text
                   x="11"
                   y={pLen + 3}
@@ -617,18 +775,29 @@ function PlaneLabSceneInner({
               </g>
             </g>
 
-            <text x={topLeftX + 12} y={FLOOR_Y - 12} fill="#F8FAFC" fontSize="11" fontWeight="700" opacity="0.9">
+            <text
+              x={topLeftX + 12}
+              y={FLOOR_Y - 12}
+              fill="#F8FAFC"
+              fontSize="11"
+              fontWeight="700"
+              opacity="0.9"
+            >
               m = {params.massKg} kg
             </text>
           </svg>
 
-          <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          />
         </div>
 
         {/* Digital readout pill */}
         <div
           dir="ltr"
-          className="pointer-events-none absolute start-2 top-2 flex flex-wrap gap-x-2.5 gap-y-0.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-[#0F172A] shadow-sm tabular-nums sm:text-sm dark:bg-slate-900/90 dark:text-slate-100"
+          className="pointer-events-none absolute start-2 top-2 flex flex-wrap gap-x-2.5 gap-y-0.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-[#0F172A] tabular-nums shadow-sm sm:text-sm dark:bg-slate-900/90 dark:text-slate-100"
         >
           <span>t={formatPlainNumber(readout.t, 2)}s</span>
           <span>x={formatPlainNumber(readout.x, 2)}m</span>
@@ -638,9 +807,18 @@ function PlaneLabSceneInner({
       </div>
 
       {/* Controls bar */}
-      <div className={cn("flex flex-col gap-2 rounded-2xl border border-indigo-100 bg-white dark:border-slate-700 dark:bg-slate-900", compact ? "p-2.5" : "p-3")}>
+      <div
+        className={cn(
+          "flex flex-col gap-2 rounded-2xl border border-indigo-100 bg-white dark:border-slate-700 dark:bg-slate-900",
+          compact ? "p-2.5" : "p-3"
+        )}
+      >
         <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <div role="radiogroup" aria-label="اختر مادة السطح" className="flex flex-wrap gap-1.5">
+          <div
+            role="radiogroup"
+            aria-label="اختر مادة السطح"
+            className="flex flex-wrap gap-1.5"
+          >
             {PLANE_SURFACES.map((s) => {
               const active = surfaceId === s.id
               return (
@@ -663,7 +841,10 @@ function PlaneLabSceneInner({
                   )}
                 >
                   <span>{s.labelAr}</span>
-                  <span dir="ltr" className="text-xs font-semibold text-slate-600 tabular-nums sm:text-sm">
+                  <span
+                    dir="ltr"
+                    className="text-xs font-semibold text-slate-600 tabular-nums sm:text-sm"
+                  >
                     ({s.frictionN} N)
                   </span>
                 </button>
@@ -689,7 +870,10 @@ function PlaneLabSceneInner({
         </div>
 
         <div className="flex items-center gap-2">
-          <label htmlFor="plane-angle-slider" className="shrink-0 text-sm font-bold text-[#0F172A] tabular-nums sm:text-base dark:text-slate-100">
+          <label
+            htmlFor="plane-angle-slider"
+            className="shrink-0 text-sm font-bold text-[#0F172A] tabular-nums sm:text-base dark:text-slate-100"
+          >
             α={angleDeg}°
           </label>
           <input
@@ -713,7 +897,11 @@ function PlaneLabSceneInner({
             onClick={handleLaunchToggle}
             className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl border-b-4 border-[#312E81] bg-[#4338CA] px-3.5 text-sm font-bold text-white active:translate-y-[2px] active:border-b-2 sm:min-h-11 sm:px-4 sm:text-base"
           >
-            {running ? <PauseIcon className="size-4" aria-hidden="true" /> : <PlayIcon className="size-4 fill-current" aria-hidden="true" />}
+            {running ? (
+              <PauseIcon className="size-4" aria-hidden="true" />
+            ) : (
+              <PlayIcon className="size-4 fill-current" aria-hidden="true" />
+            )}
             <span>{running ? "إيقاف" : "إطلاق"}</span>
           </button>
           <button
@@ -727,8 +915,12 @@ function PlaneLabSceneInner({
         </div>
 
         {forces.isStatic && (
-          <p data-testid="static-status" className="text-sm font-semibold text-amber-800 sm:text-base">
-            الصندوق ساكن: الاحتكاك الساكن يعادل مركبة الثقل (<span dir="ltr">f = {formatPlainNumber(forces.f, 3)} N</span>).
+          <p
+            data-testid="static-status"
+            className="text-sm font-semibold text-amber-800 sm:text-base"
+          >
+            الصندوق ساكن: الاحتكاك الساكن يعادل مركبة الثقل (
+            <span dir="ltr">f = {formatPlainNumber(forces.f, 3)} N</span>).
           </p>
         )}
       </div>

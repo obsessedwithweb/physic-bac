@@ -21,4 +21,6 @@ mkdirSync(out, { recursive: true })
 for (const name of readdirSync(src)) {
   cpSync(join(src, name), join(out, name), { force: true })
 }
-console.log(`offline bundle: copied ${readdirSync(src).length} file(s) into dist/`)
+console.log(
+  `offline bundle: copied ${readdirSync(src).length} file(s) into dist/`
+)

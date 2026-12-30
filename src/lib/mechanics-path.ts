@@ -269,9 +269,9 @@ export const ORBITS_PATH_NODES: MechanicsPathNode[] = [
   },
 ]
 
-export const ALL_LESSON_SLUGS = MECHANICS_PATH_NODES.filter((n) => n.kind === "lesson").map(
-  (n) => n.slug
-)
+export const ALL_LESSON_SLUGS = MECHANICS_PATH_NODES.filter(
+  (n) => n.kind === "lesson"
+).map((n) => n.slug)
 
 export function getMechanicsCounts() {
   const lessonCount =

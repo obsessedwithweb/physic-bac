@@ -1,5 +1,8 @@
 import type { ExamGraphScale } from "@/engine/measure/graph"
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 import type { VerticalFallVariant } from "@/engine/generate/e13"
 
 /**
@@ -30,7 +33,10 @@ function mulberry32(seed: number): () => number {
   }
 }
 
-function buildVTGraphScale(params: VerticalMotionParams): { graph: ExamGraphScale; tMax: number } {
+function buildVTGraphScale(params: VerticalMotionParams): {
+  graph: ExamGraphScale
+  tMax: number
+} {
   const d = VerticalMotion.derive(params)
   const vLim = d.v_lim.value
   const tau = d.tau.value
@@ -53,10 +59,15 @@ function buildVTGraphScale(params: VerticalMotionParams): { graph: ExamGraphScal
   }
 }
 
-const VALID_E58_VARIANTS: Array<{ m: number; k: number; g: number; pi: number }> = [
-  { m: 0.020, k: 0.020, g: 10, pi: 0.14 },
+const VALID_E58_VARIANTS: Array<{
+  m: number
+  k: number
+  g: number
+  pi: number
+}> = [
+  { m: 0.02, k: 0.02, g: 10, pi: 0.14 },
   { m: 0.025, k: 0.025, g: 10, pi: 0.15 },
-  { m: 0.030, k: 0.024, g: 10, pi: 0.18 },
+  { m: 0.03, k: 0.024, g: 10, pi: 0.18 },
   { m: 0.018, k: 0.018, g: 10, pi: 0.12 },
 ]
 
@@ -73,7 +84,8 @@ export function generateE58(seed: number): VerticalFallVariant {
     }
   }
   const rand = mulberry32(s)
-  const chosen = VALID_E58_VARIANTS[Math.floor(rand() * VALID_E58_VARIANTS.length)]
+  const chosen =
+    VALID_E58_VARIANTS[Math.floor(rand() * VALID_E58_VARIANTS.length)]
   const params: VerticalMotionParams = {
     drag: "linear",
     buoyancy: "on",
@@ -85,5 +97,11 @@ export function generateE58(seed: number): VerticalFallVariant {
     volume: chosen.pi / (1.2 * chosen.g),
   }
   const { graph, tMax } = buildVTGraphScale(params)
-  return { seed: s, params, derived: VerticalMotion.derive(params), graph, tMax }
+  return {
+    seed: s,
+    params,
+    derived: VerticalMotion.derive(params),
+    graph,
+    tMax,
+  }
 }

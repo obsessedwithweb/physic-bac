@@ -62,7 +62,10 @@ export function MathKeypad({
       } else if (e.key === "-" && config.allowNegative) {
         e.preventDefault()
         onChange(applyKeypadKey(value, "-"))
-      } else if ((e.key === "e" || e.key === "E" || e.key === "^") && config.allowSciNotation) {
+      } else if (
+        (e.key === "e" || e.key === "E" || e.key === "^") &&
+        config.allowSciNotation
+      ) {
         e.preventDefault()
         onChange(applyKeypadKey(value, "×10^"))
       } else if (e.key === "Backspace") {
@@ -103,7 +106,9 @@ export function MathKeypad({
           aria-label="اختر الوحدة"
           className="flex flex-wrap items-center gap-1"
         >
-          <span className="me-0.5 text-sm font-semibold text-[#475569]">الوحدة:</span>
+          <span className="me-0.5 text-sm font-semibold text-[#475569]">
+            الوحدة:
+          </span>
           {units.map((u) => {
             const active = selectedUnit === u.id
             return (
@@ -133,7 +138,8 @@ export function MathKeypad({
         <div className="col-span-3 grid grid-cols-3 gap-1.5">
           {DIGIT_ROWS.flat().map((k) => {
             const disabled =
-              (k === "-" && !config.allowNegative) || (k === "," && !config.allowDecimal)
+              (k === "-" && !config.allowNegative) ||
+              (k === "," && !config.allowDecimal)
             return (
               <button
                 key={k}
@@ -239,7 +245,9 @@ export function KeypadDisplayField({
           </span>
         )}
       </span>
-      {unitTex && <Formula tex={unitTex} className="shrink-0 text-base text-[#475569]" />}
+      {unitTex && (
+        <Formula tex={unitTex} className="shrink-0 text-base text-[#475569]" />
+      )}
     </button>
   )
 }

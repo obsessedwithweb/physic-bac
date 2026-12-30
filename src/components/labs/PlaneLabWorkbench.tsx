@@ -14,9 +14,14 @@ interface PlaneLabWorkbenchProps {
   initialMissionId?: PlaneMissionId
 }
 
-export function PlaneLabWorkbench({ initialMissionId }: PlaneLabWorkbenchProps) {
+export function PlaneLabWorkbench({
+  initialMissionId,
+}: PlaneLabWorkbenchProps) {
   const startIdx = initialMissionId
-    ? Math.max(0, PLANE_MISSIONS.findIndex((m) => m.id === initialMissionId))
+    ? Math.max(
+        0,
+        PLANE_MISSIONS.findIndex((m) => m.id === initialMissionId)
+      )
     : 0
   const [missionIdx, setMissionIdx] = useState(startIdx)
   const [doneIds, setDoneIds] = useState<string[]>([])
@@ -35,10 +40,14 @@ export function PlaneLabWorkbench({ initialMissionId }: PlaneLabWorkbenchProps) 
 
   function handleVerify() {
     if (mission.check(snapshot)) {
-      setDoneIds((prev) => (prev.includes(mission.id) ? prev : [...prev, mission.id]))
+      setDoneIds((prev) =>
+        prev.includes(mission.id) ? prev : [...prev, mission.id]
+      )
       setCheckMsg(null)
     } else {
-      setCheckMsg("لم يتحقق هدف المهمة بعد. عدّل السطح أو الزاوية أو اضغط «إطلاق» ثم أعد التحقّق.")
+      setCheckMsg(
+        "لم يتحقق هدف المهمة بعد. عدّل السطح أو الزاوية أو اضغط «إطلاق» ثم أعد التحقّق."
+      )
     }
   }
 
@@ -48,7 +57,9 @@ export function PlaneLabWorkbench({ initialMissionId }: PlaneLabWorkbenchProps) 
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 bg-white px-3 py-2 sm:px-4">
           <div className="flex items-center gap-2">
             <TargetIcon className="size-5 text-[#4338CA]" aria-hidden="true" />
-            <h1 className="text-base font-bold text-[#0F172A] sm:text-lg">مختبر المستوي</h1>
+            <h1 className="text-base font-bold text-[#0F172A] sm:text-lg">
+              مختبر المستوي
+            </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-1">
@@ -89,14 +100,21 @@ export function PlaneLabWorkbench({ initialMissionId }: PlaneLabWorkbenchProps) 
         <main className="mx-auto flex h-full min-h-0 w-full max-w-[1100px] flex-col gap-2 overflow-hidden p-2.5 sm:p-4">
           <section className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100 bg-white px-3 py-2">
             <div className="flex min-w-0 flex-1 flex-col">
-              <p className="text-base font-bold text-[#0F172A]">{mission.title}</p>
-              <p className="text-sm text-[#475569] sm:text-base">{mission.goal}</p>
+              <p className="text-base font-bold text-[#0F172A]">
+                {mission.title}
+              </p>
+              <p className="text-sm text-[#475569] sm:text-base">
+                {mission.goal}
+              </p>
               {isDone && (
                 <p
                   data-testid="mission-passed"
                   className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-emerald-800 sm:text-base"
                 >
-                  <CheckCircle2Icon className="size-4 shrink-0" aria-hidden="true" />
+                  <CheckCircle2Icon
+                    className="size-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{mission.whyQuestion}</span>
                 </p>
               )}
@@ -105,7 +123,10 @@ export function PlaneLabWorkbench({ initialMissionId }: PlaneLabWorkbenchProps) 
                   data-testid="mission-not-yet"
                   className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-800 sm:text-base"
                 >
-                  <AlertCircleIcon className="size-4 shrink-0" aria-hidden="true" />
+                  <AlertCircleIcon
+                    className="size-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{checkMsg}</span>
                 </p>
               )}

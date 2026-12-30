@@ -34,7 +34,8 @@ export const F2: Pattern<E10Variant> = {
               labelAr: "الأرض",
               diagnosis: {
                 id: "chose-earth-as-system",
-                feedbackAr: "الأرض هي المرجع وليست الجملة المتحركة التي ندرس حركتها.",
+                feedbackAr:
+                  "الأرض هي المرجع وليست الجملة المتحركة التي ندرس حركتها.",
                 show: "system-body",
               },
             },
@@ -43,7 +44,8 @@ export const F2: Pattern<E10Variant> = {
               labelAr: "الهواء المحيط",
               diagnosis: {
                 id: "chose-air-as-system",
-                feedbackAr: "الهواء يسبّب قوة الاحتكاك، والجملة المدروسة هي المظلي مع تجهيزه.",
+                feedbackAr:
+                  "الهواء يسبّب قوة الاحتكاك، والجملة المدروسة هي المظلي مع تجهيزه.",
                 show: "system-body",
               },
             },
@@ -74,7 +76,8 @@ export const F2: Pattern<E10Variant> = {
               labelAr: "الجيومركزي (مركزي أرضي)",
               diagnosis: {
                 id: "wrong-frame-geo",
-                feedbackAr: "المرجع الجيومركزي للأقمار الصناعية. لسقوط قرب الأرض نستعمل السطحي الأرضي.",
+                feedbackAr:
+                  "المرجع الجيومركزي للأقمار الصناعية. لسقوط قرب الأرض نستعمل السطحي الأرضي.",
                 show: "frame-ground",
               },
             },
@@ -83,14 +86,16 @@ export const F2: Pattern<E10Variant> = {
               labelAr: "الهيليومركزي (مركزي شمسي)",
               diagnosis: {
                 id: "wrong-frame-helio",
-                feedbackAr: "المرجع الهيليومركزي لحركة الكواكب حول الشمس وليس لسقوط مظلي.",
+                feedbackAr:
+                  "المرجع الهيليومركزي لحركة الكواكب حول الشمس وليس لسقوط مظلي.",
                 show: "frame-ground",
               },
             },
           ],
         },
         expected: "ground",
-        solutionAr: "المرجع: السطحي الأرضي، نعتبره غاليلياً لقصر مدة السقوط مقارنة بدوران الأرض.",
+        solutionAr:
+          "المرجع: السطحي الأرضي، نعتبره غاليلياً لقصر مدة السقوط مقارنة بدوران الأرض.",
         hints: [
           "أين تتم حركة المظلي؟ قرب سطح الأرض.",
           "نختار المرجع السطحي الأرضي ونذكر سبب اعتباره غاليلياً.",
@@ -104,7 +109,8 @@ export const F2: Pattern<E10Variant> = {
         id: "f2-forces",
         kind: "place-forces",
         titleAr: "جرد القوى الخارجية",
-        promptAr: "حدّد القوى الخارجية المطبّقة على المظلي أثناء السقوط (تُهمل دافعة أرخميدس).",
+        promptAr:
+          "حدّد القوى الخارجية المطبّقة على المظلي أثناء السقوط (تُهمل دافعة أرخميدس).",
         interaction: {
           type: "multi-select",
           options: [
@@ -117,14 +123,16 @@ export const F2: Pattern<E10Variant> = {
             if (selected.includes("Pi")) {
               return {
                 id: "added-buoyancy-when-neglected",
-                feedbackAr: "نصّ التمرين يقول «تُهمل دافعة أرخميدس»، لذا لا نرسم Π.",
+                feedbackAr:
+                  "نصّ التمرين يقول «تُهمل دافعة أرخميدس»، لذا لا نرسم Π.",
                 show: "force-Pi",
               }
             }
             if (selected.includes("R")) {
               return {
                 id: "added-normal-reaction",
-                feedbackAr: "المظلي لا يلامس سطحاً صلباً، لذا لا توجد قوة رد فعل R.",
+                feedbackAr:
+                  "المظلي لا يلامس سطحاً صلباً، لذا لا توجد قوة رد فعل R.",
                 show: "system-body",
               }
             }
@@ -140,7 +148,8 @@ export const F2: Pattern<E10Variant> = {
         },
         expected: ["P", "f"],
         solutionTex: "\\vec{P},\\; \\vec{f}",
-        solutionAr: "القوى الخارجية: الثقل P نحو الأسفل، وقوة الاحتكاك f نحو الأعلى.",
+        solutionAr:
+          "القوى الخارجية: الثقل P نحو الأسفل، وقوة الاحتكاك f نحو الأعلى.",
         hints: [
           "اقرأ الجملة الأخيرة من المعطيات حول دافعة أرخميدس.",
           "المظلي في الهواء فيخضع لثقله وللاحتكاك فقط.",
@@ -158,14 +167,19 @@ export const F2: Pattern<E10Variant> = {
         interaction: {
           type: "choice",
           options: [
-            { id: "newton2", labelAr: "القانون الثاني لنيوتن", tex: "\\sum \\vec{F}_{ext} = m\\,\\vec{a}_G" },
+            {
+              id: "newton2",
+              labelAr: "القانون الثاني لنيوتن",
+              tex: "\\sum \\vec{F}_{ext} = m\\,\\vec{a}_G",
+            },
             {
               id: "newton1",
               labelAr: "مبدأ العطالة",
               tex: "\\sum \\vec{F}_{ext} = \\vec{0}",
               diagnosis: {
                 id: "picked-first-law",
-                feedbackAr: "مبدأ العطالة يخص الحركة المستقيمة المنتظمة أو السكون، هنا التسارع غير معدوم.",
+                feedbackAr:
+                  "مبدأ العطالة يخص الحركة المستقيمة المنتظمة أو السكون، هنا التسارع غير معدوم.",
                 show: "eq-ode",
               },
             },
@@ -175,15 +189,18 @@ export const F2: Pattern<E10Variant> = {
               tex: "\\vec{F}_{A/B} = -\\vec{F}_{B/A}",
               diagnosis: {
                 id: "picked-third-law",
-                feedbackAr: "مبدأ الفعلين المتبادلين لا يربط محصلة القوى بالتسارع.",
+                feedbackAr:
+                  "مبدأ الفعلين المتبادلين لا يربط محصلة القوى بالتسارع.",
                 show: "eq-ode",
               },
             },
           ],
         },
         expected: "newton2",
-        solutionTex: "\\sum \\vec{F}_{ext} = m\\,\\vec{a}_G \\implies \\vec{P} + \\vec{f} = m\\,\\vec{a}_G",
-        solutionAr: "نطبّق القانون الثاني لنيوتن لأن مركز العطالة يتحرك بتسارع متغيّر.",
+        solutionTex:
+          "\\sum \\vec{F}_{ext} = m\\,\\vec{a}_G \\implies \\vec{P} + \\vec{f} = m\\,\\vec{a}_G",
+        solutionAr:
+          "نطبّق القانون الثاني لنيوتن لأن مركز العطالة يتحرك بتسارع متغيّر.",
         hints: [
           "نحتاج علاقة تربط القوى بـ dv/dt.",
           "استعمل القانون الثاني لنيوتن في المرجع الغاليلي.",
@@ -197,7 +214,8 @@ export const F2: Pattern<E10Variant> = {
         id: "f2-project",
         kind: "project",
         titleAr: "الإسقاط على المحور Oz",
-        promptAr: "المحور Oz موجّه نحو الأسفل (جهة الحركة). حدّد إشارة كل مسقط:",
+        promptAr:
+          "المحور Oz موجّه نحو الأسفل (جهة الحركة). حدّد إشارة كل مسقط:",
         interaction: {
           type: "signs",
           terms: [
@@ -246,7 +264,8 @@ export const F2: Pattern<E10Variant> = {
               tex: "\\frac{dv}{dt} = +\\frac{k}{m}v + g",
               diagnosis: {
                 id: "lost-sign-of-a",
-                feedbackAr: "إشارة الاحتكاك سالبة لأنه يعاكس الحركة نحو الأسفل.",
+                feedbackAr:
+                  "إشارة الاحتكاك سالبة لأنه يعاكس الحركة نحو الأسفل.",
                 show: "force-f",
               },
             },

@@ -3,7 +3,10 @@ import { useState, type PointerEvent } from "react"
 
 import type { SceneRef } from "@/engine/diagnose"
 import { aOfVSeries, type ExamGraphScale } from "@/engine/measure/graph"
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 import { formatPlainNumber } from "@/engine/units"
 
 interface ExamPlotProps {
@@ -31,11 +34,18 @@ export function ExamPlot({
   const innerW = WIDTH - MARGIN.left - MARGIN.right
   const innerH = HEIGHT - MARGIN.top - MARGIN.bottom
 
-  const xMax = Math.max(graph.xMax, ghostParams ? VerticalMotion.derive(ghostParams).v_lim.value * 1.1 : 0)
+  const xMax = Math.max(
+    graph.xMax,
+    ghostParams ? VerticalMotion.derive(ghostParams).v_lim.value * 1.1 : 0
+  )
   const yMax = Math.max(graph.yMax, ghostParams ? ghostParams.g * 1.1 : 0)
 
-  const xScale = scaleLinear().domain([0, xMax]).range([MARGIN.left, WIDTH - MARGIN.right])
-  const yScale = scaleLinear().domain([0, yMax]).range([HEIGHT - MARGIN.bottom, MARGIN.top])
+  const xScale = scaleLinear()
+    .domain([0, xMax])
+    .range([MARGIN.left, WIDTH - MARGIN.right])
+  const yScale = scaleLinear()
+    .domain([0, yMax])
+    .range([HEIGHT - MARGIN.bottom, MARGIN.top])
 
   const series = aOfVSeries(params, 2)
   const ghostSeries = ghostParams ? aOfVSeries(ghostParams, 2) : null
@@ -62,9 +72,7 @@ export function ExamPlot({
   }
 
   const cursorA =
-    cursorV !== null
-      ? Math.max(0, gVal + derived.A.value * cursorV)
-      : null
+    cursorV !== null ? Math.max(0, gVal + derived.A.value * cursorV) : null
 
   return (
     <div className="rounded-md border border-border bg-exam-paper p-2">
@@ -77,7 +85,13 @@ export function ExamPlot({
         onPointerDown={handlePointer}
         onPointerLeave={() => setCursorV(null)}
       >
-        <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="var(--exam-paper)" />
+        <rect
+          x="0"
+          y="0"
+          width={WIDTH}
+          height={HEIGHT}
+          fill="var(--exam-paper)"
+        />
 
         {/* Minor millimetre grid */}
         <g stroke="var(--exam-grid-minor)" strokeWidth="0.7">
@@ -160,7 +174,11 @@ export function ExamPlot({
         </g>
 
         {/* Ticks and labels */}
-        <g fill="#1c1917" fontSize="11" fontFamily="IBM Plex Sans Arabic, sans-serif">
+        <g
+          fill="#1c1917"
+          fontSize="11"
+          fontFamily="IBM Plex Sans Arabic, sans-serif"
+        >
           {xTicks.map((tx) => (
             <text
               key={`tx-${tx}`}
@@ -222,7 +240,9 @@ export function ExamPlot({
             y1={yScale(series[0].y)}
             x2={xScale(series[series.length - 1].x)}
             y2={yScale(series[series.length - 1].y)}
-            stroke={isHL("graph-slope") || isHL("graph-line") ? "#3730a3" : "#1d4ed8"}
+            stroke={
+              isHL("graph-slope") || isHL("graph-line") ? "#3730a3" : "#1d4ed8"
+            }
             strokeWidth={isHL("graph-slope") || isHL("graph-line") ? 3.5 : 2.6}
           />
         )}
@@ -278,7 +298,12 @@ export function ExamPlot({
               strokeDasharray="3 3"
               strokeWidth="1.2"
             />
-            <circle cx={xScale(cursorV)} cy={yScale(cursorA)} r="4" fill="#4f46e5" />
+            <circle
+              cx={xScale(cursorV)}
+              cy={yScale(cursorA)}
+              r="4"
+              fill="#4f46e5"
+            />
             <rect
               x={Math.min(WIDTH - MARGIN.right - 98, xScale(cursorV) + 8)}
               y={Math.max(MARGIN.top, yScale(cursorA) - 34)}
@@ -295,7 +320,8 @@ export function ExamPlot({
               textAnchor="middle"
               fontFamily="IBM Plex Sans Arabic, sans-serif"
             >
-              ({formatPlainNumber(cursorV, 3)} ; {formatPlainNumber(cursorA, 3)})
+              ({formatPlainNumber(cursorV, 3)} ; {formatPlainNumber(cursorA, 3)}
+              )
             </text>
           </g>
         )}
@@ -306,9 +332,18 @@ export function ExamPlot({
 
       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-exam-ink">
         <span className="tabular-nums">
-          السلم: أفقي <span dir="ltr" className="inline-block">{graph.xMajorStep} m/s</span> · عمودي <span dir="ltr" className="inline-block">{graph.yMajorStep} m/s²</span>
+          السلم: أفقي{" "}
+          <span dir="ltr" className="inline-block">
+            {graph.xMajorStep} m/s
+          </span>{" "}
+          · عمودي{" "}
+          <span dir="ltr" className="inline-block">
+            {graph.yMajorStep} m/s²
+          </span>
         </span>
-        {innerH > 0 && <span className="text-stone-600">اضغط على البيان لقراءة نقطة</span>}
+        {innerH > 0 && (
+          <span className="text-stone-600">اضغط على البيان لقراءة نقطة</span>
+        )}
       </div>
     </div>
   )

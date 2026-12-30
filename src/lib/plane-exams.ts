@@ -69,7 +69,8 @@ export const PLANE_EXAMS: PlaneExamSpec[] = [
     href: "/mechanics/exams/braking-car/",
     titleAr: "كبح السيارة ومسافة التوقف",
     headerLabel: "تمرين تطبيقي · كبح السيارة",
-    statementBodyAr: "سيارة كتلتها 900 kg تكبح على طريق أفقي بقوة ثابتة F. البيان يمثّل v² بدلالة مسافة الكبح d.",
+    statementBodyAr:
+      "سيارة كتلتها 900 kg تكبح على طريق أفقي بقوة ثابتة F. البيان يمثّل v² بدلالة مسافة الكبح d.",
     xLabel: "d",
     yLabel: "v²",
     xUnit: "m",
@@ -127,7 +128,8 @@ export const PLANE_EXAMS: PlaneExamSpec[] = [
     href: "/mechanics/exams/pushed-crate/",
     titleAr: "دفع الصندوق على سطح أفقي",
     headerLabel: "تمرين تطبيقي · دفع الصندوق",
-    statementBodyAr: "صندوق كتلته 20 kg يتحرك بسرعة ابتدائية 5,0 m/s على سطح أفقي خشن حتى يتوقف.",
+    statementBodyAr:
+      "صندوق كتلته 20 kg يتحرك بسرعة ابتدائية 5,0 m/s على سطح أفقي خشن حتى يتوقف.",
     xLabel: "t",
     yLabel: "v",
     xUnit: "s",
@@ -182,7 +184,8 @@ export const PLANE_EXAMS: PlaneExamSpec[] = [
     href: "/mechanics/exams/up-the-incline/",
     titleAr: "قذف جسم صعوداً على المائل",
     headerLabel: "تمرين تطبيقي · قذف على المائل",
-    statementBodyAr: "جسم كتلته 1 kg يُقذف صعوداً على مستوٍ مائل أملس بسرعة ابتدائية 3,5 m/s ثم يعود (g = 9,8 m/s²).",
+    statementBodyAr:
+      "جسم كتلته 1 kg يُقذف صعوداً على مستوٍ مائل أملس بسرعة ابتدائية 3,5 m/s ثم يعود (g = 9,8 m/s²).",
     xLabel: "t",
     yLabel: "v",
     xUnit: "s",
@@ -226,7 +229,8 @@ export const PLANE_EXAMS: PlaneExamSpec[] = [
         tolerance: 0.3,
         unitOptions: ACCEL_UNIT_OPTIONS,
         correctUnit: "m/s2",
-        hintAr: "أثناء الصعود يعاكس الثقل والاحتكاك الحركة: a = −(g sin α + f/m).",
+        hintAr:
+          "أثناء الصعود يعاكس الثقل والاحتكاك الحركة: a = −(g sin α + f/m).",
         decimals: 2,
       },
     ],
@@ -236,7 +240,8 @@ export const PLANE_EXAMS: PlaneExamSpec[] = [
     href: "/mechanics/exams/pulled-box/",
     titleAr: "سحب الصندوق بقوة مائلة",
     headerLabel: "تمرين تطبيقي · قوة جرّ مائلة",
-    statementBodyAr: "صندوق كتلته 10 kg يُجرّ بقوة F مائلة بزاوية α = 30° على سطح أفقي أملس AB بتسارع 0,5 m/s² ثم خشن BC بسرعة ثابتة.",
+    statementBodyAr:
+      "صندوق كتلته 10 kg يُجرّ بقوة F مائلة بزاوية α = 30° على سطح أفقي أملس AB بتسارع 0,5 m/s² ثم خشن BC بسرعة ثابتة.",
     xLabel: "t",
     yLabel: "v",
     xUnit: "s",
@@ -291,7 +296,8 @@ export const PLANE_EXAMS: PlaneExamSpec[] = [
     href: "/mechanics/exams/chronophotography/",
     titleAr: "قياس حركة بالتصوير المتعاقب",
     headerLabel: "تمرين تطبيقي · التصوير المتعاقب",
-    statementBodyAr: "جسم كتلته 0,900 kg ينزلق على مستوٍ مائل بزاوية α = 35° (g = 9,8 m/s²، τ = 0,08 s). الموضعان G0=0 و G2=6 cm و G4=24 cm.",
+    statementBodyAr:
+      "جسم كتلته 0,900 kg ينزلق على مستوٍ مائل بزاوية α = 35° (g = 9,8 m/s²، τ = 0,08 s). الموضعان G0=0 و G2=6 cm و G4=24 cm.",
     xLabel: "t",
     yLabel: "v",
     xUnit: "s",
@@ -335,7 +341,8 @@ export const PLANE_EXAMS: PlaneExamSpec[] = [
     href: "/mechanics/exams/up-then-down/",
     titleAr: "صعود ثم هبوط على المائل",
     headerLabel: "تمرين تطبيقي · صعود وهبوط",
-    statementBodyAr: "جسم كتلته 0,800 kg يُقذف صعوداً على مستوٍ مائل أملس بسرعة 4,5 m/s فيبلغ القمة عند 1,5 s ثم يتوقف على أفقي خشن بطول BC = 1,8 m.",
+    statementBodyAr:
+      "جسم كتلته 0,800 kg يُقذف صعوداً على مستوٍ مائل أملس بسرعة 4,5 m/s فيبلغ القمة عند 1,5 s ثم يتوقف على أفقي خشن بطول BC = 1,8 m.",
     xLabel: "t",
     yLabel: "v",
     xUnit: "s",

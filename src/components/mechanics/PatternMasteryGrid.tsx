@@ -10,13 +10,15 @@ const TRACER_PATTERNS = [
   {
     id: "F2",
     titleAr: "إيجاد المعادلة التفاضلية للسرعة",
-    summaryAr: "تحديد الجملة والمرجع، جرد القوى، القانون الثاني لنيوتن، الإسقاط والمطابقة.",
+    summaryAr:
+      "تحديد الجملة والمرجع، جرد القوى، القانون الثاني لنيوتن، الإسقاط والمطابقة.",
     href: "/mechanics/exams/E10/",
   },
   {
     id: "F9",
     titleAr: "استغلال بيان a = f(v)",
-    summaryAr: "قراءة g والسرعة الحدية v_ℓ وحساب الميل A = -k/m ضمن مجال القراءة المقبول.",
+    summaryAr:
+      "قراءة g والسرعة الحدية v_ℓ وحساب الميل A = -k/m ضمن مجال القراءة المقبول.",
     href: "/mechanics/exams/E10/",
   },
 ]
@@ -37,7 +39,9 @@ export function PatternMasteryGrid() {
             >
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-primary">{item.id}</span>
+                  <span className="text-xs font-bold text-primary">
+                    {item.id}
+                  </span>
                   <Badge
                     variant={level === "mastered" ? "default" : "secondary"}
                     className="rounded-sm px-2 py-0.5 text-xs"
@@ -45,7 +49,9 @@ export function PatternMasteryGrid() {
                     {MASTERY_LABELS_AR[level]}
                   </Badge>
                 </div>
-                <h3 className="text-base font-bold text-foreground">{item.titleAr}</h3>
+                <h3 className="text-base font-bold text-foreground">
+                  {item.titleAr}
+                </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   {item.summaryAr}
                 </p>

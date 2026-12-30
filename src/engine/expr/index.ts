@@ -26,7 +26,9 @@ export interface Expr {
 }
 
 function wrapAddSub(expr: Expr, tex: string): string {
-  return expr.kind === "add" || expr.kind === "sub" ? `\\left(${tex}\\right)` : tex
+  return expr.kind === "add" || expr.kind === "sub"
+    ? `\\left(${tex}\\right)`
+    : tex
 }
 
 export function num(value: number): Expr {
@@ -95,7 +97,8 @@ export function sub(left: Expr, right: Expr): Expr {
   return {
     kind: "sub",
     evaluate: (values) => left.evaluate(values) - right.evaluate(values),
-    toTex: (defs) => `${left.toTex(defs)} - ${wrapAddSub(right, right.toTex(defs))}`,
+    toTex: (defs) =>
+      `${left.toTex(defs)} - ${wrapAddSub(right, right.toTex(defs))}`,
     toTexWith: (values, defs) =>
       `${left.toTexWith(values, defs)} - ${wrapAddSub(right, right.toTexWith(values, defs))}`,
     dim: (defs) => {
@@ -112,20 +115,26 @@ export function sub(left: Expr, right: Expr): Expr {
 export function mul(...factors: Expr[]): Expr {
   return {
     kind: "mul",
-    evaluate: (values) => factors.reduce((acc, f) => acc * f.evaluate(values), 1),
+    evaluate: (values) =>
+      factors.reduce((acc, f) => acc * f.evaluate(values), 1),
     toTex: (defs) =>
       factors.map((f) => wrapAddSub(f, f.toTex(defs))).join(" \\cdot "),
     toTexWith: (values, defs) =>
-      factors.map((f) => wrapAddSub(f, f.toTexWith(values, defs))).join(" \\cdot "),
-    dim: (defs) => factors.reduce((acc, f) => dimMul(acc, f.dim(defs)), DIM_NONE),
+      factors
+        .map((f) => wrapAddSub(f, f.toTexWith(values, defs)))
+        .join(" \\cdot "),
+    dim: (defs) =>
+      factors.reduce((acc, f) => dimMul(acc, f.dim(defs)), DIM_NONE),
   }
 }
 
 export function div(numerator: Expr, denominator: Expr): Expr {
   return {
     kind: "div",
-    evaluate: (values) => numerator.evaluate(values) / denominator.evaluate(values),
-    toTex: (defs) => `\\frac{${numerator.toTex(defs)}}{${denominator.toTex(defs)}}`,
+    evaluate: (values) =>
+      numerator.evaluate(values) / denominator.evaluate(values),
+    toTex: (defs) =>
+      `\\frac{${numerator.toTex(defs)}}{${denominator.toTex(defs)}}`,
     toTexWith: (values, defs) =>
       `\\frac{${numerator.toTexWith(values, defs)}}{${denominator.toTexWith(values, defs)}}`,
     dim: (defs) => dimDiv(numerator.dim(defs), denominator.dim(defs)),
@@ -136,7 +145,8 @@ export function pow(base: Expr, exponent: Expr): Expr {
   return {
     kind: "pow",
     evaluate: (values) => base.evaluate(values) ** exponent.evaluate(values),
-    toTex: (defs) => `{${wrapAddSub(base, base.toTex(defs))}}^{${exponent.toTex(defs)}}`,
+    toTex: (defs) =>
+      `{${wrapAddSub(base, base.toTex(defs))}}^{${exponent.toTex(defs)}}`,
     toTexWith: (values, defs) =>
       `{${wrapAddSub(base, base.toTexWith(values, defs))}}^{${exponent.toTexWith(values, defs)}}`,
     dim: (defs) => {
@@ -164,7 +174,8 @@ export function root3(operand: Expr): Expr {
     kind: "root3",
     evaluate: (values) => Math.cbrt(operand.evaluate(values)),
     toTex: (defs) => `\\sqrt[3]{${operand.toTex(defs)}}`,
-    toTexWith: (values, defs) => `\\sqrt[3]{${operand.toTexWith(values, defs)}}`,
+    toTexWith: (values, defs) =>
+      `\\sqrt[3]{${operand.toTexWith(values, defs)}}`,
     dim: (defs) => dimPow(operand.dim(defs), 1 / 3),
   }
 }

@@ -35,7 +35,10 @@ export function E10ExamRunner() {
   const [finished, setFinished] = useState<boolean>(false)
 
   const variant = useMemo(() => generateE10(seed), [seed])
-  const derived = useMemo(() => VerticalMotion.derive(variant.params), [variant.params])
+  const derived = useMemo(
+    () => VerticalMotion.derive(variant.params),
+    [variant.params]
+  )
 
   const questions: ExamQuestion[] = useMemo(
     () => [
@@ -133,7 +136,7 @@ export function E10ExamRunner() {
           type="button"
           data-testid="primary-cta"
           onClick={handleCheck}
-          className="min-h-12 w-full rounded-xl border-2 border-[#111827] bg-[#111827] px-5 text-base font-bold text-white shadow-[0_3px_0_#111827] transition-transform duration-100 active:translate-y-[2px] active:shadow-[0_1px_0_#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+          className="min-h-12 w-full rounded-xl border-2 border-[#111827] bg-[#111827] px-5 text-base font-bold text-white shadow-[0_3px_0_#111827] transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] active:translate-y-[2px] active:shadow-[0_1px_0_#111827]"
         >
           {ctaLabel}
         </button>
@@ -149,19 +152,30 @@ export function E10ExamRunner() {
         >
           <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span>المعطيات:</span>
-            <Formula tex={`m = ${formatNumber(variant.params.m)}\\,\\mathrm{kg}`} />
+            <Formula
+              tex={`m = ${formatNumber(variant.params.m)}\\,\\mathrm{kg}`}
+            />
             <span aria-hidden="true">·</span>
-            <Formula tex={`g = ${formatNumber(variant.params.g)}\\,\\mathrm{m/s^2}`} />
+            <Formula
+              tex={`g = ${formatNumber(variant.params.g)}\\,\\mathrm{m/s^2}`}
+            />
           </span>
           {statementOpen ? (
-            <ChevronUpIcon className="size-5 shrink-0 text-slate-600" aria-hidden="true" />
+            <ChevronUpIcon
+              className="size-5 shrink-0 text-slate-600"
+              aria-hidden="true"
+            />
           ) : (
-            <ChevronDownIcon className="size-5 shrink-0 text-slate-600" aria-hidden="true" />
+            <ChevronDownIcon
+              className="size-5 shrink-0 text-slate-600"
+              aria-hidden="true"
+            />
           )}
         </button>
         {statementOpen && (
           <p className="border-t border-slate-200 px-3.5 py-2.5 text-base leading-relaxed text-[#334155]">
-            يسقط مظلي دون سرعة ابتدائية باحتكاك خطي <Formula tex={"f = k\\,v"} /> وتُهمل دافعة أرخميدس.
+            يسقط مظلي دون سرعة ابتدائية باحتكاك خطي{" "}
+            <Formula tex={"f = k\\,v"} /> وتُهمل دافعة أرخميدس.
           </p>
         )}
       </div>
@@ -188,7 +202,7 @@ export function E10ExamRunner() {
         <>
           <h1
             data-testid="screen-question"
-            className="text-lg font-bold leading-snug text-[#0F172A] sm:text-xl"
+            className="text-lg leading-snug font-bold text-[#0F172A] sm:text-xl"
           >
             {q.prompt}
           </h1>
@@ -221,7 +235,10 @@ export function E10ExamRunner() {
               placeholder="0,0"
               className="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 text-base font-semibold text-[#0F172A] tabular-nums focus:border-[#111827] focus:outline-none"
             />
-            <Formula tex={q.unitTex} className="shrink-0 text-base text-[#475569]" />
+            <Formula
+              tex={q.unitTex}
+              className="shrink-0 text-base text-[#475569]"
+            />
           </div>
 
           {feedback && (

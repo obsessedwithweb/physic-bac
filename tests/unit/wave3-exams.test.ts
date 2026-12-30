@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import { generateE25, generateE29, generateE39, generateE56 } from "@/engine/generate/wave3"
+import {
+  generateE25,
+  generateE29,
+  generateE39,
+  generateE56,
+} from "@/engine/generate/wave3"
 
 describe("Wave 3 vertical fall generators", () => {
   it("E25 matches ball fall (m = 30 g, v_lim = 20 m/s)", () => {

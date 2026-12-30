@@ -24,7 +24,9 @@ const PLANE_EXAMS = [
 ] as const
 
 test.describe("Plane Chapter Stage C", () => {
-  test("topic switcher & direct lab button work on /mechanics/", async ({ page }) => {
+  test("topic switcher & direct lab button work on /mechanics/", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1366, height: 650 })
     await page.goto("/mechanics/")
     await page.evaluate(() => document.fonts.ready)
@@ -36,7 +38,9 @@ test.describe("Plane Chapter Stage C", () => {
 
     // Switch topic to قوانين نيوتن والمستوي
     await page.getByRole("tab", { name: "قوانين نيوتن والمستوي" }).click()
-    await expect(page.getByRole("heading", { name: "قوانين نيوتن والمستوي" })).toBeVisible()
+    await expect(
+      page.getByRole("heading", { name: "قوانين نيوتن والمستوي" })
+    ).toBeVisible()
     await expect(page.getByTestId("path-progress-badge")).toHaveText("0 من 10")
 
     // Zero internal codes on the page
@@ -53,7 +57,9 @@ test.describe("Plane Chapter Stage C", () => {
     // Lab page with missions 1-6
     await page.goto("/mechanics/labs/plane/")
     await page.evaluate(() => document.fonts.ready)
-    await expect(page.getByRole("button", { name: "6", exact: true })).toBeVisible()
+    await expect(
+      page.getByRole("button", { name: "6", exact: true })
+    ).toBeVisible()
     const labScroll = await page.evaluate(
       () => document.documentElement.scrollHeight - window.innerHeight
     )
@@ -67,7 +73,9 @@ test.describe("Plane Chapter Stage C", () => {
       )
       expect(scroll, `lesson ${slug} no page scroll`).toBeLessThanOrEqual(2)
       const text = await page.locator("body").innerText()
-      expect(text, `lesson ${slug} clean text`).not.toMatch(FORBIDDEN_CODE_PATTERN)
+      expect(text, `lesson ${slug} clean text`).not.toMatch(
+        FORBIDDEN_CODE_PATTERN
+      )
     }
 
     for (const slug of PLANE_EXAMS) {
@@ -79,7 +87,9 @@ test.describe("Plane Chapter Stage C", () => {
       expect(scroll, `exam ${slug} no page scroll`).toBeLessThanOrEqual(2)
       await expect(page.getByTestId("keypad-display")).toBeVisible()
       const text = await page.locator("body").innerText()
-      expect(text, `exam ${slug} clean text`).not.toMatch(FORBIDDEN_CODE_PATTERN)
+      expect(text, `exam ${slug} clean text`).not.toMatch(
+        FORBIDDEN_CODE_PATTERN
+      )
     }
   })
 })

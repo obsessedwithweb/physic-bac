@@ -1,5 +1,8 @@
 import type { ExamGraphScale } from "@/engine/measure/graph"
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 import type { VerticalFallVariant } from "@/engine/generate/e13"
 
 function makeVariant(
@@ -41,7 +44,8 @@ export function generateE14(seed: number): VerticalFallVariant {
 
 /** E06 (Bac 2008 SE, p. 2): Huygens balloon, linear drag, v_lim = 2.5 m/s, τ = 0.25 s */
 export function generateE06(seed: number): VerticalFallVariant {
-  const m = seed === 0 ? 0.025 : 0.025 + (Math.abs(Math.trunc(seed)) % 4) * 0.005
+  const m =
+    seed === 0 ? 0.025 : 0.025 + (Math.abs(Math.trunc(seed)) % 4) * 0.005
   const g = 10
   const k = m / 0.25
   return makeVariant(
@@ -60,7 +64,8 @@ export function generateE21(seed: number): VerticalFallVariant {
   const volume = (4 / 3) * Math.PI * r * r * r
   const rhoF = 1.3
   const g = 9.8
-  const k = seed === 0 ? 5.0e-4 : 4.5e-4 + (Math.abs(Math.trunc(seed)) % 4) * 0.5e-4
+  const k =
+    seed === 0 ? 5.0e-4 : 4.5e-4 + (Math.abs(Math.trunc(seed)) % 4) * 0.5e-4
   return makeVariant(
     seed,
     { drag: "quadratic", buoyancy: "on", m, k, g, v0: 0, rhoF, volume },

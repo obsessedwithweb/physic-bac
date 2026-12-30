@@ -3,12 +3,24 @@ import { resolve } from "node:path"
 import { describe, expect, it } from "vitest"
 import { parse } from "yaml"
 
-import { ORBIT_MISSIONS, UNKNOWN_PLANET_MASS_KG, type OrbitLabSnapshot } from "@/engine/missions/orbits"
+import {
+  ORBIT_MISSIONS,
+  UNKNOWN_PLANET_MASS_KG,
+  type OrbitLabSnapshot,
+} from "@/engine/missions/orbits"
 import { BODIES, CircularOrbit } from "@/engine/physics/orbits"
 import { ORBIT_TEACH_ITEMS } from "@/engine/teach/orbits"
-import { FALL_FIGURES, lessonSchema, ORBIT_FIGURES, PLANE_FIGURES } from "@/lib/lessons"
+import {
+  FALL_FIGURES,
+  lessonSchema,
+  ORBIT_FIGURES,
+  PLANE_FIGURES,
+} from "@/lib/lessons"
 
-const LESSONS_DIR = resolve(process.cwd(), "src/content/chapters/mechanics/lessons")
+const LESSONS_DIR = resolve(
+  process.cwd(),
+  "src/content/chapters/mechanics/lessons"
+)
 
 describe("orbit lesson schema and figure isolation", () => {
   const files = readdirSync(LESSONS_DIR).filter((f) => f.endsWith(".yaml"))
@@ -17,7 +29,9 @@ describe("orbit lesson schema and figure isolation", () => {
     const orbitLessons = files
       .map((file) => ({
         file,
-        data: lessonSchema.parse(parse(readFileSync(resolve(LESSONS_DIR, file), "utf8"))),
+        data: lessonSchema.parse(
+          parse(readFileSync(resolve(LESSONS_DIR, file), "utf8"))
+        ),
       }))
       .filter((entry) => entry.data.topic === "orbits")
 
@@ -26,8 +40,12 @@ describe("orbit lesson schema and figure isolation", () => {
     for (const { file, data } of orbitLessons) {
       for (const screen of data.screens) {
         expect(ORBIT_FIGURES, `${file}:${screen.id}`).toContain(screen.figure)
-        expect(FALL_FIGURES, `${file}:${screen.id}`).not.toContain(screen.figure)
-        expect(PLANE_FIGURES, `${file}:${screen.id}`).not.toContain(screen.figure)
+        expect(FALL_FIGURES, `${file}:${screen.id}`).not.toContain(
+          screen.figure
+        )
+        expect(PLANE_FIGURES, `${file}:${screen.id}`).not.toContain(
+          screen.figure
+        )
       }
     }
   })
@@ -48,14 +66,30 @@ describe("orbit lesson schema and figure isolation", () => {
     expect(() =>
       lessonSchema.parse({
         ...base,
-        screens: [{ id: "s1", type: "hook", eyebrow: "أ", title: "ب", figure: "parachutist" }],
+        screens: [
+          {
+            id: "s1",
+            type: "hook",
+            eyebrow: "أ",
+            title: "ب",
+            figure: "parachutist",
+          },
+        ],
       })
     ).toThrow()
 
     expect(() =>
       lessonSchema.parse({
         ...base,
-        screens: [{ id: "s1", type: "hook", eyebrow: "أ", title: "ب", figure: "incline-scene" }],
+        screens: [
+          {
+            id: "s1",
+            type: "hook",
+            eyebrow: "أ",
+            title: "ب",
+            figure: "incline-scene",
+          },
+        ],
       })
     ).toThrow()
 
@@ -74,9 +108,13 @@ describe("orbit lab missions", () => {
 
   const rDouble = (BODIES.earth.radiusM + 600e3) * Math.cbrt(4)
   const hDoubleKm = (rDouble - BODIES.earth.radiusM) / 1000
-  const vDouble = CircularOrbit.orbitalSpeed(BODIES.earth.massKg, rDouble) / 1000
+  const vDouble =
+    CircularOrbit.orbitalSpeed(BODIES.earth.massKg, rDouble) / 1000
 
-  const rGeo = CircularOrbit.radiusFromPeriod(BODIES.earth.massKg, BODIES.earth.rotationPeriodS)
+  const rGeo = CircularOrbit.radiusFromPeriod(
+    BODIES.earth.massKg,
+    BODIES.earth.rotationPeriodS
+  )
   const hGeoKm = (rGeo - BODIES.earth.radiusM) / 1000
   const vGeo = CircularOrbit.orbitalSpeed(BODIES.earth.massKg, rGeo) / 1000
 
@@ -121,7 +159,11 @@ describe("orbit lab missions", () => {
     "periapsis-double-apoapsis": {
       bodyId: "earth",
       altitudeKm: 500,
-      launchSpeedKms: Math.sqrt((4 / 3) * (6.67e-11 * BODIES.earth.massKg) / (BODIES.earth.radiusM + 500e3)) / 1000,
+      launchSpeedKms:
+        Math.sqrt(
+          ((4 / 3) * (6.67e-11 * BODIES.earth.massKg)) /
+            (BODIES.earth.radiusM + 500e3)
+        ) / 1000,
       satMassKg: 500,
       latitudeDeg: 0,
       prograde: true,
@@ -153,7 +195,11 @@ describe("«علّمه» teach-back checks", () => {
     "centrifugal-force": {
       bodyId: "earth",
       altitudeKm: 800,
-      launchSpeedKms: CircularOrbit.orbitalSpeed(BODIES.earth.massKg, BODIES.earth.radiusM + 800e3) / 1000,
+      launchSpeedKms:
+        CircularOrbit.orbitalSpeed(
+          BODIES.earth.massKg,
+          BODIES.earth.radiusM + 800e3
+        ) / 1000,
       satMassKg: 500,
       latitudeDeg: 0,
       prograde: true,
@@ -162,7 +208,11 @@ describe("«علّمه» teach-back checks", () => {
     "heavier-faster": {
       bodyId: "earth",
       altitudeKm: 800,
-      launchSpeedKms: CircularOrbit.orbitalSpeed(BODIES.earth.massKg, BODIES.earth.radiusM + 800e3) / 1000,
+      launchSpeedKms:
+        CircularOrbit.orbitalSpeed(
+          BODIES.earth.massKg,
+          BODIES.earth.radiusM + 800e3
+        ) / 1000,
       satMassKg: 1800,
       latitudeDeg: 0,
       prograde: true,
@@ -170,8 +220,21 @@ describe("«علّمه» teach-back checks", () => {
     },
     "any-24h-geo": {
       bodyId: "earth",
-      altitudeKm: (CircularOrbit.radiusFromPeriod(BODIES.earth.massKg, BODIES.earth.rotationPeriodS) - BODIES.earth.radiusM) / 1000,
-      launchSpeedKms: CircularOrbit.orbitalSpeed(BODIES.earth.massKg, CircularOrbit.radiusFromPeriod(BODIES.earth.massKg, BODIES.earth.rotationPeriodS)) / 1000,
+      altitudeKm:
+        (CircularOrbit.radiusFromPeriod(
+          BODIES.earth.massKg,
+          BODIES.earth.rotationPeriodS
+        ) -
+          BODIES.earth.radiusM) /
+        1000,
+      launchSpeedKms:
+        CircularOrbit.orbitalSpeed(
+          BODIES.earth.massKg,
+          CircularOrbit.radiusFromPeriod(
+            BODIES.earth.massKg,
+            BODIES.earth.rotationPeriodS
+          )
+        ) / 1000,
       satMassKg: 1000,
       latitudeDeg: 0,
       prograde: true,

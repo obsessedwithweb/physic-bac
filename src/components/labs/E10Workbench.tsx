@@ -158,7 +158,11 @@ export function E10Workbench() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="وضع التدريب">
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="tablist"
+              aria-label="وضع التدريب"
+            >
               {(
                 [
                   { id: "watch", label: "شاهد" },
@@ -221,11 +225,19 @@ export function E10Workbench() {
           </div>
           <p>
             يسقط مظلي كتلته مع تجهيزه{" "}
-            <Formula tex={`m = ${formatNumber(baseVariant.params.m)}\\,\\mathrm{kg}`} />{" "}
-            سقوطاً شاقولياً دون سرعة ابتدائية في مرجع سطحي أرضي، وتُهمل دافعة أرخميدس.
-            تُنمذج مقاومة الهواء بـ <Formula tex={"f = k\\,v"} /> حيث{" "}
-            <Formula tex={`k = ${formatNumber(baseVariant.params.k)}\\,\\mathrm{kg/s}`} />{" "}
-            و <Formula tex={`g = ${formatNumber(baseVariant.params.g)}\\,\\mathrm{m/s^2}`} />.
+            <Formula
+              tex={`m = ${formatNumber(baseVariant.params.m)}\\,\\mathrm{kg}`}
+            />{" "}
+            سقوطاً شاقولياً دون سرعة ابتدائية في مرجع سطحي أرضي، وتُهمل دافعة
+            أرخميدس. تُنمذج مقاومة الهواء بـ <Formula tex={"f = k\\,v"} /> حيث{" "}
+            <Formula
+              tex={`k = ${formatNumber(baseVariant.params.k)}\\,\\mathrm{kg/s}`}
+            />{" "}
+            و{" "}
+            <Formula
+              tex={`g = ${formatNumber(baseVariant.params.g)}\\,\\mathrm{m/s^2}`}
+            />
+            .
           </p>
         </section>
 
@@ -250,10 +262,16 @@ export function E10Workbench() {
             {/* Single inline scrubber for k with ghost curve comparison */}
             <div className="flex flex-col gap-2 rounded-md border border-border bg-card p-3">
               <div className="flex items-center justify-between gap-2 text-xs">
-                <label htmlFor="k-scrubber" className="font-medium text-foreground">
+                <label
+                  htmlFor="k-scrubber"
+                  className="font-medium text-foreground"
+                >
                   جرّب تغيير <Formula tex="k" /> لمشاهدة ميل البيان:
                 </label>
-                <span dir="ltr" className="inline-block font-semibold text-primary tabular-nums">
+                <span
+                  dir="ltr"
+                  className="inline-block font-semibold text-primary tabular-nums"
+                >
                   {formatNumber(activeParams.k)} kg/s
                 </span>
               </div>
@@ -273,7 +291,11 @@ export function E10Workbench() {
                   onClick={() => setKOverride(null)}
                   className="self-start text-xs font-medium text-primary underline underline-offset-4"
                 >
-                  إرجاع k الأصلي (<span dir="ltr" className="inline-block">{formatNumber(baseVariant.params.k)} kg/s</span>)
+                  إرجاع k الأصلي (
+                  <span dir="ltr" className="inline-block">
+                    {formatNumber(baseVariant.params.k)} kg/s
+                  </span>
+                  )
                 </button>
               )}
             </div>

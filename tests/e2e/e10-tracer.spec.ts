@@ -53,7 +53,9 @@ test.describe("Phase 1 E10 tracer bullet", () => {
     }
 
     // 2. Verify Previous/Next in watch mode and complete F2 (7 steps)
-    await expect(page.getByRole("button", { name: "الخطوة السابقة" })).toBeDisabled()
+    await expect(
+      page.getByRole("button", { name: "الخطوة السابقة" })
+    ).toBeDisabled()
     await page.getByRole("button", { name: "الخطوة التالية" }).click()
     await expect(page.getByText("خطوة 2 من 7")).toBeVisible()
     await page.getByRole("button", { name: "الخطوة السابقة" }).click()
@@ -86,7 +88,9 @@ test.describe("Phase 1 E10 tracer bullet", () => {
     await page.getByLabel(/المعامل A/).fill("0,8")
     await page.getByLabel(/الحد الثابت B/).fill("10")
     await page.getByRole("button", { name: "تحقّق" }).click()
-    await expect(page.locator('[data-diagnosis="lost-sign-of-a"]')).toBeVisible()
+    await expect(
+      page.locator('[data-diagnosis="lost-sign-of-a"]')
+    ).toBeVisible()
 
     // Test ghost line appears when scrubbing k
     const kSlider = page.locator("#k-scrubber")
@@ -125,7 +129,9 @@ test.describe("Phase 1 E10 tracer bullet", () => {
 
     // Reload preserves F2 mastery
     await page.reload()
-    const islandAfter = page.locator('astro-island[component-export="E10Workbench"]')
+    const islandAfter = page.locator(
+      'astro-island[component-export="E10Workbench"]'
+    )
     await islandAfter.scrollIntoViewIfNeeded()
     await expect(islandAfter).not.toHaveAttribute("ssr", "")
     await expect(page.getByTestId("mastery-badge")).toContainText("موجّه")

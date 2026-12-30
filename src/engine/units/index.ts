@@ -61,7 +61,9 @@ export function dimToTex(dim: Dim): string {
     if (Math.abs(power - 1) < 1e-9) {
       parts.push(symbol)
     } else {
-      const rounded = Number.isInteger(power) ? String(power) : String(Number(power.toFixed(2)))
+      const rounded = Number.isInteger(power)
+        ? String(power)
+        : String(Number(power.toFixed(2)))
       parts.push(`${symbol}^{${rounded}}`)
     }
   }

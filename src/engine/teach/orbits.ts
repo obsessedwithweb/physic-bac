@@ -43,15 +43,18 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     spotChoices: [
       {
         id: "still-strong",
-        label: "الجاذبية ما زالت موجودة وقوية في المدار (نحو 89% من قيمتها على الأرض عند 400 km)",
+        label:
+          "الجاذبية ما زالت موجودة وقوية في المدار (نحو 89% من قيمتها على الأرض عند 400 km)",
         correct: true,
-        feedback: "أحسنت! الجاذبية هي القوة الوحيدة التي تجعل القمر يدور حول الأرض.",
+        feedback:
+          "أحسنت! الجاذبية هي القوة الوحيدة التي تجعل القمر يدور حول الأرض.",
       },
       {
         id: "no-air",
         label: "السبب هو عدم وجود الهواء وليس الجاذبية",
         correct: false,
-        feedback: "غياب الهواء يمنع الاحتكاك، لكنه لا يفسر انحناء المسار نحو الأرض.",
+        feedback:
+          "غياب الهواء يمنع الاحتكاك، لكنه لا يفسر انحناء المسار نحو الأرض.",
       },
       {
         id: "zero-at-400",
@@ -60,8 +63,10 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
         feedback: "الجاذبية تتناقص وفق 1/r² ولا تنعدم عند 400 km.",
       },
     ],
-    proofInstructionAr: "أثبت ذلك في المشهد: اضبط الارتفاع على 400 km ثم أطلق القمر لترى نسبة g/g₀ ≈ 0,89.",
-    proofSuccessAr: "ممتاز! عند 400 km تبقى الجاذبية قريبة من 89% من شدّتها على سطح الأرض.",
+    proofInstructionAr:
+      "أثبت ذلك في المشهد: اضبط الارتفاع على 400 km ثم أطلق القمر لترى نسبة g/g₀ ≈ 0,89.",
+    proofSuccessAr:
+      "ممتاز! عند 400 km تبقى الجاذبية قريبة من 89% من شدّتها على سطح الأرض.",
     proofInitial: {
       bodyId: "earth",
       altitudeKm: 2500,
@@ -75,7 +80,9 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
       if (!snap.launched) return false
       const r = EARTH.radiusM + snap.altitudeKm * 1000
       const ratio = CircularOrbit.gravityAccel(EARTH.massKg, r) / G0
-      return Math.abs(snap.altitudeKm - 400) <= 60 && ratio >= 0.85 && ratio <= 0.92
+      return (
+        Math.abs(snap.altitudeKm - 400) <= 60 && ratio >= 0.85 && ratio <= 0.92
+      )
     },
     tilesPromptAr: "رتّب العبارات لبناء التفسير الصحيح لأمين:",
     sentenceTiles: [
@@ -84,7 +91,8 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
       { id: "t3", text: "لكن سرعته المماسية الكبيرة تجعل الأرض تنحني تحته." },
     ],
     correctOrder: ["t1", "t2", "t3"],
-    finalFeedbackAr: "رائع! علّمت أمين أن المدار هو سقوط دائم تحت الجاذبية وحدها.",
+    finalFeedbackAr:
+      "رائع! علّمت أمين أن المدار هو سقوط دائم تحت الجاذبية وحدها.",
   },
   {
     id: "centrifugal-force",
@@ -94,9 +102,11 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     spotChoices: [
       {
         id: "no-centrifugal",
-        label: "لا توجد قوة طاردة مركزية في مرجع غاليلي؛ الجذب هو القوة الوحيدة",
+        label:
+          "لا توجد قوة طاردة مركزية في مرجع غاليلي؛ الجذب هو القوة الوحيدة",
         correct: true,
-        feedback: "صحيح! لو تعادلت القوتان لسار القمر في خط مستقيم وفق مبدأ العطالة.",
+        feedback:
+          "صحيح! لو تعادلت القوتان لسار القمر في خط مستقيم وفق مبدأ العطالة.",
       },
       {
         id: "centrifugal-bigger",
@@ -111,7 +121,8 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
         feedback: "المدارات العالية شبه خالية من الهواء.",
       },
     ],
-    proofInstructionAr: "أطلق القمر في مدار دائري (مثلاً 800 km) وتأكد من اتجاه الشعاع الوحيد نحو المركز.",
+    proofInstructionAr:
+      "أطلق القمر في مدار دائري (مثلاً 800 km) وتأكد من اتجاه الشعاع الوحيد نحو المركز.",
     proofSuccessAr: "أحسنت! الشعاع الوحيد المؤثر هو قوة جذب الأرض نحو المركز.",
     proofInitial: {
       bodyId: "earth",
@@ -125,7 +136,12 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     checkProof: (snap) => {
       if (!snap.launched) return false
       const r = EARTH.radiusM + snap.altitudeKm * 1000
-      const orbit = EllipticOrbit.fromLaunch(EARTH.massKg, EARTH.radiusM, r, snap.launchSpeedKms * 1000)
+      const orbit = EllipticOrbit.fromLaunch(
+        EARTH.massKg,
+        EARTH.radiusM,
+        r,
+        snap.launchSpeedKms * 1000
+      )
       return orbit.outcome === "circle"
     },
     tilesPromptAr: "رتّب التفسير الصحيح لسلمى:",
@@ -145,9 +161,11 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     spotChoices: [
       {
         id: "mass-cancels",
-        label: "الكتلة تختزل من قانون نيوتن الثاني فلا تظهر في عبارة v = √(GM/r)",
+        label:
+          "الكتلة تختزل من قانون نيوتن الثاني فلا تظهر في عبارة v = √(GM/r)",
         correct: true,
-        feedback: "صحيح! السرعة المدارية تتعلق بكتلة الكوكب المركزي ونصف القطر فقط.",
+        feedback:
+          "صحيح! السرعة المدارية تتعلق بكتلة الكوكب المركزي ونصف القطر فقط.",
       },
       {
         id: "heavier-slower",
@@ -162,7 +180,8 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
         feedback: "تتعلق بالكتلة المركزية M وبعد القمر r.",
       },
     ],
-    proofInstructionAr: "غيّر كتلة القمر إلى أكثر من 1500 kg وأطلقه في مدار دائري عند 800 km.",
+    proofInstructionAr:
+      "غيّر كتلة القمر إلى أكثر من 1500 kg وأطلقه في مدار دائري عند 800 km.",
     proofSuccessAr: "السرعة الدائرية بقيت نفسها رغم زيادة الكتلة!",
     proofInitial: {
       bodyId: "earth",
@@ -176,7 +195,12 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     checkProof: (snap) => {
       if (!snap.launched || snap.satMassKg < 1500) return false
       const r = EARTH.radiusM + snap.altitudeKm * 1000
-      const orbit = EllipticOrbit.fromLaunch(EARTH.massKg, EARTH.radiusM, r, snap.launchSpeedKms * 1000)
+      const orbit = EllipticOrbit.fromLaunch(
+        EARTH.massKg,
+        EARTH.radiusM,
+        r,
+        snap.launchSpeedKms * 1000
+      )
       return orbit.outcome === "circle"
     },
     tilesPromptAr: "رتّب التفسير الصحيح ليوسف:",
@@ -196,7 +220,8 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     spotChoices: [
       {
         id: "three-conds",
-        label: "الشرطان الآخران: أن يكون في مستوى خط الاستواء ويدور في نفس جهة دوران الأرض",
+        label:
+          "الشرطان الآخران: أن يكون في مستوى خط الاستواء ويدور في نفس جهة دوران الأرض",
         correct: true,
         feedback: "صحيح! يجب تحقق الشروط الثلاثة معاً.",
       },
@@ -213,7 +238,8 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
         feedback: "قمر مائل عن الاستواء سيتحرك شمالاً وجنوباً في السماء.",
       },
     ],
-    proofInstructionAr: "أطلق القمر في مدار دائري دوره ≈ 24 h فوق خط الاستواء وبنفس جهة دوران الأرض.",
+    proofInstructionAr:
+      "أطلق القمر في مدار دائري دوره ≈ 24 h فوق خط الاستواء وبنفس جهة دوران الأرض.",
     proofSuccessAr: "الآن تحققت الشروط الثلاثة معاً!",
     proofInitial: {
       bodyId: "earth",
@@ -227,7 +253,12 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     checkProof: (snap) => {
       if (!snap.launched) return false
       const r = EARTH.radiusM + snap.altitudeKm * 1000
-      const orbit = EllipticOrbit.fromLaunch(EARTH.massKg, EARTH.radiusM, r, snap.launchSpeedKms * 1000)
+      const orbit = EllipticOrbit.fromLaunch(
+        EARTH.massKg,
+        EARTH.radiusM,
+        r,
+        snap.launchSpeedKms * 1000
+      )
       return (
         orbit.outcome === "circle" &&
         Math.abs(orbit.periodS - EARTH.rotationPeriodS) <= 900 &&
@@ -252,7 +283,8 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     spotChoices: [
       {
         id: "faster-near",
-        label: "السرعة تتغير: تزداد قرب الحضيض وتنقص قرب الأوج وفق قانون المساحات",
+        label:
+          "السرعة تتغير: تزداد قرب الحضيض وتنقص قرب الأوج وفق قانون المساحات",
         correct: true,
         feedback: "أحسنت! r_p · v_p = r_a · v_a يضمن ثبات المساحة الممسوحة.",
       },
@@ -269,7 +301,8 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
         feedback: "تبلغ السرعة قيمتها الدنيا لكنها لا تنعدم.",
       },
     ],
-    proofInstructionAr: "أطلق القمر في مدار إهليلجي واضح (مثلاً بسرعة ≥ 8,6 km/s عند 500 km).",
+    proofInstructionAr:
+      "أطلق القمر في مدار إهليلجي واضح (مثلاً بسرعة ≥ 8,6 km/s عند 500 km).",
     proofSuccessAr: "لاحظ تباعد النقاط عند الحضيض وتقاربها عند الأوج!",
     proofInitial: {
       bodyId: "earth",
@@ -283,7 +316,12 @@ export const ORBIT_TEACH_ITEMS: OrbitTeachSpec[] = [
     checkProof: (snap) => {
       if (!snap.launched) return false
       const r = EARTH.radiusM + snap.altitudeKm * 1000
-      const orbit = EllipticOrbit.fromLaunch(EARTH.massKg, EARTH.radiusM, r, snap.launchSpeedKms * 1000)
+      const orbit = EllipticOrbit.fromLaunch(
+        EARTH.massKg,
+        EARTH.radiusM,
+        r,
+        snap.launchSpeedKms * 1000
+      )
       return orbit.outcome === "ellipse" && orbit.e >= 0.12
     },
     tilesPromptAr: "رتّب التفسير الصحيح لكريم:",

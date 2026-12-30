@@ -1,5 +1,8 @@
 import type { SceneRef } from "@/engine/diagnose"
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 import { formatPlainNumber } from "@/engine/units"
 
 interface FallStageProps {
@@ -27,10 +30,10 @@ export function FallStage({
 
   const pForce = forces.find((f) => f.id === "P")
   const fForce = forces.find((f) => f.id === "f")
-  const pLen = pForce ? Math.min(72, Math.max(24, Math.abs(pForce.vector.y) * scalePx)) : 0
-  const fLen = fForce
-    ? Math.min(72, Math.abs(fForce.vector.y) * scalePx)
+  const pLen = pForce
+    ? Math.min(72, Math.max(24, Math.abs(pForce.vector.y) * scalePx))
     : 0
+  const fLen = fForce ? Math.min(72, Math.abs(fForce.vector.y) * scalePx) : 0
 
   return (
     <div className="rounded-md border border-border bg-exam-paper p-2.5">
@@ -122,9 +125,30 @@ export function FallStage({
             stroke="#1c1917"
             strokeWidth="1.6"
           />
-          <line x1="-22" y1="-24" x2="-4" y2="-4" stroke="#44403c" strokeWidth="1" />
-          <line x1="0" y1="-24" x2="0" y2="-4" stroke="#44403c" strokeWidth="1" />
-          <line x1="22" y1="-24" x2="4" y2="-4" stroke="#44403c" strokeWidth="1" />
+          <line
+            x1="-22"
+            y1="-24"
+            x2="-4"
+            y2="-4"
+            stroke="#44403c"
+            strokeWidth="1"
+          />
+          <line
+            x1="0"
+            y1="-24"
+            x2="0"
+            y2="-4"
+            stroke="#44403c"
+            strokeWidth="1"
+          />
+          <line
+            x1="22"
+            y1="-24"
+            x2="4"
+            y2="-4"
+            stroke="#44403c"
+            strokeWidth="1"
+          />
           {/* Body (center of mass G) */}
           <circle cx="0" cy="0" r="7" fill="#1c1917" />
           <text

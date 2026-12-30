@@ -30,16 +30,26 @@ const EXAM_ROUTES = [
   { slug: "air-balloon-fall", url: "/mechanics/exams/air-balloon-fall/" },
 ] as const
 
-async function assertInViewport(page: Page, selector: string, maxH: number, label: string) {
+async function assertInViewport(
+  page: Page,
+  selector: string,
+  maxH: number,
+  label: string
+) {
   const box = await page.locator(selector).boundingBox()
   expect(box, `${label} should be visible`).not.toBeNull()
   expect(box!.y, `${label} top >= 0`).toBeGreaterThanOrEqual(-1)
-  expect(box!.y + box!.height, `${label} bottom <= ${maxH}`).toBeLessThanOrEqual(maxH + 2)
+  expect(
+    box!.y + box!.height,
+    `${label} bottom <= ${maxH}`
+  ).toBeLessThanOrEqual(maxH + 2)
 }
 
 async function assertCleanText(page: Page, label: string) {
   const text = await page.locator("body").innerText()
-  expect(text, `${label} must not contain internal codes`).not.toMatch(FORBIDDEN_CODE_PATTERN)
+  expect(text, `${label} must not contain internal codes`).not.toMatch(
+    FORBIDDEN_CODE_PATTERN
+  )
   expect(text, `${label} must not contain المرحلة`).not.toContain("المرحلة")
 }
 
@@ -54,7 +64,9 @@ for (const vp of VIEWPORTS) {
       await page.goto("/mechanics/")
       await page.evaluate(() => document.fonts.ready)
       await assertCleanText(page, `/mechanics/ @ ${vp.name}`)
-      await expect(page.getByTestId("path-progress-badge")).toHaveText("0 من 10")
+      await expect(page.getByTestId("path-progress-badge")).toHaveText(
+        "0 من 10"
+      )
 
       if (vp.width >= 1024) {
         const snake = page.getByTestId("chapter-path-snake")
@@ -62,21 +74,28 @@ for (const vp of VIEWPORTS) {
         const box = await snake.boundingBox()
         expect(box).not.toBeNull()
         if (vp.width >= 1366 && vp.height >= 650) {
-          expect(box!.y + box!.height, `all 10 snake nodes visible @ ${vp.name}`).toBeLessThanOrEqual(
-            vp.height + 2
-          )
+          expect(
+            box!.y + box!.height,
+            `all 10 snake nodes visible @ ${vp.name}`
+          ).toBeLessThanOrEqual(vp.height + 2)
         }
       }
 
       if (vp.name === "390x844" || vp.name === "1366x650") {
-        await page.screenshot({ path: `${OUT_DIR}/path-${vp.name}.png`, fullPage: false })
+        await page.screenshot({
+          path: `${OUT_DIR}/path-${vp.name}.png`,
+          fullPage: false,
+        })
       }
 
       // 2. Skip quiz dialog opens cleanly
       if (vp.name === "390x844") {
         await page.getByTestId("open-skip-quiz").click()
         await expect(page.getByRole("dialog")).toBeVisible()
-        await page.screenshot({ path: `${OUT_DIR}/skip-quiz-390x844.png`, fullPage: false })
+        await page.screenshot({
+          path: `${OUT_DIR}/skip-quiz-390x844.png`,
+          fullPage: false,
+        })
         await page.getByRole("button", { name: "إغلاق" }).click()
       }
 
@@ -89,20 +108,38 @@ for (const vp of VIEWPORTS) {
         const pageScroll = await page.evaluate(
           () => document.documentElement.scrollHeight - window.innerHeight
         )
-        expect(pageScroll, `lesson ${slug} no page scroll @ ${vp.name}`).toBeLessThanOrEqual(2)
-        await assertInViewport(page, '[data-testid="primary-cta"]', vp.height, `lesson ${slug} CTA @ ${vp.name}`)
+        expect(
+          pageScroll,
+          `lesson ${slug} no page scroll @ ${vp.name}`
+        ).toBeLessThanOrEqual(2)
+        await assertInViewport(
+          page,
+          '[data-testid="primary-cta"]',
+          vp.height,
+          `lesson ${slug} CTA @ ${vp.name}`
+        )
 
         // Advance to explore screen for new lessons at key viewports to capture screenshots
         if (
           (vp.name === "390x844" || vp.name === "1366x650") &&
-          ["forces-buoyancy", "terminal-velocity", "reading-graphs", "free-fall"].includes(slug)
+          [
+            "forces-buoyancy",
+            "terminal-velocity",
+            "reading-graphs",
+            "free-fall",
+          ].includes(slug)
         ) {
           // Click through hook -> predict -> explore
           await page.getByTestId("primary-cta").click()
-          await page.getByRole("radio").nth(slug === "forces-buoyancy" ? 1 : 0).click()
+          await page
+            .getByRole("radio")
+            .nth(slug === "forces-buoyancy" ? 1 : 0)
+            .click()
           await page.getByTestId("primary-cta").click()
           // If wrong answer, retry
-          if ((await page.getByTestId("primary-cta").innerText()).includes("أخرى")) {
+          if (
+            (await page.getByTestId("primary-cta").innerText()).includes("أخرى")
+          ) {
             await page.getByTestId("primary-cta").click()
             await page.getByRole("radio").nth(1).click()
             await page.getByTestId("primary-cta").click()
@@ -124,17 +161,43 @@ for (const vp of VIEWPORTS) {
         const pageScroll = await page.evaluate(
           () => document.documentElement.scrollHeight - window.innerHeight
         )
-        expect(pageScroll, `exam ${ex.slug} no page scroll @ ${vp.name}`).toBeLessThanOrEqual(2)
-        await assertInViewport(page, '[data-testid="primary-cta"]', vp.height, `exam ${ex.slug} CTA @ ${vp.name}`)
+        expect(
+          pageScroll,
+          `exam ${ex.slug} no page scroll @ ${vp.name}`
+        ).toBeLessThanOrEqual(2)
+        await assertInViewport(
+          page,
+          '[data-testid="primary-cta"]',
+          vp.height,
+          `exam ${ex.slug} CTA @ ${vp.name}`
+        )
 
         if (vp.name !== "360x640") {
-          await assertInViewport(page, '[data-testid="screen-question"]', vp.height, `exam ${ex.slug} question @ ${vp.name}`)
-          await assertInViewport(page, '[data-testid="screen-figure"]', vp.height, `exam ${ex.slug} figure @ ${vp.name}`)
-          await assertInViewport(page, '[data-testid="screen-choices"]', vp.height, `exam ${ex.slug} input @ ${vp.name}`)
+          await assertInViewport(
+            page,
+            '[data-testid="screen-question"]',
+            vp.height,
+            `exam ${ex.slug} question @ ${vp.name}`
+          )
+          await assertInViewport(
+            page,
+            '[data-testid="screen-figure"]',
+            vp.height,
+            `exam ${ex.slug} figure @ ${vp.name}`
+          )
+          await assertInViewport(
+            page,
+            '[data-testid="screen-choices"]',
+            vp.height,
+            `exam ${ex.slug} input @ ${vp.name}`
+          )
         }
 
         if (vp.name === "390x844" && ex.slug !== "parachute") {
-          await page.screenshot({ path: `${OUT_DIR}/exam-${ex.slug}-390x844.png`, fullPage: false })
+          await page.screenshot({
+            path: `${OUT_DIR}/exam-${ex.slug}-390x844.png`,
+            fullPage: false,
+          })
         }
       }
     })
@@ -158,20 +221,28 @@ test("Stage C.2/C.3: HintLadder writes progress and RecipeCard has zero internal
     () => document.documentElement.scrollHeight - window.innerHeight
   )
   expect(examScroll).toBeLessThanOrEqual(2)
-  await page.screenshot({ path: `${OUT_DIR}/exam-hint-ladder-390x844.png`, fullPage: false })
+  await page.screenshot({
+    path: `${OUT_DIR}/exam-hint-ladder-390x844.png`,
+    fullPage: false,
+  })
 
   // Submit answer via MathKeypad and confirm pattern attempt is persisted
   await page.getByTestId("keypad-display").click()
   await page.locator('[data-testid="math-keypad"] button[data-key="1"]').click()
   await page.locator('[data-testid="math-keypad"] button[data-key="0"]').click()
   await page.getByTestId("primary-cta").click()
-  const stored = await page.evaluate(() => window.localStorage.getItem("physic-bac-progress-v1"))
+  const stored = await page.evaluate(() =>
+    window.localStorage.getItem("physic-bac-progress-v1")
+  )
   expect(stored).not.toBeNull()
   expect(stored!).toContain("F4")
 
   // Desktop screenshot of hint ladder
   await page.setViewportSize({ width: 1366, height: 650 })
-  await page.screenshot({ path: `${OUT_DIR}/exam-hint-ladder-1366x650.png`, fullPage: false })
+  await page.screenshot({
+    path: `${OUT_DIR}/exam-hint-ladder-1366x650.png`,
+    fullPage: false,
+  })
 
   // Lesson 1 recap shows RecipeCard with zero internal codes (walk real flow)
   await page.setViewportSize({ width: 390, height: 844 })
@@ -189,5 +260,8 @@ test("Stage C.2/C.3: HintLadder writes progress and RecipeCard has zero internal
   await page.getByTestId("primary-cta").click() // -> recap
   await expect(page.getByTestId("recipe-card")).toBeVisible()
   await assertCleanText(page, "lesson 1 recap recipe card")
-  await page.screenshot({ path: `${OUT_DIR}/lesson-recap-recipe-390x844.png`, fullPage: false })
+  await page.screenshot({
+    path: `${OUT_DIR}/lesson-recap-recipe-390x844.png`,
+    fullPage: false,
+  })
 })

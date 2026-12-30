@@ -204,7 +204,9 @@ export function E11ExamRunner() {
         </div>
       ) : (
         <>
-          <h1 className="text-lg font-bold leading-snug text-[#0F172A]">{q.prompt}</h1>
+          <h1 className="text-lg leading-snug font-bold text-[#0F172A]">
+            {q.prompt}
+          </h1>
           <KeypadDisplayField
             symbolTex={q.symbolTex}
             value={typed}

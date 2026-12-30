@@ -25,7 +25,8 @@ export const F9: Pattern<E10Variant> = {
         id: "f9-read-g",
         kind: "read-graph",
         titleAr: "قراءة g من الترتيب عند المبدأ",
-        promptAr: "اقرأ قيمة شدة مجال الجاذبية g من تقاطع المستقيم مع محور التراتيب (v = 0).",
+        promptAr:
+          "اقرأ قيمة شدة مجال الجاذبية g من تقاطع المستقيم مع محور التراتيب (v = 0).",
         interaction: {
           type: "number",
           labelAr: "قيمة g",
@@ -47,7 +48,7 @@ export const F9: Pattern<E10Variant> = {
         diagnose: [
           {
             id: "swapped-intercept-and-slope",
-            compute: (p) => p.m * p.g / p.k,
+            compute: (p) => (p.m * p.g) / p.k,
             feedbackAr:
               "قرأت السرعة الحدية v_ℓ بدل g. تُقرأ g عند v = 0 على محور التراتيب.",
             show: "graph-intercept",
@@ -58,7 +59,8 @@ export const F9: Pattern<E10Variant> = {
         id: "f9-read-vlim",
         kind: "read-graph",
         titleAr: "قراءة السرعة الحدية v_ℓ",
-        promptAr: "اقرأ قيمة السرعة الحدية v_ℓ من تقاطع المستقيم مع محور الفواصل (a = 0).",
+        promptAr:
+          "اقرأ قيمة السرعة الحدية v_ℓ من تقاطع المستقيم مع محور الفواصل (a = 0).",
         interaction: {
           type: "number",
           labelAr: "قيمة v_ℓ",

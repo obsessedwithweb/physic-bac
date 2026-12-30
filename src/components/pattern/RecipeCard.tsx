@@ -34,9 +34,7 @@ export function RecipeCard({ titleAr, steps }: RecipeCardProps) {
       className="flex flex-col gap-2.5 rounded-2xl border border-indigo-100 bg-white p-3.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base font-bold text-[#0F172A]">
-          بطاقة الخطوات
-        </h2>
+        <h2 className="text-base font-bold text-[#0F172A]">بطاقة الخطوات</h2>
         <Button
           type="button"
           variant="outline"
@@ -46,7 +44,10 @@ export function RecipeCard({ titleAr, steps }: RecipeCardProps) {
         >
           {copied ? (
             <>
-              <CheckIcon className="size-4 text-emerald-700" aria-hidden="true" />
+              <CheckIcon
+                className="size-4 text-emerald-700"
+                aria-hidden="true"
+              />
               <span>تم النسخ</span>
             </>
           ) : (

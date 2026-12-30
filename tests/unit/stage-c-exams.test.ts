@@ -48,11 +48,19 @@ describe("Stage C verified vertical fall exams", () => {
 
   it("diagnoses buoyancy omission on a0 and k", () => {
     const e54 = generateE54(0)
-    const diagA0 = diagnoseValue(9.8, [E10_MISTAKE_RULES.forgotBuoyancyForA0()], e54.params)
+    const diagA0 = diagnoseValue(
+      9.8,
+      [E10_MISTAKE_RULES.forgotBuoyancyForA0()],
+      e54.params
+    )
     expect(diagA0?.id).toBe("forgot-buoyancy-a0")
 
     const wrongK = (e54.params.m * e54.params.g) / e54.derived.v_lim.value
-    const diagK = diagnoseValue(wrongK, [E10_MISTAKE_RULES.forgotBuoyancyForK()], e54.params)
+    const diagK = diagnoseValue(
+      wrongK,
+      [E10_MISTAKE_RULES.forgotBuoyancyForK()],
+      e54.params
+    )
     expect(diagK?.id).toBe("forgot-buoyancy-k")
   })
 })

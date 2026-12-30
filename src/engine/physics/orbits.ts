@@ -156,7 +156,13 @@ export const CircularOrbit = {
   },
 
   /** Exact state at time t (starting at (0, r) moving along +x, clockwise) */
-  stateAt(t: number, M: number, r: number, m = 1, G = GRAV_G): OrbitState & { F: number } {
+  stateAt(
+    t: number,
+    M: number,
+    r: number,
+    m = 1,
+    G = GRAV_G
+  ): OrbitState & { F: number } {
     const v = CircularOrbit.orbitalSpeed(M, r, G)
     const omega = v / r
     const theta = Math.PI / 2 - omega * t
@@ -244,11 +250,7 @@ export const EllipticOrbit = {
     // If v0 < vCirc, launch point is apoapsis (theta = π/2, periapsis at -π/2).
     const omega = launchAtPeriapsis ? Math.PI / 2 : -Math.PI / 2
     const outcome: OrbitOutcome =
-      rPeri < bodyRadiusM * 1.01
-        ? "impact"
-        : isCircle
-          ? "circle"
-          : "ellipse"
+      rPeri < bodyRadiusM * 1.01 ? "impact" : isCircle ? "circle" : "ellipse"
 
     return {
       mu,
@@ -277,7 +279,18 @@ export const EllipticOrbit = {
   stateAt(t: number, orbit: EllipticOrbitSpec): OrbitState {
     const { mu, a, e, periodS, omega, launchAtPeriapsis } = orbit
     if (!Number.isFinite(periodS) || a <= 0) {
-      return { t, x: 0, y: orbit.r0, vx: orbit.v0, vy: 0, ax: 0, ay: -mu / (orbit.r0 * orbit.r0), r: orbit.r0, v: orbit.v0, theta: Math.PI / 2 }
+      return {
+        t,
+        x: 0,
+        y: orbit.r0,
+        vx: orbit.v0,
+        vy: 0,
+        ax: 0,
+        ay: -mu / (orbit.r0 * orbit.r0),
+        r: orbit.r0,
+        v: orbit.v0,
+        theta: Math.PI / 2,
+      }
     }
 
     const n = (2 * Math.PI) / periodS
@@ -318,7 +331,12 @@ export const EllipticOrbit = {
    * Computes swept area between t1 and t2 via midpoint integration of ½ r² |dθ/dt| dt.
    * For any valid Kepler orbit, equal Δt yields identical area (Kepler's 2nd law).
    */
-  sweptArea(t1: number, t2: number, orbit: EllipticOrbitSpec, steps = 64): number {
+  sweptArea(
+    t1: number,
+    t2: number,
+    orbit: EllipticOrbitSpec,
+    steps = 64
+  ): number {
     const dt = (t2 - t1) / steps
     let area = 0
     for (let i = 0; i < steps; i++) {
@@ -362,7 +380,18 @@ export const EllipticOrbit = {
     for (let i = 0; i <= maxSteps; i++) {
       const r = Math.hypot(x, y)
       const { ax, ay } = accel(x, y)
-      points.push({ t, x, y, vx, vy, ax, ay, r, v: Math.hypot(vx, vy), theta: Math.atan2(y, x) })
+      points.push({
+        t,
+        x,
+        y,
+        vx,
+        vy,
+        ax,
+        ay,
+        r,
+        v: Math.hypot(vx, vy),
+        theta: Math.atan2(y, x),
+      })
       if (i > 0 && r <= bodyRadiusM) {
         impacted = true
         break
@@ -371,22 +400,40 @@ export const EllipticOrbit = {
 
       // RK4 steps
       const a1 = accel(x, y)
-      const k1x = vx, k1y = vy, k1vx = a1.ax, k1vy = a1.ay
+      const k1x = vx,
+        k1y = vy,
+        k1vx = a1.ax,
+        k1vy = a1.ay
 
-      const x2 = x + 0.5 * dt * k1x, y2 = y + 0.5 * dt * k1y
-      const vx2 = vx + 0.5 * dt * k1vx, vy2 = vy + 0.5 * dt * k1vy
+      const x2 = x + 0.5 * dt * k1x,
+        y2 = y + 0.5 * dt * k1y
+      const vx2 = vx + 0.5 * dt * k1vx,
+        vy2 = vy + 0.5 * dt * k1vy
       const a2 = accel(x2, y2)
-      const k2x = vx2, k2y = vy2, k2vx = a2.ax, k2vy = a2.ay
+      const k2x = vx2,
+        k2y = vy2,
+        k2vx = a2.ax,
+        k2vy = a2.ay
 
-      const x3 = x + 0.5 * dt * k2x, y3 = y + 0.5 * dt * k2y
-      const vx3 = vx + 0.5 * dt * k2vx, vy3 = vy + 0.5 * dt * k2vy
+      const x3 = x + 0.5 * dt * k2x,
+        y3 = y + 0.5 * dt * k2y
+      const vx3 = vx + 0.5 * dt * k2vx,
+        vy3 = vy + 0.5 * dt * k2vy
       const a3 = accel(x3, y3)
-      const k3x = vx3, k3y = vy3, k3vx = a3.ax, k3vy = a3.ay
+      const k3x = vx3,
+        k3y = vy3,
+        k3vx = a3.ax,
+        k3vy = a3.ay
 
-      const x4 = x + dt * k3x, y4 = y + dt * k3y
-      const vx4 = vx + dt * k3vx, vy4 = vy + dt * k3vy
+      const x4 = x + dt * k3x,
+        y4 = y + dt * k3y
+      const vx4 = vx + dt * k3vx,
+        vy4 = vy + dt * k3vy
       const a4 = accel(x4, y4)
-      const k4x = vx4, k4y = vy4, k4vx = a4.ax, k4vy = a4.ay
+      const k4x = vx4,
+        k4y = vy4,
+        k4vx = a4.ax,
+        k4vy = a4.ay
 
       x += (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x)
       y += (dt / 6) * (k1y + 2 * k2y + 2 * k3y + k4y)

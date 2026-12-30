@@ -1,5 +1,8 @@
 import type { ExamGraphScale } from "@/engine/measure/graph"
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 
 export type SceneRef =
   | "system-body"
@@ -76,14 +79,16 @@ export const E10_MISTAKE_RULES = {
   forgotBuoyancyForVl: (): MistakeRule => ({
     id: "forgot-buoyancy",
     compute: (params) => (params.m * params.g) / params.k,
-    feedbackAr: "أهملت دافعة أرخميدس Π رغم وجودها في المعطيات. راجع مخطط القوى.",
+    feedbackAr:
+      "أهملت دافعة أرخميدس Π رغم وجودها في المعطيات. راجع مخطط القوى.",
     show: "force-Pi",
   }),
 
   forgotBuoyancyForA0: (): MistakeRule => ({
     id: "forgot-buoyancy-a0",
     compute: (params) => params.g,
-    feedbackAr: "أهملت دافعة أرخميدس عند اللحظة صفر، لذلك كتبت g بدل a0 = g − Π/m.",
+    feedbackAr:
+      "أهملت دافعة أرخميدس عند اللحظة صفر، لذلك كتبت g بدل a0 = g − Π/m.",
     show: "force-Pi",
   }),
 
@@ -93,7 +98,8 @@ export const E10_MISTAKE_RULES = {
       const d = VerticalMotion.derive(params)
       return (params.m * params.g) / d.v_lim.value
     },
-    feedbackAr: "نسيت طرح دافعة أرخميدس Π عند حساب k في النظام الدائم: k = (mg − Π) / vℓ.",
+    feedbackAr:
+      "نسيت طرح دافعة أرخميدس Π عند حساب k في النظام الدائم: k = (mg − Π) / vℓ.",
     show: "force-Pi",
   }),
 

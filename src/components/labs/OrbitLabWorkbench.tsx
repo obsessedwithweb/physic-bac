@@ -16,13 +16,20 @@ interface OrbitLabWorkbenchProps {
   initialMissionId?: OrbitMissionId
 }
 
-export function OrbitLabWorkbench({ initialMissionId }: OrbitLabWorkbenchProps) {
+export function OrbitLabWorkbench({
+  initialMissionId,
+}: OrbitLabWorkbenchProps) {
   const startIdx = initialMissionId
-    ? Math.max(0, ORBIT_MISSIONS.findIndex((m) => m.id === initialMissionId))
+    ? Math.max(
+        0,
+        ORBIT_MISSIONS.findIndex((m) => m.id === initialMissionId)
+      )
     : 0
   const [missionIdx, setMissionIdx] = useState(startIdx)
   const [doneIds, setDoneIds] = useState<string[]>([])
-  const [snapshot, setSnapshot] = useState<OrbitLabSnapshot>(ORBIT_MISSIONS[startIdx].initial)
+  const [snapshot, setSnapshot] = useState<OrbitLabSnapshot>(
+    ORBIT_MISSIONS[startIdx].initial
+  )
   const [massGuessInput, setMassGuessInput] = useState("")
   const [checkMsg, setCheckMsg] = useState<string | null>(null)
 
@@ -40,15 +47,22 @@ export function OrbitLabWorkbench({ initialMissionId }: OrbitLabWorkbenchProps) 
   function handleVerify() {
     const candidate: OrbitLabSnapshot =
       mission.id === "weigh-unknown-planet"
-        ? { ...snapshot, planetMassGuessKg: parseNumber(massGuessInput) ?? undefined }
+        ? {
+            ...snapshot,
+            planetMassGuessKg: parseNumber(massGuessInput) ?? undefined,
+          }
         : snapshot
 
     if (mission.check(candidate)) {
-      setDoneIds((prev) => (prev.includes(mission.id) ? prev : [...prev, mission.id]))
+      setDoneIds((prev) =>
+        prev.includes(mission.id) ? prev : [...prev, mission.id]
+      )
       markMissionCompleted(mission.id)
       setCheckMsg(null)
     } else {
-      setCheckMsg("لم يتحقق هدف المهمة بعد. عدّل الارتفاع أو السرعة أو اضغط «إطلاق» ثم أعد التحقّق.")
+      setCheckMsg(
+        "لم يتحقق هدف المهمة بعد. عدّل الارتفاع أو السرعة أو اضغط «إطلاق» ثم أعد التحقّق."
+      )
     }
   }
 
@@ -101,11 +115,16 @@ export function OrbitLabWorkbench({ initialMissionId }: OrbitLabWorkbenchProps) 
           <section className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/95 px-3 py-2">
             <div className="flex min-w-0 flex-1 flex-col">
               <p className="text-base font-bold text-white">{mission.title}</p>
-              <p className="text-sm text-slate-300 sm:text-base">{mission.goal}</p>
+              <p className="text-sm text-slate-300 sm:text-base">
+                {mission.goal}
+              </p>
 
               {mission.id === "weigh-unknown-planet" && (
                 <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm">
-                  <label htmlFor="unknown-mass-input" className="text-slate-200 font-semibold">
+                  <label
+                    htmlFor="unknown-mass-input"
+                    className="font-semibold text-slate-200"
+                  >
                     كتلة الكوكب (kg):
                   </label>
                   <input
@@ -125,7 +144,10 @@ export function OrbitLabWorkbench({ initialMissionId }: OrbitLabWorkbenchProps) 
                   data-testid="mission-passed"
                   className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-emerald-300 sm:text-base"
                 >
-                  <CheckCircle2Icon className="size-4 shrink-0" aria-hidden="true" />
+                  <CheckCircle2Icon
+                    className="size-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{mission.whyQuestion}</span>
                 </p>
               )}
@@ -134,7 +156,10 @@ export function OrbitLabWorkbench({ initialMissionId }: OrbitLabWorkbenchProps) 
                   data-testid="mission-not-yet"
                   className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-300 sm:text-base"
                 >
-                  <AlertCircleIcon className="size-4 shrink-0" aria-hidden="true" />
+                  <AlertCircleIcon
+                    className="size-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{checkMsg}</span>
                 </p>
               )}

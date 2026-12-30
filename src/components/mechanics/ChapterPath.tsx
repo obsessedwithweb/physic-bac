@@ -1,4 +1,10 @@
-import { CheckIcon, FastForwardIcon, FlaskConicalIcon, Globe2Icon, PlayIcon } from "lucide-react"
+import {
+  CheckIcon,
+  FastForwardIcon,
+  FlaskConicalIcon,
+  Globe2Icon,
+  PlayIcon,
+} from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { Mascot } from "@/components/brand/Mascot"
@@ -37,7 +43,8 @@ export function ChapterPath() {
         : false
 
   const completedCount = nodes.filter(isNodeDone).length
-  const currentNode = nodes.find((n) => !n.comingSoon && !isNodeDone(n)) ?? nodes[0]
+  const currentNode =
+    nodes.find((n) => !n.comingSoon && !isNodeDone(n)) ?? nodes[0]
 
   useEffect(() => {
     if (window.innerWidth < 1024 && currentRef.current) {
@@ -51,9 +58,17 @@ export function ChapterPath() {
 
   const extraExams =
     topic === "fall"
-      ? EXTRA_VERTICAL_FALL_EXAMS.map((e) => ({ slug: e.slug, href: e.href, titleAr: e.titleAr }))
+      ? EXTRA_VERTICAL_FALL_EXAMS.map((e) => ({
+          slug: e.slug,
+          href: e.href,
+          titleAr: e.titleAr,
+        }))
       : topic === "plane"
-        ? PLANE_EXAMS.map((e) => ({ slug: e.slug, href: e.href, titleAr: e.titleAr }))
+        ? PLANE_EXAMS.map((e) => ({
+            slug: e.slug,
+            href: e.href,
+            titleAr: e.titleAr,
+          }))
         : []
 
   function renderCircleNode(node: MechanicsPathNode, compact = false) {
@@ -120,7 +135,7 @@ export function ChapterPath() {
           </a>
         )}
         <div className={compact ? "max-w-[168px]" : "max-w-52"}>
-          <p className="text-base font-bold leading-snug text-[#0F172A]">
+          <p className="text-base leading-snug font-bold text-[#0F172A]">
             {node.title}
           </p>
           <p className="text-base text-[#475569]">{node.meta}</p>
@@ -189,7 +204,10 @@ export function ChapterPath() {
               data-testid="open-plane-lab-link"
               className="inline-flex min-h-10 items-center gap-2 rounded-2xl border-2 border-amber-400 bg-amber-50 px-3.5 text-sm font-bold text-amber-950 transition-transform active:scale-[0.98] sm:text-base"
             >
-              <FlaskConicalIcon className="size-4 shrink-0" aria-hidden="true" />
+              <FlaskConicalIcon
+                className="size-4 shrink-0"
+                aria-hidden="true"
+              />
               <span>مختبر المستوي</span>
             </a>
             <a
@@ -197,7 +215,10 @@ export function ChapterPath() {
               data-testid="open-orbits-lab-link"
               className="inline-flex min-h-10 items-center gap-2 rounded-2xl border-2 border-sky-400 bg-[#0B1220] px-3.5 text-sm font-bold text-sky-100 transition-transform active:scale-[0.98] sm:text-base"
             >
-              <Globe2Icon className="size-4 shrink-0 text-sky-400" aria-hidden="true" />
+              <Globe2Icon
+                className="size-4 shrink-0 text-sky-400"
+                aria-hidden="true"
+              />
               <span>عالمي</span>
             </a>
           </div>
@@ -216,8 +237,14 @@ export function ChapterPath() {
                     : "حركة الكواكب والأقمار"}
               </h1>
               <p className="text-base text-[#475569]">
-                {nodes.filter((n) => n.kind === "lesson" && !n.comingSoon).length} دروس تفاعلية ·{" "}
-                {nodes.filter((n) => n.kind === "exam" && !n.comingSoon).length + extraExams.length} تمارين تطبيقية
+                {
+                  nodes.filter((n) => n.kind === "lesson" && !n.comingSoon)
+                    .length
+                }{" "}
+                دروس تفاعلية ·{" "}
+                {nodes.filter((n) => n.kind === "exam" && !n.comingSoon)
+                  .length + extraExams.length}{" "}
+                تمارين تطبيقية
               </p>
             </div>
           </div>
@@ -245,7 +272,7 @@ export function ChapterPath() {
             <a
               href={currentNode.href}
               data-testid="path-continue-cta"
-              className="inline-flex min-h-11 items-center justify-center rounded-2xl border-b-4 border-[#312E81] bg-[#4338CA] px-5 text-base font-bold text-white transition-transform duration-100 active:translate-y-[2px] active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]"
+              className="inline-flex min-h-11 items-center justify-center rounded-2xl border-b-4 border-[#312E81] bg-[#4338CA] px-5 text-base font-bold text-white transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA] active:translate-y-[2px] active:border-b-2"
             >
               متابعة
             </a>
@@ -295,7 +322,10 @@ export function ChapterPath() {
             aria-labelledby="extra-exercises-heading"
             className="flex flex-col gap-3 rounded-2xl border border-indigo-100 bg-white p-4"
           >
-            <h2 id="extra-exercises-heading" className="text-lg font-bold text-[#0F172A]">
+            <h2
+              id="extra-exercises-heading"
+              className="text-lg font-bold text-[#0F172A]"
+            >
               تمارين تطبيقية إضافية
             </h2>
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -314,9 +344,15 @@ export function ChapterPath() {
                   >
                     <span className="leading-snug">{ex.titleAr}</span>
                     {done ? (
-                      <CheckIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+                      <CheckIcon
+                        className="size-5 shrink-0 text-emerald-700"
+                        aria-hidden="true"
+                      />
                     ) : (
-                      <PlayIcon className="size-4 shrink-0 text-[#4338CA]" aria-hidden="true" />
+                      <PlayIcon
+                        className="size-4 shrink-0 text-[#4338CA]"
+                        aria-hidden="true"
+                      />
                     )}
                   </a>
                 )

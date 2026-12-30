@@ -144,7 +144,9 @@ function safeDecodeLessons(raw: string): LessonProgressState {
         screenBySlug: p.screenBySlug ?? {},
         completed: p.completed ?? [],
         completedExams: Array.isArray(p.completedExams) ? p.completedExams : [],
-        completedMissions: Array.isArray(p.completedMissions) ? p.completedMissions : [],
+        completedMissions: Array.isArray(p.completedMissions)
+          ? p.completedMissions
+          : [],
         completedTeach: Array.isArray(p.completedTeach) ? p.completedTeach : [],
       }
     }

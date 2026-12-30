@@ -19,7 +19,9 @@ const PLANE_LESSONS = [
 test.describe("Plane Lessons Screenshot Audit (360×800)", () => {
   test.setTimeout(180_000)
 
-  test("screenshots every screen of all 8 plane lessons and the plane lab", async ({ page }) => {
+  test("screenshots every screen of all 8 plane lessons and the plane lab", async ({
+    page,
+  }) => {
     mkdirSync(OUT_DIR, { recursive: true })
     await page.setViewportSize({ width: 360, height: 800 })
 
@@ -27,7 +29,10 @@ test.describe("Plane Lessons Screenshot Audit (360×800)", () => {
     await page.goto("/mechanics/labs/plane/")
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(200)
-    await page.screenshot({ path: resolve(OUT_DIR, "plane-lab-360.png"), fullPage: false })
+    await page.screenshot({
+      path: resolve(OUT_DIR, "plane-lab-360.png"),
+      fullPage: false,
+    })
 
     for (const slug of PLANE_LESSONS) {
       await page.goto(`/mechanics/lessons/${slug}/`)
@@ -42,7 +47,10 @@ test.describe("Plane Lessons Screenshot Audit (360×800)", () => {
             if (parsed?.lessons?.screenBySlug) {
               delete parsed.lessons.screenBySlug[s]
             }
-            localStorage.setItem("physic-bac:progress:v1", JSON.stringify(parsed))
+            localStorage.setItem(
+              "physic-bac:progress:v1",
+              JSON.stringify(parsed)
+            )
           }
         } catch {
           // ignore
@@ -54,8 +62,12 @@ test.describe("Plane Lessons Screenshot Audit (360×800)", () => {
       for (let s = 1; s <= 7; s++) {
         await page.waitForTimeout(150)
         const text = await page.locator("body").innerText()
-        expect(text, `${slug} screen ${s} forbidden code`).not.toMatch(FORBIDDEN_CODE_PATTERN)
-        expect(text, `${slug} screen ${s} forbidden word`).not.toContain("المرحلة")
+        expect(text, `${slug} screen ${s} forbidden code`).not.toMatch(
+          FORBIDDEN_CODE_PATTERN
+        )
+        expect(text, `${slug} screen ${s} forbidden word`).not.toContain(
+          "المرحلة"
+        )
 
         await page.screenshot({
           path: resolve(OUT_DIR, `${slug}-s${s}.png`),
@@ -71,7 +83,9 @@ test.describe("Plane Lessons Screenshot Audit (360×800)", () => {
           const badge = await page.locator("header").innerText()
           if (badge.includes(targetBadge)) break
 
-          const radios = page.locator('[data-testid="screen-choices"] button[role="radio"]')
+          const radios = page.locator(
+            '[data-testid="screen-choices"] button[role="radio"]'
+          )
           const radioCount = await radios.count()
           if (radioCount > 0 && (await cta.isDisabled())) {
             await radios.nth(guard % radioCount).click()

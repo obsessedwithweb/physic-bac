@@ -1,4 +1,9 @@
-import { CheckCircle2Icon, RotateCcwIcon, SparklesIcon, UserRoundIcon } from "lucide-react"
+import {
+  CheckCircle2Icon,
+  RotateCcwIcon,
+  SparklesIcon,
+  UserRoundIcon,
+} from "lucide-react"
 import { useState } from "react"
 
 import type { OrbitTeachSpec } from "@/engine/teach/orbits"
@@ -29,10 +34,14 @@ export function TeachBackCard({
   const [spotId, setSpotId] = useState<string | null>(null)
   const [spotChecked, setSpotChecked] = useState(false)
   const [pickedTileIds, setPickedTileIds] = useState<string[]>([])
-  const [tilesStatus, setTilesStatus] = useState<"idle" | "wrong" | "done">("idle")
+  const [tilesStatus, setTilesStatus] = useState<"idle" | "wrong" | "done">(
+    "idle"
+  )
 
   const spotChoice = spec.spotChoices.find((c) => c.id === spotId) ?? null
-  const remainingTiles = spec.sentenceTiles.filter((t) => !pickedTileIds.includes(t.id))
+  const remainingTiles = spec.sentenceTiles.filter(
+    (t) => !pickedTileIds.includes(t.id)
+  )
 
   function goStep(next: 1 | 2 | 3) {
     setStep(next)
@@ -49,7 +58,9 @@ export function TeachBackCard({
 
   function handleCheckTiles() {
     if (pickedTileIds.length !== spec.correctOrder.length) return
-    const exact = spec.correctOrder.every((id, idx) => pickedTileIds[idx] === id)
+    const exact = spec.correctOrder.every(
+      (id, idx) => pickedTileIds[idx] === id
+    )
     if (exact) {
       setTilesStatus("done")
       markTeachCompleted(spec.id)
@@ -65,13 +76,17 @@ export function TeachBackCard({
       className="flex flex-col gap-2.5 rounded-2xl border border-indigo-200 bg-white p-3.5 text-base"
     >
       {/* Classmate claim header */}
-      <div className="flex items-start gap-2.5 rounded-xl bg-teal-50 px-3 py-2.5 border border-teal-200">
+      <div className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2.5">
         <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-teal-600 text-white">
           <UserRoundIcon className="size-4" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-teal-900">يقول زميلك {spec.classmateName}:</p>
-          <p className="font-bold leading-snug text-[#0F172A]">«{spec.claimAr}»</p>
+          <p className="text-sm font-bold text-teal-900">
+            يقول زميلك {spec.classmateName}:
+          </p>
+          <p className="leading-snug font-bold text-[#0F172A]">
+            «{spec.claimAr}»
+          </p>
         </div>
       </div>
 
@@ -106,7 +121,11 @@ export function TeachBackCard({
       {step === 1 && (
         <div className="flex flex-col gap-2">
           <p className="font-bold text-[#0F172A]">{spec.spotPromptAr}</p>
-          <div className="flex flex-col gap-1.5" role="radiogroup" aria-label={spec.spotPromptAr}>
+          <div
+            className="flex flex-col gap-1.5"
+            role="radiogroup"
+            aria-label={spec.spotPromptAr}
+          >
             {spec.spotChoices.map((ch) => {
               const active = spotId === ch.id
               const bad = spotChecked && active && !ch.correct
@@ -161,7 +180,7 @@ export function TeachBackCard({
           <div
             data-testid="teach-proof-status"
             className={cn(
-              "rounded-xl border px-3 py-2.5 text-base font-semibold leading-snug",
+              "rounded-xl border px-3 py-2.5 text-base leading-snug font-semibold",
               proofPassed
                 ? "border-emerald-300 bg-emerald-50 text-emerald-950"
                 : "border-amber-300 bg-amber-50 text-amber-950"
@@ -180,7 +199,9 @@ export function TeachBackCard({
                 : "cursor-not-allowed border-slate-300 bg-slate-300 text-slate-600"
             )}
           >
-            {proofPassed ? "ممتاز! انتقل لبناء التفسير" : "نفّذ الإثبات في المشهد أعلاه"}
+            {proofPassed
+              ? "ممتاز! انتقل لبناء التفسير"
+              : "نفّذ الإثبات في المشهد أعلاه"}
           </button>
         </div>
       )}
@@ -193,7 +214,9 @@ export function TeachBackCard({
           {/* Assembled sentence */}
           <div className="flex min-h-14 flex-wrap items-center gap-1.5 rounded-xl border-2 border-dashed border-indigo-200 bg-indigo-50/50 p-2">
             {pickedTileIds.length === 0 ? (
-              <span className="text-sm text-[#64748B]">اضغط على العبارات بالترتيب الصحيح...</span>
+              <span className="text-sm text-[#64748B]">
+                اضغط على العبارات بالترتيب الصحيح...
+              </span>
             ) : (
               pickedTileIds.map((id, idx) => {
                 const tile = spec.sentenceTiles.find((t) => t.id === id)
@@ -244,7 +267,7 @@ export function TeachBackCard({
                   setPickedTileIds([])
                   setTilesStatus("idle")
                 }}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-amber-900 border border-amber-300"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-amber-900"
               >
                 <RotateCcwIcon className="size-3.5" aria-hidden="true" />
                 إعادة
@@ -257,7 +280,10 @@ export function TeachBackCard({
               data-testid="teach-completed-banner"
               className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2.5 text-base font-bold text-emerald-950"
             >
-              <SparklesIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+              <SparklesIcon
+                className="size-5 shrink-0 text-emerald-700"
+                aria-hidden="true"
+              />
               <span>{spec.finalFeedbackAr}</span>
             </div>
           ) : (
@@ -266,7 +292,7 @@ export function TeachBackCard({
               disabled={pickedTileIds.length !== spec.correctOrder.length}
               onClick={handleCheckTiles}
               className={cn(
-                "min-h-11 rounded-xl border-b-4 px-4 text-base font-bold text-white inline-flex items-center justify-center gap-2",
+                "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-b-4 px-4 text-base font-bold text-white",
                 pickedTileIds.length === spec.correctOrder.length
                   ? "border-[#312E81] bg-[#4338CA]"
                   : "cursor-not-allowed border-slate-300 bg-slate-300 text-slate-600"

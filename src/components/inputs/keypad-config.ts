@@ -70,7 +70,9 @@ export function applyKeypadKey(current: string, key: KeypadKey): string {
   if (key === ",") {
     // Allow decimal comma only in the mantissa (before ×10^)
     if (current.includes("×10^") || current.includes(",")) return current
-    return current.length === 0 || current === "-" ? `${current}0,` : `${current},`
+    return current.length === 0 || current === "-"
+      ? `${current}0,`
+      : `${current},`
   }
   if (key === "-") {
     const expIdx = current.indexOf("×10^")

@@ -1,5 +1,8 @@
 import type { ExamGraphScale } from "@/engine/measure/graph"
-import { VerticalMotion, type VerticalMotionParams } from "@/engine/physics/vertical-motion"
+import {
+  VerticalMotion,
+  type VerticalMotionParams,
+} from "@/engine/physics/vertical-motion"
 import type { Quantity } from "@/engine/units"
 
 /**
@@ -37,14 +40,17 @@ function mulberry32(seed: number): () => number {
   }
 }
 
-function buildVTGraphScale(params: VerticalMotionParams): { graph: ExamGraphScale; tMax: number } {
+function buildVTGraphScale(params: VerticalMotionParams): {
+  graph: ExamGraphScale
+  tMax: number
+} {
   const d = VerticalMotion.derive(params)
   const vLim = d.v_lim.value
   const tau = d.tau.value
   const tMax = Number((tau * 6.5).toFixed(2))
   const yMajorStep = vLim <= 1.6 ? 0.2 : vLim <= 4 ? 0.5 : 1
   const yMax = Math.ceil((vLim * 1.18) / yMajorStep) * yMajorStep
-  const xMajorStep = Number((tau).toFixed(2))
+  const xMajorStep = Number(tau.toFixed(2))
   return {
     tMax,
     graph: {
@@ -60,12 +66,17 @@ function buildVTGraphScale(params: VerticalMotionParams): { graph: ExamGraphScal
   }
 }
 
-const VALID_E13_VARIANTS: Array<{ m: number; k: number; g: number; pi: number }> = [
+const VALID_E13_VARIANTS: Array<{
+  m: number
+  k: number
+  g: number
+  pi: number
+}> = [
   { m: 0.019, k: 0.1459649, g: 9.8, pi: 0.0198 },
   { m: 0.025, k: 0.16, g: 9.8, pi: 0.025 },
-  { m: 0.020, k: 0.125, g: 10, pi: 0.020 },
-  { m: 0.030, k: 0.18, g: 9.8, pi: 0.024 },
-  { m: 0.015, k: 0.10, g: 10, pi: 0.015 },
+  { m: 0.02, k: 0.125, g: 10, pi: 0.02 },
+  { m: 0.03, k: 0.18, g: 9.8, pi: 0.024 },
+  { m: 0.015, k: 0.1, g: 10, pi: 0.015 },
 ]
 
 export function generateE13(seed: number): VerticalFallVariant {
@@ -81,7 +92,8 @@ export function generateE13(seed: number): VerticalFallVariant {
     }
   }
   const rand = mulberry32(s)
-  const chosen = VALID_E13_VARIANTS[Math.floor(rand() * VALID_E13_VARIANTS.length)]
+  const chosen =
+    VALID_E13_VARIANTS[Math.floor(rand() * VALID_E13_VARIANTS.length)]
   const params: VerticalMotionParams = {
     drag: "linear",
     buoyancy: "on",
@@ -93,5 +105,11 @@ export function generateE13(seed: number): VerticalFallVariant {
     volume: chosen.pi / (1.2 * chosen.g),
   }
   const { graph, tMax } = buildVTGraphScale(params)
-  return { seed: s, params, derived: VerticalMotion.derive(params), graph, tMax }
+  return {
+    seed: s,
+    params,
+    derived: VerticalMotion.derive(params),
+    graph,
+    tMax,
+  }
 }

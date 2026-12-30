@@ -1,4 +1,9 @@
-import { CheckCircle2Icon, SlidersHorizontalIcon, SparklesIcon, TargetIcon } from "lucide-react"
+import {
+  CheckCircle2Icon,
+  SlidersHorizontalIcon,
+  SparklesIcon,
+  TargetIcon,
+} from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
 
 import { Mascot } from "@/components/brand/Mascot"
@@ -34,10 +39,7 @@ import {
   getOrbitMission,
   type OrbitLabSnapshot,
 } from "@/engine/missions/orbits"
-import {
-  getPlaneMission,
-  type PlaneLabSnapshot,
-} from "@/engine/missions/plane"
+import { getPlaneMission, type PlaneLabSnapshot } from "@/engine/missions/plane"
 import { Plane } from "@/engine/physics/plane"
 import { VerticalMotion } from "@/engine/physics/vertical-motion"
 import { getOrbitTeach } from "@/engine/teach/orbits"
@@ -111,7 +113,10 @@ const DEFAULT_EXPLORE: ExploreState = {
   equatorialPlane: true,
 }
 
-function checkExploreGoal(goal: ExploreGoal | undefined, st: ExploreState): boolean {
+function checkExploreGoal(
+  goal: ExploreGoal | undefined,
+  st: ExploreState
+): boolean {
   if (!goal) return true
   const val = st[goal.key]
   if (typeof goal.target === "boolean") return val === goal.target
@@ -121,7 +126,10 @@ function checkExploreGoal(goal: ExploreGoal | undefined, st: ExploreState): bool
   return val >= goal.target - 1e-6
 }
 
-function applyExploreInitials(base: ExploreState, sc: LessonScreen): ExploreState {
+function applyExploreInitials(
+  base: ExploreState,
+  sc: LessonScreen
+): ExploreState {
   if (!sc.exploreControls || sc.exploreControls.length === 0) return base
   const next = { ...base }
   for (const c of sc.exploreControls) {
@@ -156,12 +164,22 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
     [e10.params, explore.m, explore.k]
   )
   const planeAccel = useMemo(
-    () => Plane.forces({ angleDeg: explore.angleDeg, massKg: 2, g: 10, frictionN: explore.frictionN }).a,
+    () =>
+      Plane.forces({
+        angleDeg: explore.angleDeg,
+        massKg: 2,
+        g: 10,
+        frictionN: explore.frictionN,
+      }).a,
     [explore.angleDeg, explore.frictionN]
   )
 
-  const missionSpec = screen.missionId ? getPlaneMission(screen.missionId) : null
-  const orbitMissionSpec = screen.orbitMissionId ? getOrbitMission(screen.orbitMissionId) : null
+  const missionSpec = screen.missionId
+    ? getPlaneMission(screen.missionId)
+    : null
+  const orbitMissionSpec = screen.orbitMissionId
+    ? getOrbitMission(screen.orbitMissionId)
+    : null
   const teachSpec = screen.teachId ? getOrbitTeach(screen.teachId) : null
 
   const handleMissionSnapshot = useCallback(
@@ -193,7 +211,8 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
     }
   }, [index, lesson.slug, screen.type])
 
-  const selectedChoice = screen.choices?.find((c) => c.id === selectedId) ?? null
+  const selectedChoice =
+    screen.choices?.find((c) => c.id === selectedId) ?? null
   const needsAnswer =
     (screen.type === "predict" || screen.type === "check") &&
     Boolean(screen.choices?.length)
@@ -208,7 +227,10 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         return (
           <ParachutistSvg
             pLen={48}
-            fLen={Math.min(48, Math.max(18, Math.round((explore.k / 120) * 44)))}
+            fLen={Math.min(
+              48,
+              Math.max(18, Math.round((explore.k / 120) * 44))
+            )}
             showF={!explore.vacuum}
           />
         )
@@ -217,7 +239,12 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       case "av-plot":
         return <AVPlotSvg k={explore.k} />
       case "buoyancy-sphere":
-        return <BuoyancySphereSvg submersion={explore.submersion} showBuoyancy={explore.buoyancy} />
+        return (
+          <BuoyancySphereSvg
+            submersion={explore.submersion}
+            showBuoyancy={explore.buoyancy}
+          />
+        )
       case "mass-k-vt":
         return <MassAndKExploreSvg m={explore.m} k={explore.k} />
       case "graph-workshop":
@@ -236,7 +263,10 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
             <div className="col-span-5 flex h-full max-h-full min-h-0 items-center justify-center">
               <ParachutistSvg
                 pLen={46}
-                fLen={Math.min(46, Math.max(14, Math.round((explore.k / 120) * 46)))}
+                fLen={Math.min(
+                  46,
+                  Math.max(14, Math.round((explore.k / 120) * 46))
+                )}
                 showF={true}
               />
             </div>
@@ -260,15 +290,27 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       case "angled-pull":
         return <AngledPullSvg pullAngleDeg={explore.pullAngleDeg} />
       case "cart-pendulum":
-        return <CartPendulumSvg cartAccel={explore.cartAccel} busView={explore.busView} />
+        return (
+          <CartPendulumSvg
+            cartAccel={explore.cartAccel}
+            busView={explore.busView}
+          />
+        )
       case "two-skaters":
         return <TwoSkatersSvg pushed={explore.pushSkaters} massA={explore.m} />
       case "energy-bars":
-        return <EnergyBarsSvg posFrac={explore.posFrac} systemEarth={explore.systemEarth} />
+        return (
+          <EnergyBarsSvg
+            posFrac={explore.posFrac}
+            systemEarth={explore.systemEarth}
+          />
+        )
       case "plane-vt":
         return <PlaneVTSvg accel={Math.max(0, planeAccel)} v0={0} />
       case "chrono-dots":
-        return <ChronoDotsSvg mode={explore.frictionN >= 8 ? "uniform" : "accel"} />
+        return (
+          <ChronoDotsSvg mode={explore.frictionN >= 8 ? "uniform" : "accel"} />
+        )
       case "plane-lab-mission":
         return (
           <div className="h-full min-h-[260px] w-full flex-1">
@@ -292,7 +334,9 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       case "orbit-ellipse-areas":
         return (
           <OrbitCannonPreviewSvg
-            highlightSpeedKms={sc.type === "explore" ? explore.launchSpeedKms : undefined}
+            highlightSpeedKms={
+              sc.type === "explore" ? explore.launchSpeedKms : undefined
+            }
           />
         )
       case "orbit-lab-mission":
@@ -374,7 +418,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
           disabled={ctaDisabled}
           onClick={handlePrimary}
           className={cn(
-            "min-h-12 w-full rounded-2xl border-b-4 px-5 text-base font-bold text-white transition-transform duration-100 active:translate-y-[2px] active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]",
+            "min-h-12 w-full rounded-2xl border-b-4 px-5 text-base font-bold text-white transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA] active:translate-y-[2px] active:border-b-2",
             ctaDisabled
               ? "cursor-not-allowed border-slate-300 bg-slate-300 text-slate-600"
               : "border-[#312E81] bg-[#4338CA]"
@@ -392,10 +436,12 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
           size={44}
         />
         <div className="min-w-0 flex-1 rounded-2xl border border-indigo-100 bg-white px-4 py-2.5">
-          <p className="text-base font-semibold text-[#4338CA]">{screen.eyebrow}</p>
+          <p className="text-base font-semibold text-[#4338CA]">
+            {screen.eyebrow}
+          </p>
           <h1
             data-testid="screen-question"
-            className="text-lg font-bold leading-snug text-[#0F172A] sm:text-xl"
+            className="text-lg leading-snug font-bold text-[#0F172A] sm:text-xl"
           >
             {screen.title}
           </h1>
@@ -403,7 +449,9 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       </div>
 
       {screen.body && !missionSpec && !orbitMissionSpec && !teachSpec && (
-        <p className="text-base leading-relaxed text-[#334155]">{screen.body}</p>
+        <p className="text-base leading-relaxed text-[#334155]">
+          {screen.body}
+        </p>
       )}
 
       {screen.formula && !missionSpec && !orbitMissionSpec && !teachSpec && (
@@ -444,12 +492,18 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         >
           {missionPassed ? (
             <>
-              <CheckCircle2Icon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+              <CheckCircle2Icon
+                className="size-5 shrink-0 text-emerald-700"
+                aria-hidden="true"
+              />
               <span>{missionSpec.whyQuestion}</span>
             </>
           ) : (
             <>
-              <TargetIcon className="size-5 shrink-0 text-amber-700" aria-hidden="true" />
+              <TargetIcon
+                className="size-5 shrink-0 text-amber-700"
+                aria-hidden="true"
+              />
               <span>مهمة المختبر: {missionSpec.goal}</span>
             </>
           )}
@@ -469,12 +523,18 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         >
           {missionPassed ? (
             <>
-              <CheckCircle2Icon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+              <CheckCircle2Icon
+                className="size-5 shrink-0 text-emerald-700"
+                aria-hidden="true"
+              />
               <span>{orbitMissionSpec.whyQuestion}</span>
             </>
           ) : (
             <>
-              <TargetIcon className="size-5 shrink-0 text-amber-700" aria-hidden="true" />
+              <TargetIcon
+                className="size-5 shrink-0 text-amber-700"
+                aria-hidden="true"
+              />
               <span>مهمة المختبر: {orbitMissionSpec.goal}</span>
             </>
           )}
@@ -493,7 +553,10 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
       {screen.type === "recap" && !missionSpec && !orbitMissionSpec && (
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-base font-bold text-emerald-900">
-            <SparklesIcon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+            <SparklesIcon
+              className="size-5 shrink-0 text-emerald-700"
+              aria-hidden="true"
+            />
             <span>أكملت هذا الدرس بنجاح</span>
           </div>
           {screen.recipeSteps && screen.recipeSteps.length > 0 && (
@@ -514,129 +577,152 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
           )}
         >
           {goalMet ? (
-            <CheckCircle2Icon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+            <CheckCircle2Icon
+              className="size-5 shrink-0 text-emerald-700"
+              aria-hidden="true"
+            />
           ) : (
-            <TargetIcon className="size-5 shrink-0 text-[#4338CA]" aria-hidden="true" />
+            <TargetIcon
+              className="size-5 shrink-0 text-[#4338CA]"
+              aria-hidden="true"
+            />
           )}
-          <span>{goalMet ? screen.exploreGoal.doneLabel : screen.exploreGoal.label}</span>
+          <span>
+            {goalMet ? screen.exploreGoal.doneLabel : screen.exploreGoal.label}
+          </span>
         </div>
       )}
 
       {/* Multi-control explore */}
-      {screen.type === "explore" && screen.exploreControls && screen.exploreControls.length > 0 && (
-        <div
-          data-testid="screen-choices"
-          className="flex flex-col gap-2.5 rounded-2xl border border-indigo-100 bg-white p-3.5"
-        >
-          {screen.exploreControls.map((ctrl) =>
-            ctrl.kind === "slider" ? (
-              <div key={ctrl.key} className="flex flex-col gap-1">
-                <div className="flex items-center justify-between gap-2 text-base">
-                  <label
-                    htmlFor={`explore-${ctrl.key}`}
-                    className="inline-flex items-center gap-2 font-bold text-[#0F172A]"
-                  >
-                    <SlidersHorizontalIcon className="size-4" aria-hidden="true" />
-                    <span>{ctrl.label}</span>
-                    {ctrl.symbol && <Formula tex={ctrl.symbol} />}
-                  </label>
-                  <span dir="ltr" className="font-bold text-[#4338CA] tabular-nums">
-                    {ctrl.key === "submersion" || ctrl.key === "posFrac"
-                      ? `${Math.round(explore[ctrl.key] * 100)}%`
-                      : `${formatNumber(explore[ctrl.key])} ${ctrl.unit}`}
-                  </span>
-                </div>
-                <input
-                  id={`explore-${ctrl.key}`}
-                  type="range"
-                  min={ctrl.min}
-                  max={ctrl.max}
-                  step={ctrl.step}
-                  value={explore[ctrl.key]}
-                  onChange={(e) => {
-                    const val = Number(e.target.value)
-                    setExplore((prev) => ({ ...prev, [ctrl.key]: val }))
-                  }}
-                  className="h-9 w-full accent-[#4338CA]"
-                />
-              </div>
-            ) : null
-          )}
-          {screen.exploreControls.some((c) => c.kind === "toggle") && (
-            <div className="flex flex-wrap gap-2">
-              {screen.exploreControls
-                .filter((c) => c.kind === "toggle")
-                .map((ctrl) => {
-                  const active = explore[ctrl.key]
-                  return (
-                    <button
-                      key={ctrl.key}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() =>
-                        setExplore((prev) => ({ ...prev, [ctrl.key]: !prev[ctrl.key] }))
-                      }
-                      className={cn(
-                        "min-h-11 flex-1 rounded-xl border-2 px-3 text-base font-bold transition-transform duration-100 active:scale-[0.98]",
-                        active
-                          ? "border-[#4338CA] bg-indigo-50 text-[#312E81]"
-                          : "border-slate-200 bg-white text-[#475569]"
-                      )}
+      {screen.type === "explore" &&
+        screen.exploreControls &&
+        screen.exploreControls.length > 0 && (
+          <div
+            data-testid="screen-choices"
+            className="flex flex-col gap-2.5 rounded-2xl border border-indigo-100 bg-white p-3.5"
+          >
+            {screen.exploreControls.map((ctrl) =>
+              ctrl.kind === "slider" ? (
+                <div key={ctrl.key} className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2 text-base">
+                    <label
+                      htmlFor={`explore-${ctrl.key}`}
+                      className="inline-flex items-center gap-2 font-bold text-[#0F172A]"
                     >
-                      {active ? ctrl.labelOn : ctrl.labelOff}
-                    </button>
-                  )
-                })}
+                      <SlidersHorizontalIcon
+                        className="size-4"
+                        aria-hidden="true"
+                      />
+                      <span>{ctrl.label}</span>
+                      {ctrl.symbol && <Formula tex={ctrl.symbol} />}
+                    </label>
+                    <span
+                      dir="ltr"
+                      className="font-bold text-[#4338CA] tabular-nums"
+                    >
+                      {ctrl.key === "submersion" || ctrl.key === "posFrac"
+                        ? `${Math.round(explore[ctrl.key] * 100)}%`
+                        : `${formatNumber(explore[ctrl.key])} ${ctrl.unit}`}
+                    </span>
+                  </div>
+                  <input
+                    id={`explore-${ctrl.key}`}
+                    type="range"
+                    min={ctrl.min}
+                    max={ctrl.max}
+                    step={ctrl.step}
+                    value={explore[ctrl.key]}
+                    onChange={(e) => {
+                      const val = Number(e.target.value)
+                      setExplore((prev) => ({ ...prev, [ctrl.key]: val }))
+                    }}
+                    className="h-9 w-full accent-[#4338CA]"
+                  />
+                </div>
+              ) : null
+            )}
+            {screen.exploreControls.some((c) => c.kind === "toggle") && (
+              <div className="flex flex-wrap gap-2">
+                {screen.exploreControls
+                  .filter((c) => c.kind === "toggle")
+                  .map((ctrl) => {
+                    const active = explore[ctrl.key]
+                    return (
+                      <button
+                        key={ctrl.key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setExplore((prev) => ({
+                            ...prev,
+                            [ctrl.key]: !prev[ctrl.key],
+                          }))
+                        }
+                        className={cn(
+                          "min-h-11 flex-1 rounded-xl border-2 px-3 text-base font-bold transition-transform duration-100 active:scale-[0.98]",
+                          active
+                            ? "border-[#4338CA] bg-indigo-50 text-[#312E81]"
+                            : "border-slate-200 bg-white text-[#475569]"
+                        )}
+                      >
+                        {active ? ctrl.labelOn : ctrl.labelOff}
+                      </button>
+                    )
+                  })}
+              </div>
+            )}
+            {screen.figure === "mass-k-vt" && (
+              <p className="rounded-lg bg-slate-100 px-3 py-2 text-base leading-relaxed text-[#0F172A]">
+                السرعة الحدية:{" "}
+                <Formula
+                  tex={`v_{\\ell} = ${formatNumber(exploreDerived.v_lim.value)}\\,\\mathrm{m/s}`}
+                />
+              </p>
+            )}
+          </div>
+        )}
+
+      {/* Legacy single explore slider (vertical-fall Lessons 1 & 3) */}
+      {screen.type === "explore" &&
+        !screen.exploreControls?.length &&
+        screen.exploreParam && (
+          <div
+            data-testid="screen-choices"
+            className="flex flex-col gap-2 rounded-2xl border border-indigo-100 bg-white p-3.5"
+          >
+            <div className="flex items-center justify-between gap-2 text-base">
+              <label
+                htmlFor="lesson-explore-slider"
+                className="inline-flex items-center gap-2 font-bold text-[#0F172A]"
+              >
+                <SlidersHorizontalIcon className="size-4" aria-hidden="true" />
+                <span>{screen.exploreParam.label}</span>
+                <Formula tex={screen.exploreParam.symbol} />
+              </label>
+              <span dir="ltr" className="font-bold text-[#4338CA] tabular-nums">
+                {formatNumber(explore.k)} {screen.exploreParam.unit}
+              </span>
             </div>
-          )}
-          {screen.figure === "mass-k-vt" && (
+            <input
+              id="lesson-explore-slider"
+              type="range"
+              min={screen.exploreParam.min}
+              max={screen.exploreParam.max}
+              step={screen.exploreParam.step}
+              value={explore.k}
+              onChange={(e) =>
+                setExplore((prev) => ({ ...prev, k: Number(e.target.value) }))
+              }
+              className="h-10 w-full accent-[#4338CA]"
+            />
             <p className="rounded-lg bg-slate-100 px-3 py-2 text-base leading-relaxed text-[#0F172A]">
               السرعة الحدية:{" "}
               <Formula
                 tex={`v_{\\ell} = ${formatNumber(exploreDerived.v_lim.value)}\\,\\mathrm{m/s}`}
               />
             </p>
-          )}
-        </div>
-      )}
-
-      {/* Legacy single explore slider (vertical-fall Lessons 1 & 3) */}
-      {screen.type === "explore" && !screen.exploreControls?.length && screen.exploreParam && (
-        <div
-          data-testid="screen-choices"
-          className="flex flex-col gap-2 rounded-2xl border border-indigo-100 bg-white p-3.5"
-        >
-          <div className="flex items-center justify-between gap-2 text-base">
-            <label
-              htmlFor="lesson-explore-slider"
-              className="inline-flex items-center gap-2 font-bold text-[#0F172A]"
-            >
-              <SlidersHorizontalIcon className="size-4" aria-hidden="true" />
-              <span>{screen.exploreParam.label}</span>
-              <Formula tex={screen.exploreParam.symbol} />
-            </label>
-            <span dir="ltr" className="font-bold text-[#4338CA] tabular-nums">
-              {formatNumber(explore.k)} {screen.exploreParam.unit}
-            </span>
           </div>
-          <input
-            id="lesson-explore-slider"
-            type="range"
-            min={screen.exploreParam.min}
-            max={screen.exploreParam.max}
-            step={screen.exploreParam.step}
-            value={explore.k}
-            onChange={(e) => setExplore((prev) => ({ ...prev, k: Number(e.target.value) }))}
-            className="h-10 w-full accent-[#4338CA]"
-          />
-          <p className="rounded-lg bg-slate-100 px-3 py-2 text-base leading-relaxed text-[#0F172A]">
-            السرعة الحدية:{" "}
-            <Formula
-              tex={`v_{\\ell} = ${formatNumber(exploreDerived.v_lim.value)}\\,\\mathrm{m/s}`}
-            />
-          </p>
-        </div>
-      )}
+        )}
 
       {/* Choices */}
       {needsAnswer && screen.choices && (
@@ -667,7 +753,9 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
                 }}
                 className={cn(
                   "flex min-h-12 items-center gap-2 p-2.5 text-base font-bold transition-transform duration-100 active:scale-[0.98]",
-                  opt.curve ? "flex-col justify-center text-center" : "justify-between text-start",
+                  opt.curve
+                    ? "flex-col justify-center text-center"
+                    : "justify-between text-start",
                   showGood
                     ? "rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950"
                     : showBad
@@ -677,10 +765,15 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
                         : "rounded-2xl border-2 border-slate-200 bg-white text-[#0F172A]"
                 )}
               >
-                {opt.curve && <MiniCurveSvg kind={opt.curve} selected={active} />}
+                {opt.curve && (
+                  <MiniCurveSvg kind={opt.curve} selected={active} />
+                )}
                 <span className="leading-snug">{opt.label}</span>
                 {!opt.curve && showGood && (
-                  <CheckCircle2Icon className="size-5 shrink-0 text-emerald-700" aria-hidden="true" />
+                  <CheckCircle2Icon
+                    className="size-5 shrink-0 text-emerald-700"
+                    aria-hidden="true"
+                  />
                 )}
               </button>
             )

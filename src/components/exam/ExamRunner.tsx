@@ -12,13 +12,27 @@ import { AVPlotSvg, GraphWorkshopSvg } from "@/components/lesson/LessonFigures"
 import { HintLadder } from "@/components/pattern/HintLadder"
 import { Formula } from "@/components/primitives/Formula"
 import { FocusScreenShell } from "@/components/shell/FocusScreenShell"
-import { diagnoseValue, E10_MISTAKE_RULES, type MistakeRule } from "@/engine/diagnose"
+import {
+  diagnoseValue,
+  E10_MISTAKE_RULES,
+  type MistakeRule,
+} from "@/engine/diagnose"
 import { generateE10 } from "@/engine/generate/e10"
 import { generateE13 } from "@/engine/generate/e13"
 import { generateE54 } from "@/engine/generate/e54"
 import { generateE58 } from "@/engine/generate/e58"
-import { generateE06, generateE14, generateE21, generateE32 } from "@/engine/generate/wave2"
-import { generateE25, generateE29, generateE39, generateE56 } from "@/engine/generate/wave3"
+import {
+  generateE06,
+  generateE14,
+  generateE21,
+  generateE32,
+} from "@/engine/generate/wave2"
+import {
+  generateE25,
+  generateE29,
+  generateE39,
+  generateE56,
+} from "@/engine/generate/wave3"
 import { isWithinBand } from "@/engine/measure/graph"
 import { VerticalMotion } from "@/engine/physics/vertical-motion"
 import { formatNumber, parseNumber } from "@/engine/units"
@@ -91,47 +105,102 @@ function generateBySpec(id: VerticalFallExamSpec["generatorId"], seed: number) {
     }
     case "e13": {
       const v = generateE13(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e54": {
       const v = generateE54(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e58": {
       const v = generateE58(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e06": {
       const v = generateE06(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e14": {
       const v = generateE14(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e21": {
       const v = generateE21(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e32": {
       const v = generateE32(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e25": {
       const v = generateE25(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e29": {
       const v = generateE29(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e39": {
       const v = generateE39(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
     case "e56": {
       const v = generateE56(seed)
-      return { params: v.params, derived: v.derived, graph: v.graph, tMax: v.tMax }
+      return {
+        params: v.params,
+        derived: v.derived,
+        graph: v.graph,
+        tMax: v.tMax,
+      }
     }
   }
 }
@@ -147,8 +216,14 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
   const [revealedHints, setRevealedHints] = useState<number>(0)
   const [keypadOpen, setKeypadOpen] = useState<boolean>(false)
 
-  const variant = useMemo(() => generateBySpec(spec.generatorId, seed), [spec.generatorId, seed])
-  const derived = useMemo(() => VerticalMotion.derive(variant.params), [variant.params])
+  const variant = useMemo(
+    () => generateBySpec(spec.generatorId, seed),
+    [spec.generatorId, seed]
+  )
+  const derived = useMemo(
+    () => VerticalMotion.derive(variant.params),
+    [variant.params]
+  )
   const q = spec.questions[qIndex]
 
   const expected = useMemo(() => {
@@ -171,9 +246,12 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
   function getMistakeRules(): MistakeRule[] {
     const rules: MistakeRule[] = []
     if (q.metric === "v_lim") {
-      if (spec.plotKind === "av") rules.push(E10_MISTAKE_RULES.swappedInterceptAndVlForVl())
-      if (spec.plotKind === "vt") rules.push(E10_MISTAKE_RULES.readLastPointNotAsymptote())
-      if (variant.params.buoyancy === "on") rules.push(E10_MISTAKE_RULES.forgotBuoyancyForVl())
+      if (spec.plotKind === "av")
+        rules.push(E10_MISTAKE_RULES.swappedInterceptAndVlForVl())
+      if (spec.plotKind === "vt")
+        rules.push(E10_MISTAKE_RULES.readLastPointNotAsymptote())
+      if (variant.params.buoyancy === "on")
+        rules.push(E10_MISTAKE_RULES.forgotBuoyancyForVl())
     }
     if (q.metric === "a0" && variant.params.buoyancy === "on") {
       rules.push(E10_MISTAKE_RULES.forgotBuoyancyForA0())
@@ -292,7 +370,7 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
             type="button"
             data-testid="primary-cta"
             onClick={handleCheck}
-            className="min-h-12 w-full rounded-xl border-2 border-[#111827] bg-[#111827] px-5 text-base font-bold text-white shadow-[0_3px_0_#111827] transition-transform duration-100 active:translate-y-[2px] active:shadow-[0_1px_0_#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+            className="min-h-12 w-full rounded-xl border-2 border-[#111827] bg-[#111827] px-5 text-base font-bold text-white shadow-[0_3px_0_#111827] transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] active:translate-y-[2px] active:shadow-[0_1px_0_#111827]"
           >
             {ctaLabel}
           </button>
@@ -309,14 +387,24 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
         >
           <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span>المعطيات:</span>
-            <Formula tex={`m = ${formatNumber(variant.params.m, 4)}\\,\\mathrm{kg}`} />
+            <Formula
+              tex={`m = ${formatNumber(variant.params.m, 4)}\\,\\mathrm{kg}`}
+            />
             <span aria-hidden="true">·</span>
-            <Formula tex={`g = ${formatNumber(variant.params.g, 3)}\\,\\mathrm{m/s^2}`} />
+            <Formula
+              tex={`g = ${formatNumber(variant.params.g, 3)}\\,\\mathrm{m/s^2}`}
+            />
           </span>
           {statementOpen ? (
-            <ChevronUpIcon className="size-5 shrink-0 text-slate-600" aria-hidden="true" />
+            <ChevronUpIcon
+              className="size-5 shrink-0 text-slate-600"
+              aria-hidden="true"
+            />
           ) : (
-            <ChevronDownIcon className="size-5 shrink-0 text-slate-600" aria-hidden="true" />
+            <ChevronDownIcon
+              className="size-5 shrink-0 text-slate-600"
+              aria-hidden="true"
+            />
           )}
         </button>
         {statementOpen && (
@@ -326,7 +414,11 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
               !spec.questions.some((item) => item.metric === "Pi") && (
                 <>
                   {" "}
-                  (<Formula tex={`\\Pi = ${formatNumber(derived.Pi.value, 4)}\\,\\mathrm{N}`} />)
+                  (
+                  <Formula
+                    tex={`\\Pi = ${formatNumber(derived.Pi.value, 4)}\\,\\mathrm{N}`}
+                  />
+                  )
                 </>
               )}
           </p>
@@ -355,7 +447,7 @@ export function ExamRunner({ spec }: ExamRunnerProps) {
         <>
           <h1
             data-testid="screen-question"
-            className="text-lg font-bold leading-snug text-[#0F172A] sm:text-xl"
+            className="text-lg leading-snug font-bold text-[#0F172A] sm:text-xl"
           >
             {q.promptAr}
           </h1>

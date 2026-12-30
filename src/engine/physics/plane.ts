@@ -65,7 +65,8 @@ export const Plane = {
     const v0 = p.v0 ?? 0
 
     // Static equilibrium when starting from rest and |driving| <= frictionN
-    const isStatic = Math.abs(v0) < 1e-9 && Math.abs(driving) <= p.frictionN + 1e-9
+    const isStatic =
+      Math.abs(v0) < 1e-9 && Math.abs(driving) <= p.frictionN + 1e-9
     const f = isStatic
       ? driving
       : v0 > 0 || (v0 === 0 && driving > 0)
@@ -136,7 +137,10 @@ export const Plane = {
         nameAr: "السرعة النهائية",
         dim: DIM_VELOCITY,
         unit: "m/s",
-        value: fs.isStatic || !Number.isFinite(tEnd) ? 0 : Math.max(0, v0 + fs.a * tEnd),
+        value:
+          fs.isStatic || !Number.isFinite(tEnd)
+            ? 0
+            : Math.max(0, v0 + fs.a * tEnd),
       },
     }
   },
@@ -152,7 +156,10 @@ export const Plane = {
     let x = 0
     let v = v0
     if (!fs.isStatic) {
-      x = Math.min(length, Math.max(0, v0 * clampedT + 0.5 * fs.a * clampedT * clampedT))
+      x = Math.min(
+        length,
+        Math.max(0, v0 * clampedT + 0.5 * fs.a * clampedT * clampedT)
+      )
       v = Math.max(0, v0 + fs.a * clampedT)
     }
 

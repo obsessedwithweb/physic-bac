@@ -66,7 +66,10 @@ test.describe("Phase 0 RTL, math, theme, and accessibility", () => {
     expect(loadedFonts).toContain("IBM Plex Sans Arabic")
 
     await assertNoHorizontalOverflow(page)
-    await assertNoSeriousAxeViolations(page, `landing-light-${testInfo.project.name}`)
+    await assertNoSeriousAxeViolations(
+      page,
+      `landing-light-${testInfo.project.name}`
+    )
 
     await page.screenshot({
       path: `${SCREENSHOT_DIR}/landing-light-${testInfo.project.name}.png`,
@@ -78,7 +81,10 @@ test.describe("Phase 0 RTL, math, theme, and accessibility", () => {
     await themeBtn.focus()
     await page.keyboard.press("Enter")
     await expect(page.locator("html")).toHaveClass(/dark/)
-    await assertNoSeriousAxeViolations(page, `landing-dark-${testInfo.project.name}`)
+    await assertNoSeriousAxeViolations(
+      page,
+      `landing-dark-${testInfo.project.name}`
+    )
 
     await page.screenshot({
       path: `${SCREENSHOT_DIR}/landing-dark-${testInfo.project.name}.png`,
@@ -145,11 +151,16 @@ test.describe("Phase 0 RTL, math, theme, and accessibility", () => {
     expect(tickLefts[2]).toBeLessThan(tickLefts[3])
     expect(tickLefts[3]).toBeLessThan(tickLefts[4])
     expect(plotCheck!.ticks[1]!.text).toBe("-5")
-    await expect(page.locator("svg.plot text").filter({ hasText: "المحور الموجب" })).toHaveCount(1)
+    await expect(
+      page.locator("svg.plot text").filter({ hasText: "المحور الموجب" })
+    ).toHaveCount(1)
     await expect(page.locator("svg.plot line[stroke='#c2410c']")).toHaveCount(1)
 
     await assertNoHorizontalOverflow(page)
-    await assertNoSeriousAxeViolations(page, `rtl-check-light-${testInfo.project.name}`)
+    await assertNoSeriousAxeViolations(
+      page,
+      `rtl-check-light-${testInfo.project.name}`
+    )
 
     await page.screenshot({
       path: `${SCREENSHOT_DIR}/rtl-check-light-${testInfo.project.name}.png`,
@@ -159,7 +170,10 @@ test.describe("Phase 0 RTL, math, theme, and accessibility", () => {
     // Dark theme check: exam paper remains light
     await page.getByRole("button", { name: /تبديل إلى الوضع/ }).click()
     await expect(page.locator("html")).toHaveClass(/dark/)
-    await assertNoSeriousAxeViolations(page, `rtl-check-dark-${testInfo.project.name}`)
+    await assertNoSeriousAxeViolations(
+      page,
+      `rtl-check-dark-${testInfo.project.name}`
+    )
 
     await page.screenshot({
       path: `${SCREENSHOT_DIR}/rtl-check-dark-${testInfo.project.name}.png`,
@@ -175,7 +189,9 @@ test.describe("Phase 0 RTL, math, theme, and accessibility", () => {
     await page.goto("/rtl-check/")
 
     // Wait for client:visible hydration when scrolled into view
-    const overlayIsland = page.locator('astro-island[component-export="RtlOverlayCheck"]')
+    const overlayIsland = page.locator(
+      'astro-island[component-export="RtlOverlayCheck"]'
+    )
     await overlayIsland.scrollIntoViewIfNeeded()
     await expect(overlayIsland).not.toHaveAttribute("ssr", "")
 
@@ -205,7 +221,9 @@ test.describe("Phase 0 RTL, math, theme, and accessibility", () => {
 
     // Select
     await selectTrigger.click()
-    await expect(page.getByRole("option", { name: "المرجع الجيومركزي" })).toBeVisible()
+    await expect(
+      page.getByRole("option", { name: "المرجع الجيومركزي" })
+    ).toBeVisible()
     await page.waitForFunction(() => {
       const el = document.querySelector('[data-slot="select-content"]')
       return el && getComputedStyle(el).opacity === "1"

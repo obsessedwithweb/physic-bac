@@ -15,8 +15,20 @@ describe("Plane engine model", () => {
   })
 
   it("matches frictionless incline a = g sin(α) independent of mass", () => {
-    const light = Plane.derive({ angleDeg: 30, massKg: 1, g: 10, frictionN: 0, lengthM: 4 })
-    const heavy = Plane.derive({ angleDeg: 30, massKg: 4, g: 10, frictionN: 0, lengthM: 4 })
+    const light = Plane.derive({
+      angleDeg: 30,
+      massKg: 1,
+      g: 10,
+      frictionN: 0,
+      lengthM: 4,
+    })
+    const heavy = Plane.derive({
+      angleDeg: 30,
+      massKg: 4,
+      g: 10,
+      frictionN: 0,
+      lengthM: 4,
+    })
     expect(light.a.value).toBeCloseTo(5.0, 5)
     expect(heavy.a.value).toBeCloseTo(light.a.value, 5)
     expect(heavy.tEnd.value).toBeCloseTo(light.tEnd.value, 5)
@@ -32,7 +44,14 @@ describe("Plane engine model", () => {
   })
 
   it("matches constant-velocity sliding when frictionN == m·g·sin(α) and v0 > 0", () => {
-    const p = { angleDeg: 30, massKg: 2, g: 10, frictionN: 10, v0: 2, lengthM: 4 }
+    const p = {
+      angleDeg: 30,
+      massKg: 2,
+      g: 10,
+      frictionN: 10,
+      v0: 2,
+      lengthM: 4,
+    }
     const st = Plane.state(1, p)
     expect(st.a).toBeCloseTo(0, 6)
     expect(st.v).toBeCloseTo(2, 6)
@@ -45,7 +64,14 @@ describe("Plane engine model", () => {
     const g = 10
     const sinAlpha = 3.35 / g
     const angleDeg = (Math.asin(sinAlpha) * 180) / Math.PI
-    const d = Plane.derive({ angleDeg, massKg: m, g, frictionN: 0.135, v0: 0.08, lengthM: 1 })
+    const d = Plane.derive({
+      angleDeg,
+      massKg: m,
+      g,
+      frictionN: 0.135,
+      v0: 0.08,
+      lengthM: 1,
+    })
     expect(d.a.value).toBeCloseTo(2.0, 2)
   })
 
@@ -65,7 +91,10 @@ describe("Plane engine model", () => {
     // E48: x(t) = 0.5 * a * t² with x(0.64) = 0.96 m -> a = 4.6875 m/s²
     const a48 = (2 * 0.96) / (0.64 * 0.64)
     expect(a48).toBeCloseTo(4.69, 2)
-    expect(0.9 * (9.8 * Math.sin((35 * Math.PI) / 180) - a48)).toBeCloseTo(0.84, 1)
+    expect(0.9 * (9.8 * Math.sin((35 * Math.PI) / 180) - a48)).toBeCloseTo(
+      0.84,
+      1
+    )
     // E55: m = 0.8 kg, vB = 4.5 m/s, t = 1.5 s -> AB = 3.375 m, f on BC=1.8 m = 4.5 N
     expect(0.5 * 4.5 * 1.5).toBeCloseTo(3.375, 3)
     expect((0.5 * 0.8 * 4.5 * 4.5) / 1.8).toBeCloseTo(4.5, 2)

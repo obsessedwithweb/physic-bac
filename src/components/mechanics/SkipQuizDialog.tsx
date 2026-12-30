@@ -43,7 +43,11 @@ interface SkipQuizDialogProps {
   onPassed: () => void
 }
 
-export function SkipQuizDialog({ open, onClose, onPassed }: SkipQuizDialogProps) {
+export function SkipQuizDialog({
+  open,
+  onClose,
+  onPassed,
+}: SkipQuizDialogProps) {
   const [step, setStep] = useState(0)
   const [selected, setSelected] = useState<string | null>(null)
   const [score, setScore] = useState(0)
@@ -63,7 +67,9 @@ export function SkipQuizDialog({ open, onClose, onPassed }: SkipQuizDialogProps)
 
   function handleNext() {
     if (!selected) return
-    const isCorrect = Boolean(current.options.find((o) => o.id === selected)?.correct)
+    const isCorrect = Boolean(
+      current.options.find((o) => o.id === selected)?.correct
+    )
     const nextScore = score + (isCorrect ? 1 : 0)
 
     if (step < SKIP_QUESTIONS.length - 1) {
@@ -90,8 +96,14 @@ export function SkipQuizDialog({ open, onClose, onPassed }: SkipQuizDialogProps)
       <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-indigo-100 bg-white p-5 shadow-xl">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <FastForwardIcon className="size-5 text-[#4338CA]" aria-hidden="true" />
-            <h2 id="skip-quiz-title" className="text-lg font-bold text-[#0F172A]">
+            <FastForwardIcon
+              className="size-5 text-[#4338CA]"
+              aria-hidden="true"
+            />
+            <h2
+              id="skip-quiz-title"
+              className="text-lg font-bold text-[#0F172A]"
+            >
               اختبار سريع للتخطّي
             </h2>
           </div>
@@ -110,7 +122,9 @@ export function SkipQuizDialog({ open, onClose, onPassed }: SkipQuizDialogProps)
             <p className="text-base font-semibold text-[#475569] tabular-nums">
               السؤال {step + 1} من {SKIP_QUESTIONS.length}
             </p>
-            <p className="text-base font-bold leading-snug text-[#0F172A]">{current.prompt}</p>
+            <p className="text-base leading-snug font-bold text-[#0F172A]">
+              {current.prompt}
+            </p>
             <div role="radiogroup" className="flex flex-col gap-2">
               {current.options.map((opt) => (
                 <button
@@ -141,7 +155,9 @@ export function SkipQuizDialog({ open, onClose, onPassed }: SkipQuizDialogProps)
                   : "cursor-not-allowed border-slate-300 bg-slate-300 text-slate-600"
               )}
             >
-              {step < SKIP_QUESTIONS.length - 1 ? "السؤال التالي" : "إظهار النتيجة"}
+              {step < SKIP_QUESTIONS.length - 1
+                ? "السؤال التالي"
+                : "إظهار النتيجة"}
             </button>
           </>
         )}
@@ -149,8 +165,13 @@ export function SkipQuizDialog({ open, onClose, onPassed }: SkipQuizDialogProps)
         {result === "passed" && (
           <>
             <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-base font-bold text-emerald-900">
-              <CheckCircle2Icon className="size-6 shrink-0" aria-hidden="true" />
-              <span>أجبت بشكل صحيح على جميع الأسئلة. تم فتح التمارين مباشرة.</span>
+              <CheckCircle2Icon
+                className="size-6 shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                أجبت بشكل صحيح على جميع الأسئلة. تم فتح التمارين مباشرة.
+              </span>
             </div>
             <button
               type="button"
@@ -168,7 +189,8 @@ export function SkipQuizDialog({ open, onClose, onPassed }: SkipQuizDialogProps)
         {result === "retry" && (
           <>
             <p className="text-base leading-relaxed text-[#334155]">
-              أصبت في {score} من {SKIP_QUESTIONS.length}. يُنصح بالمرور على الدروس التفاعلية لتثبيت الفكرة قبل التمارين.
+              أصبت في {score} من {SKIP_QUESTIONS.length}. يُنصح بالمرور على
+              الدروس التفاعلية لتثبيت الفكرة قبل التمارين.
             </p>
             <button
               type="button"

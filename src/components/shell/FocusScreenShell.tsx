@@ -77,7 +77,7 @@ export function FocusScreenShell({
                 type="button"
                 aria-label={closeLabel}
                 onClick={onClose}
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-[#0F172A] transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-[#0F172A] transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA] active:scale-95"
               >
                 <XIcon className="size-5" aria-hidden="true" />
               </button>
@@ -85,7 +85,7 @@ export function FocusScreenShell({
               <a
                 href={closeHref}
                 aria-label={closeLabel}
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-[#0F172A] transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-[#0F172A] transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA] active:scale-95"
               >
                 <XIcon className="size-5" aria-hidden="true" />
               </a>
@@ -160,11 +160,12 @@ export function FocusScreenShell({
           {/* Row 3: Action button (fixed bottom on mobile, under choices in col 1 on desktop) */}
           <footer
             className={cn(
-              "shrink-0 border-t px-4 py-3 sm:px-6 lg:border-t-0 lg:bg-transparent lg:pb-6 lg:pt-2",
+              "shrink-0 border-t px-4 py-3 sm:px-6 lg:border-t-0 lg:bg-transparent lg:pt-2 lg:pb-6",
               isLesson
                 ? "border-indigo-100 bg-white/95"
                 : "border-slate-200 bg-white/95",
-              figure && "lg:col-start-1 lg:row-start-3 lg:self-end lg:ps-6 lg:pe-0"
+              figure &&
+                "lg:col-start-1 lg:row-start-3 lg:self-end lg:ps-6 lg:pe-0"
             )}
           >
             {action}

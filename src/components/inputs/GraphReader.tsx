@@ -62,20 +62,32 @@ export function GraphReader({
   const stepY = snapY ?? yMajorStep / 5
 
   const [cursor, setCursor] = useState<GraphPoint>(
-    initialPoint ?? { x: snapTo(xMax * 0.4, stepX, 0, xMax), y: snapTo(yMax * 0.5, stepY, 0, yMax) }
+    initialPoint ?? {
+      x: snapTo(xMax * 0.4, stepX, 0, xMax),
+      y: snapTo(yMax * 0.5, stepY, 0, yMax),
+    }
   )
   const [dragging, setDragging] = useState(false)
 
-  const xScale = scaleLinear().domain([0, xMax]).range([M.left, W - M.right])
-  const yScale = scaleLinear().domain([0, yMax]).range([H - M.bottom, M.top])
+  const xScale = scaleLinear()
+    .domain([0, xMax])
+    .range([M.left, W - M.right])
+  const yScale = scaleLinear()
+    .domain([0, yMax])
+    .range([H - M.bottom, M.top])
 
   const xTicks: number[] = []
-  for (let x = 0; x <= xMax + 1e-6; x += xMajorStep) xTicks.push(Number(x.toFixed(2)))
+  for (let x = 0; x <= xMax + 1e-6; x += xMajorStep)
+    xTicks.push(Number(x.toFixed(2)))
   const yTicks: number[] = []
-  for (let y = 0; y <= yMax + 1e-6; y += yMajorStep) yTicks.push(Number(y.toFixed(2)))
+  for (let y = 0; y <= yMax + 1e-6; y += yMajorStep)
+    yTicks.push(Number(y.toFixed(2)))
 
   const pathD = points
-    .map((pt, i) => `${i === 0 ? "M" : "L"} ${xScale(pt.x).toFixed(1)} ${yScale(pt.y).toFixed(1)}`)
+    .map(
+      (pt, i) =>
+        `${i === 0 ? "M" : "L"} ${xScale(pt.x).toFixed(1)} ${yScale(pt.y).toFixed(1)}`
+    )
     .join(" ")
 
   function updateFromClient(e: PointerEvent<SVGSVGElement>) {
@@ -133,7 +145,7 @@ export function GraphReader({
     <div className="flex h-full max-h-full w-full flex-col items-center justify-center gap-1.5">
       <svg
         data-testid="graph-reader-svg"
-        className="plot block max-h-full w-auto max-w-full touch-none select-none rounded-lg border border-slate-300 bg-exam-paper"
+        className="plot block max-h-full w-auto max-w-full touch-none rounded-lg border border-slate-300 bg-exam-paper select-none"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label="قارئ البيان: اسحب المؤشر لقراءة نقطة على الورق المليمتري"
@@ -152,7 +164,13 @@ export function GraphReader({
               .map((k) => tx + k * sub)
               .filter((v) => v < xMax)
               .map((v) => (
-                <line key={`mx-${v}`} x1={xScale(v)} y1={M.top} x2={xScale(v)} y2={H - M.bottom} />
+                <line
+                  key={`mx-${v}`}
+                  x1={xScale(v)}
+                  y1={M.top}
+                  x2={xScale(v)}
+                  y2={H - M.bottom}
+                />
               ))
           })}
           {yTicks.flatMap((ty) => {
@@ -161,7 +179,13 @@ export function GraphReader({
               .map((k) => ty + k * sub)
               .filter((v) => v < yMax)
               .map((v) => (
-                <line key={`my-${v}`} x1={M.left} y1={yScale(v)} x2={W - M.right} y2={yScale(v)} />
+                <line
+                  key={`my-${v}`}
+                  x1={M.left}
+                  y1={yScale(v)}
+                  x2={W - M.right}
+                  y2={yScale(v)}
+                />
               ))
           })}
         </g>
@@ -169,16 +193,33 @@ export function GraphReader({
         {/* Major grid */}
         <g stroke="var(--exam-grid-major)" strokeWidth="1">
           {xTicks.map((tx) => (
-            <line key={`gx-${tx}`} x1={xScale(tx)} y1={M.top} x2={xScale(tx)} y2={H - M.bottom} />
+            <line
+              key={`gx-${tx}`}
+              x1={xScale(tx)}
+              y1={M.top}
+              x2={xScale(tx)}
+              y2={H - M.bottom}
+            />
           ))}
           {yTicks.map((ty) => (
-            <line key={`gy-${ty}`} x1={M.left} y1={yScale(ty)} x2={W - M.right} y2={yScale(ty)} />
+            <line
+              key={`gy-${ty}`}
+              x1={M.left}
+              y1={yScale(ty)}
+              x2={W - M.right}
+              y2={yScale(ty)}
+            />
           ))}
         </g>
 
         {/* Axes */}
         <g stroke="#1C1917" strokeWidth="1.6">
-          <line x1={M.left} y1={H - M.bottom} x2={W - M.right + 8} y2={H - M.bottom} />
+          <line
+            x1={M.left}
+            y1={H - M.bottom}
+            x2={W - M.right + 8}
+            y2={H - M.bottom}
+          />
           <polygon
             points={`${W - M.right + 12},${H - M.bottom} ${W - M.right + 4},${H - M.bottom - 4} ${W - M.right + 4},${H - M.bottom + 4}`}
             fill="#1C1917"
@@ -191,24 +232,54 @@ export function GraphReader({
         </g>
 
         {/* Curve */}
-        <path d={pathD} fill="none" stroke="#1D4ED8" strokeWidth="2.8" strokeLinecap="round" />
+        <path
+          d={pathD}
+          fill="none"
+          stroke="#1D4ED8"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
 
         {/* Ticks & axis labels */}
-        <g fill="#1C1917" fontSize="10.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
+        <g
+          fill="#1C1917"
+          fontSize="10.5"
+          fontFamily="IBM Plex Sans Arabic, sans-serif"
+        >
           {xTicks.map((tx) => (
-            <text key={`tx-${tx}`} x={xScale(tx)} y={H - M.bottom + 15} textAnchor="middle">
+            <text
+              key={`tx-${tx}`}
+              x={xScale(tx)}
+              y={H - M.bottom + 15}
+              textAnchor="middle"
+            >
               {formatPlainNumber(tx, 2)}
             </text>
           ))}
           {yTicks.map((ty) => (
-            <text key={`ty-${ty}`} x={M.left - 7} y={yScale(ty) + 4} textAnchor="end">
+            <text
+              key={`ty-${ty}`}
+              x={M.left - 7}
+              y={yScale(ty) + 4}
+              textAnchor="end"
+            >
               {formatPlainNumber(ty, 2)}
             </text>
           ))}
-          <text x={(M.left + W - M.right) / 2} y={H - 8} textAnchor="middle" fontWeight="600">
+          <text
+            x={(M.left + W - M.right) / 2}
+            y={H - 8}
+            textAnchor="middle"
+            fontWeight="600"
+          >
             {xLabel} ({xUnit})
           </text>
-          <text x={M.left + 6} y={M.top + 4} textAnchor="start" fontWeight="600">
+          <text
+            x={M.left + 6}
+            y={M.top + 4}
+            textAnchor="start"
+            fontWeight="600"
+          >
             {yLabel} ({yUnit})
           </text>
         </g>
@@ -253,7 +324,14 @@ export function GraphReader({
         >
           <circle cx={cx} cy={cy} r="22" fill="transparent" />
           <circle cx={cx} cy={cy} r="9" fill="#4338CA" opacity="0.2" />
-          <circle cx={cx} cy={cy} r="5.5" fill="#4338CA" stroke="#FFFFFF" strokeWidth="2" />
+          <circle
+            cx={cx}
+            cy={cy}
+            r="5.5"
+            fill="#4338CA"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+          />
         </g>
 
         {/* Reveal exact snapped coordinates ONLY after confirm */}
@@ -276,7 +354,8 @@ export function GraphReader({
               textAnchor="middle"
               fontFamily="IBM Plex Sans Arabic, sans-serif"
             >
-              ({formatPlainNumber(cursor.x, 3)} ; {formatPlainNumber(cursor.y, 3)})
+              ({formatPlainNumber(cursor.x, 3)} ;{" "}
+              {formatPlainNumber(cursor.y, 3)})
             </text>
           </g>
         )}
