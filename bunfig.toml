@@ -1,0 +1,22 @@
+# Bun built-in formatter + linter configuration (Bun >= 1.5.0).
+# Replaces .prettierrc / eslint.config.js. See docs/walkthroughs/phase-2.md.
+
+[fmt]
+printWidth = 80
+tabWidth = 2
+semi = false
+singleQuote = false
+trailingComma = "es5"
+endOfLine = "lf"
+
+[fmt.sortTailwindcss]
+stylesheet = "src/styles/global.css"
+functions = ["cn", "cva"]
+
+[lint]
+# Defaults: ESLint recommended + typescript-eslint recommended + react /
+# react-hooks (react is in package.json) + bun:test rules.
+# The presence of this section is what makes bun lint cover .ts/.tsx files;
+# with no config at all it only lints .js/.mjs.
+# typeAware intentionally off for now (previous ESLint setup was not type-aware).
+# typeAware = true

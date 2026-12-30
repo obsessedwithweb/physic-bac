@@ -37,6 +37,10 @@ export default defineConfig({
 
 ### 3. Version pins
 - Node >= 22.23.4.
+- Bun >= 1.5.0: `bun fmt`, `bun lint` and `bun check` are built in (config in `bunfig.toml`); there is no
+  Prettier or ESLint. `bun fmt` cannot format `.astro` files and `bun check` cannot type-check them, so
+  `bun run typecheck` runs `bun check` **and** `astro check`, and the format script is scoped to ts/tsx —
+  never bare `bun fmt` (it would rewrite lesson YAML and Markdown docs).
 - `typescript@^6` (`@astrojs/check` does not accept TypeScript 7).
 - `katex@^0.16` (`rehype-katex` renders with 0.16; a newer CSS would not match the HTML).
 
@@ -66,7 +70,8 @@ export default defineConfig({
 - A geostationary satellite needs all three: equatorial plane, same sense as Earth, period equal to Earth's.
 
 ## Done means
-`astro check` and `vitest run` pass; the RTL screenshot test passes; the changed screens work at 360 px wide,
+`bun run lint`, `bun run typecheck` (`bun check` + `astro check`) and `vitest run` pass; the RTL screenshot
+test passes; the changed screens work at 360 px wide,
 by touch and by keyboard, and with reduced motion. Write `docs/walkthroughs/phase-N.md` (what was built, key
 lessons/gotchas for future agents, verification commands, and deferred items) before committing the phase.
 End each phase with a short summary: built, tested, skipped, and open questions.

@@ -5,7 +5,7 @@
 An Arabic-first, RTL-native learning site for the Algerian Baccalaureate physics exam — built so a student
 studying alone on a phone can learn a chapter, then solve its exam questions without a teacher.
 
-**Stack:** Astro 7 · React 19 · TypeScript 6 · Tailwind 4 · shadcn/ui · KaTeX · Vitest · Playwright
+**Stack:** Astro 7 · React 19 · TypeScript 6 · Tailwind 4 · shadcn/ui · KaTeX · Vitest · Playwright · Bun 1.5 (fmt/lint/check)
 
 ---
 
@@ -81,7 +81,8 @@ Labs hydrate with `client:visible`.
 
 ## Getting started
 
-Requires **Node ≥ 22.23.4** and **Bun** (the lockfile is `bun.lock`).
+Requires **Node ≥ 22.23.4** and **Bun ≥ 1.5.0** (the lockfile is `bun.lock`; formatting, linting and type
+checking are Bun built-ins configured in `bunfig.toml` — no Prettier or ESLint).
 
 ```bash
 bun install
@@ -95,9 +96,9 @@ bun run dev        # http://localhost:4321
 | `bun run dev` | Start the dev server |
 | `bun run build` | Build for production |
 | `bun run preview` | Preview the production build |
-| `bun run lint` | ESLint |
-| `bun run format` | Prettier (TS, TSX, Astro) |
-| `bun run typecheck` | `astro check` |
+| `bun run lint` | `bun lint` (built-in) |
+| `bun run format` | `bun fmt` (built-in; TS/TSX only — `.astro` files are hand-formatted) |
+| `bun run typecheck` | `bun check` + `astro check` (bun check does not cover `.astro` files) |
 | `bun run test` | Vitest unit tests |
 | `bun run test:e2e` | Playwright end-to-end tests |
 
