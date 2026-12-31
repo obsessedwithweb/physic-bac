@@ -17,6 +17,7 @@ import {
   PLANE_PATH_NODES,
   type MechanicsPathNode,
 } from "@/lib/mechanics-path"
+import { ORBIT_EXAMS } from "@/lib/orbit-exams"
 import { PLANE_EXAMS } from "@/lib/plane-exams"
 import { cn } from "@/lib/utils"
 import { useLessonProgress } from "@/stores/progress"
@@ -69,7 +70,13 @@ export function ChapterPath() {
             href: e.href,
             titleAr: e.titleAr,
           }))
-        : []
+        : ORBIT_EXAMS.filter(
+            (e) => e.slug !== "geostationary-earth-satellite"
+          ).map((e) => ({
+            slug: e.slug,
+            href: e.href,
+            titleAr: e.titleAr,
+          }))
 
   function renderCircleNode(node: MechanicsPathNode, compact = false) {
     const isDone = isNodeDone(node)

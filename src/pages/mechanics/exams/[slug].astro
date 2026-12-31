@@ -1,8 +1,10 @@
 ---
 import FocusLayout from "@/layouts/focus.astro"
 import { ExamRunner } from "@/components/exam/ExamRunner"
+import { OrbitExamRunner } from "@/components/exam/OrbitExamRunner"
 import { PlaneExamRunner } from "@/components/exam/PlaneExamRunner"
 import { ALL_VERTICAL_FALL_EXAMS, type VerticalFallExamSpec } from "@/lib/exams"
+import { ORBIT_EXAMS, type OrbitExamSpec } from "@/lib/orbit-exams"
 import { PLANE_EXAMS, type PlaneExamSpec } from "@/lib/plane-exams"
 
 export function getStaticPaths() {
@@ -14,18 +16,33 @@ export function getStaticPaths() {
     params: { slug: spec.slug },
     props: { kind: "plane" as const, planeSpec: spec },
   }))
-  return [...fallPaths, ...planePaths]
+  const orbitPaths = ORBIT_EXAMS.map((spec) => ({
+    params: { slug: spec.slug },
+    props: { kind: "orbits" as const, orbitSpec: spec },
+  }))
+  return [...fallPaths, ...planePaths, ...orbitPaths]
 }
 
 interface Props {
-  kind: "fall" | "plane"
+  kind: "fall" | "plane" | "orbits"
   fallSpec?: VerticalFallExamSpec
   planeSpec?: PlaneExamSpec
+  orbitSpec?: OrbitExamSpec
 }
 
-const { kind, fallSpec, planeSpec } = Astro.props
-const title = kind === "plane" ? planeSpec!.titleAr : fallSpec!.titleAr
-const desc = kind === "plane" ? planeSpec!.statementBodyAr : fallSpec!.statementBodyAr
+const { kind, fallSpec, planeSpec, orbitSpec } = Astro.props
+const title =
+  kind === "plane"
+    ? planeSpec!.titleAr
+    : kind === "orbits"
+      ? orbitSpec!.titleAr
+      : fallSpec!.titleAr
+const desc =
+  kind === "plane"
+    ? planeSpec!.statementBodyAr
+    : kind === "orbits"
+      ? orbitSpec!.statementBodyAr
+      : fallSpec!.statementBodyAr
 ---
 
 <FocusLayout
@@ -35,6 +52,8 @@ const desc = kind === "plane" ? planeSpec!.statementBodyAr : fallSpec!.statement
 >
   {kind === "plane" ? (
     <PlaneExamRunner spec={planeSpec!} client:load />
+  ) : kind === "orbits" ? (
+    <OrbitExamRunner spec={orbitSpec!} client:load />
   ) : (
     <ExamRunner spec={fallSpec!} client:load />
   )}

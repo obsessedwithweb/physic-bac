@@ -34,6 +34,41 @@ export const ACCEL_UNIT_OPTIONS: UnitOption[] = [
   { id: "s", tex: "\\mathrm{s}", labelAr: "ثانية" },
 ]
 
+export const ORBIT_PERIOD_UNITS: UnitOption[] = [
+  { id: "s", tex: "\\mathrm{s}", labelAr: "ثانية" },
+  { id: "h", tex: "\\mathrm{h}", labelAr: "ساعة" },
+  { id: "m", tex: "\\mathrm{m}", labelAr: "متر" },
+  { id: "N", tex: "\\mathrm{N}", labelAr: "نيوتن" },
+]
+
+export const ORBIT_SPEED_UNITS: UnitOption[] = [
+  { id: "m/s", tex: "\\mathrm{m/s}", labelAr: "م/ث" },
+  { id: "km/s", tex: "\\mathrm{km/s}", labelAr: "كم/ث" },
+  { id: "m/s2", tex: "\\mathrm{m/s^2}", labelAr: "م/ث²" },
+  { id: "s", tex: "\\mathrm{s}", labelAr: "ثانية" },
+]
+
+export const ORBIT_MASS_UNITS: UnitOption[] = [
+  { id: "kg", tex: "\\mathrm{kg}", labelAr: "كغ" },
+  { id: "m3/s2", tex: "\\mathrm{m^3/s^2}", labelAr: "م³/ث²" },
+  { id: "s2/m3", tex: "\\mathrm{s^2/m^3}", labelAr: "ث²/م³" },
+  { id: "N", tex: "\\mathrm{N}", labelAr: "نيوتن" },
+]
+
+export const ORBIT_KEPLER_UNITS: UnitOption[] = [
+  { id: "s2/m3", tex: "\\mathrm{s^2/m^3}", labelAr: "ث²/م³" },
+  { id: "m3/s2", tex: "\\mathrm{m^3/s^2}", labelAr: "م³/ث²" },
+  { id: "m/s2", tex: "\\mathrm{m/s^2}", labelAr: "م/ث²" },
+  { id: "N", tex: "\\mathrm{N}", labelAr: "نيوتن" },
+]
+
+export const ORBIT_LENGTH_UNITS: UnitOption[] = [
+  { id: "m", tex: "\\mathrm{m}", labelAr: "متر" },
+  { id: "km", tex: "\\mathrm{km}", labelAr: "كم" },
+  { id: "s", tex: "\\mathrm{s}", labelAr: "ثانية" },
+  { id: "m/s", tex: "\\mathrm{m/s}", labelAr: "م/ث" },
+]
+
 export type KeypadKey =
   | "0"
   | "1"

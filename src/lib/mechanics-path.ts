@@ -252,13 +252,12 @@ export const ORBITS_PATH_NODES: MechanicsPathNode[] = [
     href: "/mechanics/labs/orbits/",
   },
   {
-    id: "ex-orbits-soon",
-    slug: "orbits-exams-soon",
+    id: "ex-orbits-flagship",
+    slug: "geostationary-earth-satellite",
     kind: "exam",
-    title: "تمارين الأقمار والكواكب",
-    meta: "قريباً",
-    href: "/mechanics/labs/orbits/",
-    comingSoon: true,
+    title: "القمر الجيومستقر وقوة الجذب",
+    meta: "تمرين تطبيقي",
+    href: "/mechanics/exams/geostationary-earth-satellite/",
   },
 ]
 
