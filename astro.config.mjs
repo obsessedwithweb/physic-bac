@@ -18,6 +18,18 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    css: {
+      transformer: "lightningcss",
+      lightningcss: {
+        targets: {
+          chrome: 109 << 16,
+          edge: 109 << 16,
+        },
+      },
+    },
+    build: {
+      cssMinify: "lightningcss",
+    },
   },
   integrations: [react(), mdx()],
 })

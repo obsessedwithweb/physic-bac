@@ -58,7 +58,7 @@ export function PatternMasteryGrid() {
               </div>
               <a
                 href={item.href}
-                className="inline-flex min-h-11 items-center justify-center rounded-md border border-primary bg-primary/10 px-4 text-sm font-medium text-primary hover:bg-primary/15"
+                className="inline-flex min-h-11 items-center justify-center rounded-md border border-primary bg-indigo-50 px-4 text-sm font-medium text-primary hover:bg-indigo-100 dark:bg-indigo-950 dark:text-indigo-200 dark:hover:bg-indigo-900"
               >
                 افتح تمرين E10
               </a>

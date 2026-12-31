@@ -27,12 +27,7 @@ const {
       ;(function () {
         try {
           var stored = window.localStorage.getItem("physic-bac-theme")
-          var dark =
-            stored === "dark" ||
-            (!stored &&
-              window.matchMedia &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches)
-          if (dark) {
+          if (stored === "dark") {
             document.documentElement.classList.add("dark")
           }
         } catch (e) {
@@ -49,7 +44,7 @@ const {
       انتقل إلى المحتوى
     </a>
 
-    <header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+    <header class="sticky top-0 z-40 border-b border-border bg-background">
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a
           href="/"

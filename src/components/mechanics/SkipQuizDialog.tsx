@@ -93,16 +93,16 @@ export function SkipQuizDialog({
       aria-labelledby="skip-quiz-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
     >
-      <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-indigo-100 bg-white p-5 shadow-xl">
+      <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-xl">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <FastForwardIcon
-              className="size-5 text-[#4338CA]"
+              className="size-5 text-primary"
               aria-hidden="true"
             />
             <h2
               id="skip-quiz-title"
-              className="text-lg font-bold text-[#0F172A]"
+              className="text-lg font-bold text-foreground"
             >
               اختبار سريع للتخطّي
             </h2>
@@ -111,7 +111,7 @@ export function SkipQuizDialog({
             type="button"
             aria-label="إغلاق"
             onClick={resetAndClose}
-            className="inline-flex size-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600"
+            className="inline-flex size-10 items-center justify-center rounded-xl border border-border text-muted-foreground"
           >
             <XIcon className="size-5" aria-hidden="true" />
           </button>
@@ -119,10 +119,10 @@ export function SkipQuizDialog({
 
         {result === "quiz" && (
           <>
-            <p className="text-base font-semibold text-[#475569] tabular-nums">
+            <p className="text-base font-semibold text-muted-foreground tabular-nums">
               السؤال {step + 1} من {SKIP_QUESTIONS.length}
             </p>
-            <p className="text-base leading-snug font-bold text-[#0F172A]">
+            <p className="text-base leading-snug font-bold text-foreground">
               {current.prompt}
             </p>
             <div role="radiogroup" className="flex flex-col gap-2">
@@ -136,8 +136,8 @@ export function SkipQuizDialog({
                   className={cn(
                     "min-h-12 rounded-xl border-2 px-4 text-start text-base font-semibold",
                     selected === opt.id
-                      ? "border-[#4338CA] bg-indigo-50 text-[#0F172A]"
-                      : "border-slate-200 bg-white text-[#334155]"
+                      ? "border-[#4338CA] bg-indigo-50 text-[#0F172A] dark:bg-indigo-950 dark:text-indigo-100"
+                      : "border-border bg-card text-foreground"
                   )}
                 >
                   {opt.label}
@@ -188,7 +188,7 @@ export function SkipQuizDialog({
 
         {result === "retry" && (
           <>
-            <p className="text-base leading-relaxed text-[#334155]">
+            <p className="text-base leading-relaxed text-muted-foreground">
               أصبت في {score} من {SKIP_QUESTIONS.length}. يُنصح بالمرور على
               الدروس التفاعلية لتثبيت الفكرة قبل التمارين.
             </p>

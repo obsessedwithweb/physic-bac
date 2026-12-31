@@ -153,7 +153,7 @@ export function PatternPlayer({
                 className={cn(
                   "flex min-h-11 w-full flex-wrap items-center justify-between gap-2 rounded-md border px-3.5 py-2.5 text-start text-sm transition-colors active:scale-[0.99]",
                   active
-                    ? "border-primary bg-primary/10 text-foreground"
+                    ? "border-primary bg-indigo-50 text-foreground dark:bg-indigo-950/60"
                     : "border-border bg-background text-foreground hover:bg-accent"
                 )}
               >
@@ -191,7 +191,7 @@ export function PatternPlayer({
                 className={cn(
                   "flex min-h-12 items-center justify-between gap-2 rounded-md border px-3 py-2 text-start text-sm active:scale-[0.98]",
                   active
-                    ? "border-primary bg-primary/10 text-foreground"
+                    ? "border-primary bg-indigo-50 text-foreground dark:bg-indigo-950/60"
                     : "border-border bg-background text-foreground hover:bg-accent"
                 )}
               >
@@ -331,7 +331,7 @@ export function PatternPlayer({
             .map((step, i) => (
               <li
                 key={step.id}
-                className="flex flex-col gap-1 rounded-md border border-border bg-muted/40 p-3 text-sm"
+                className="flex flex-col gap-1 rounded-md border border-border bg-muted p-3 text-sm"
               >
                 <div className="flex items-center gap-2 font-medium text-foreground">
                   <CheckCircle2Icon
@@ -354,7 +354,7 @@ export function PatternPlayer({
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-2 rounded-lg border border-vec-v/50 bg-vec-v/10 p-4 text-sm font-medium text-foreground"
+            className="flex items-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm font-medium text-foreground dark:border-emerald-700 dark:bg-emerald-950/60"
           >
             <CheckCircle2Icon
               className="size-5 shrink-0 text-vec-v"
@@ -398,7 +398,7 @@ export function PatternPlayer({
                 {currentStep.solutionAr}
               </p>
               {currentStep.solutionTex && (
-                <div className="rounded-md bg-muted/50 px-3 py-2">
+                <div className="rounded-md bg-muted px-3 py-2">
                   <Formula tex={currentStep.solutionTex} display />
                 </div>
               )}
@@ -478,8 +478,8 @@ export function PatternPlayer({
                   className={cn(
                     "flex items-start gap-2 rounded-md border p-3 text-sm",
                     feedback.correct
-                      ? "border-vec-v/50 bg-vec-v/10 text-foreground"
-                      : "border-destructive/50 bg-destructive/10 text-foreground"
+                      ? "border-emerald-300 bg-emerald-50 text-foreground dark:border-emerald-700 dark:bg-emerald-950/60"
+                      : "border-red-300 bg-red-50 text-foreground dark:border-red-700 dark:bg-red-950/60"
                   )}
                 >
                   {feedback.correct ? (

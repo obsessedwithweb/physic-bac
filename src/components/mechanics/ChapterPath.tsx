@@ -135,10 +135,10 @@ export function ChapterPath() {
           </a>
         )}
         <div className={compact ? "max-w-[168px]" : "max-w-52"}>
-          <p className="text-base leading-snug font-bold text-[#0F172A]">
+          <p className="text-base leading-snug font-bold text-foreground">
             {node.title}
           </p>
-          <p className="text-base text-[#475569]">{node.meta}</p>
+          <p className="text-base text-muted-foreground">{node.meta}</p>
         </div>
       </div>
     )
@@ -152,7 +152,7 @@ export function ChapterPath() {
           <div
             role="tablist"
             aria-label="محاور الوحدة"
-            className="inline-flex rounded-2xl border border-indigo-100 bg-white p-1"
+            className="inline-flex rounded-2xl border border-border bg-card p-1"
           >
             <button
               type="button"
@@ -163,7 +163,7 @@ export function ChapterPath() {
                 "min-h-9 rounded-xl px-4 text-base font-bold transition-colors",
                 topic === "fall"
                   ? "bg-[#4338CA] text-white"
-                  : "text-[#334155] hover:bg-indigo-50"
+                  : "text-foreground hover:bg-indigo-50 dark:hover:bg-slate-700"
               )}
             >
               السقوط الشاقولي
@@ -177,7 +177,7 @@ export function ChapterPath() {
                 "min-h-9 rounded-xl px-3.5 text-sm font-bold transition-colors sm:px-4 sm:text-base",
                 topic === "plane"
                   ? "bg-[#4338CA] text-white"
-                  : "text-[#334155] hover:bg-indigo-50"
+                  : "text-foreground hover:bg-indigo-50 dark:hover:bg-slate-700"
               )}
             >
               قوانين نيوتن والمستوي
@@ -191,7 +191,7 @@ export function ChapterPath() {
                 "min-h-9 rounded-xl px-3.5 text-sm font-bold transition-colors sm:px-4 sm:text-base",
                 topic === "orbits"
                   ? "bg-[#4338CA] text-white"
-                  : "text-[#334155] hover:bg-indigo-50"
+                  : "text-foreground hover:bg-indigo-50 dark:hover:bg-slate-700"
               )}
             >
               الكواكب والأقمار
@@ -225,18 +225,18 @@ export function ChapterPath() {
         </div>
 
         {/* Header card with mascot + Arabic progress badge (0 من 10) + skip quiz */}
-        <section className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-indigo-100 bg-white px-4 py-3">
+        <section className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-border bg-card px-4 py-3">
           <div className="flex items-center gap-3">
             <Mascot variant="noqta" mood="happy" size={44} />
             <div className="flex flex-col">
-              <h1 className="text-xl font-bold text-[#0F172A] sm:text-2xl">
+              <h1 className="text-xl font-bold text-foreground sm:text-2xl">
                 {topic === "fall"
                   ? "السقوط الشاقولي"
                   : topic === "plane"
                     ? "قوانين نيوتن والمستوي"
                     : "حركة الكواكب والأقمار"}
               </h1>
-              <p className="text-base text-[#475569]">
+              <p className="text-base text-muted-foreground">
                 {
                   nodes.filter((n) => n.kind === "lesson" && !n.comingSoon)
                     .length
@@ -282,7 +282,7 @@ export function ChapterPath() {
         {/* Desktop (>=1024px): compact 2 rows × 5 snake layout, all 10 visible at 1366×650 */}
         <div
           data-testid="chapter-path-snake"
-          className="hidden flex-col gap-2 rounded-2xl border border-indigo-100 bg-[#F4F7FC] px-4 py-2.5 lg:flex"
+          className="hidden flex-col gap-2 rounded-2xl border border-border bg-background px-4 py-2.5 lg:flex"
         >
           <ol className="grid grid-cols-5 items-start gap-2">
             {row1.map((node) => (
@@ -299,7 +299,7 @@ export function ChapterPath() {
         {/* Mobile / tablet (<1024px): vertical winding path, normal page scroll (NO inner scroll box) */}
         <ol
           data-testid="chapter-path-mobile"
-          className="flex flex-col items-center gap-5 rounded-2xl border border-indigo-100 bg-[#F4F7FC] px-4 py-6 lg:hidden"
+          className="flex flex-col items-center gap-5 rounded-2xl border border-border bg-background px-4 py-6 lg:hidden"
         >
           {nodes.map((node, idx) => {
             const offset =
@@ -320,11 +320,11 @@ export function ChapterPath() {
         {extraExams.length > 0 && (
           <section
             aria-labelledby="extra-exercises-heading"
-            className="flex flex-col gap-3 rounded-2xl border border-indigo-100 bg-white p-4"
+            className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4"
           >
             <h2
               id="extra-exercises-heading"
-              className="text-lg font-bold text-[#0F172A]"
+              className="text-lg font-bold text-foreground"
             >
               تمارين تطبيقية إضافية
             </h2>
@@ -338,8 +338,8 @@ export function ChapterPath() {
                     className={cn(
                       "flex min-h-14 items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5 text-base font-bold transition-transform active:scale-[0.98]",
                       done
-                        ? "border-emerald-300 bg-emerald-50 text-emerald-950"
-                        : "border-slate-200 bg-[#FAFAF9] text-[#0F172A] hover:border-[#4338CA]"
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-100"
+                        : "border-border bg-background text-foreground hover:border-[#4338CA]"
                     )}
                   >
                     <span className="leading-snug">{ex.titleAr}</span>

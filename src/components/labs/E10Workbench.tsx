@@ -179,7 +179,7 @@ export function E10Workbench() {
                   className={cn(
                     "min-h-11 rounded-md border px-4 text-sm font-medium active:scale-[0.97]",
                     mode === tab.id
-                      ? "border-primary bg-primary/10 text-primary"
+                      ? "border-primary bg-indigo-50 text-primary dark:bg-indigo-950 dark:text-indigo-200"
                       : "border-border bg-background text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -216,7 +216,7 @@ export function E10Workbench() {
         </div>
 
         {/* Dynamic problem statement fed by single params source of truth */}
-        <section className="rounded-lg border border-border bg-muted/40 p-4 text-sm leading-relaxed text-foreground">
+        <section className="rounded-lg border border-border bg-muted p-4 text-sm leading-relaxed text-foreground">
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
             <span>بكالوريا 2009 · علوم تجريبية (E10)</span>
             <span className="tabular-nums">
