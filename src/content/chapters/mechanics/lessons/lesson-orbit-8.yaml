@@ -1,0 +1,142 @@
+id: lesson-orbit-8
+slug: kepler-first-second
+order: 8
+chapterSlug: mechanics
+topic: orbits
+title: لماذا يسرع ثم يبطئ؟
+subtitle: قانونا كبلر الأول والثاني على المدار الإهليلجي
+nextHref: /mechanics/labs/orbits/
+nextLabel: افتح مختبر عالمي
+screens:
+  - id: lo8-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: في المدار الإهليلجي، لماذا تكون سرعة الكوكب أكبر قرب الشمس وأبطأ عندما يبتعد؟
+    body: المستقيم الواصل بين الشمس والكوكب يمسح مساحات متساوية في أزمنة متساوية.
+    mascotMood: curious
+    figure: orbit-ellipse-areas
+    ctaLabel: لنرسم المساحات
+
+  - id: lo8-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: أين تقع الشمس في المدار الإهليلجي للكوكب وفق قانون كبلر الأول؟
+    mascotMood: curious
+    figure: orbit-ellipse-areas
+    choices:
+      - id: focus
+        label: في إحدى بؤرتي (محرقي) الإهليلج
+        correct: true
+        feedback: "صحيح! لا تقع الشمس في مركز الإهليلج بل في إحدى بؤرتيه."
+      - id: center
+        label: في منتصف الإهليلج تماماً
+        correct: false
+        feedback: هذا يحدث فقط في حالة الدائرة الخاصة.
+      - id: outside
+        label: خارج الإهليلج تماماً
+        correct: false
+        feedback: تقع البؤرتان دائماً داخل الإهليلج.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lo8-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: غيّر لا مركزية الإهليلج e وراقب نسبة السرعتين vₚ/vₐ
+    body: كلما زادت اللامركزية e كبر الفرق بين السرعة عند الحضيض والأوج.
+    mascotMood: think
+    figure: orbit-ellipse-areas
+    exploreControls:
+      - kind: slider
+        key: eccentricity
+        symbol: e
+        label: اللامركزية
+        unit: ""
+        min: 0.1
+        max: 0.6
+        step: 0.05
+        initial: 0.2
+    exploreGoal:
+      label: "الهدف: ارفع اللامركزية إلى 0,40 أو أكثر لملاحظة الفرق الكبير بين الحضيض والأوج."
+      key: eccentricity
+      op: gte
+      target: 0.4
+      doneLabel: "ممتاز! كلما كبرت e زادت سرعة الكوكب قرب الحضيض مقارنة بالأوج."
+    ctaLabel: متابعة
+
+  - id: lo8-name
+    type: name
+    eyebrow: القاعدة
+    title: قانون المساحات لكبلر
+    body: يضمن ثبات المساحة الممسوحة في أزمنة متساوية تساوي الجداء r·v عند الحضيض والأوج.
+    formula: r_p\,v_p = r_a\,v_a
+    mascotMood: happy
+    figure: orbit-ellipse-areas
+    ctaLabel: فهمت، اختبرني
+
+  - id: lo8-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: إذا كان بعد الأوج ضعف بعد الحضيض (rₐ = 2 rₚ)، ما العلاقة بين السرعتين؟
+    mascotMood: think
+    figure: orbit-ellipse-areas
+    choices:
+      - id: twice
+        label: vₚ = 2 vₐ (أسرع مرتين عند الحضيض)
+        correct: true
+        feedback: "صحيح! لأن rₚ·vₚ = rₐ·vₐ = 2 rₚ·vₐ إذن vₚ = 2 vₐ."
+      - id: half
+        label: vₚ = ½ vₐ (أبطأ عند الحضيض)
+        correct: false
+        feedback: الجسم يسرع كلما اقترب من البؤرة ويبطئ كلما ابتعد.
+      - id: equal
+        label: vₚ = vₐ (ثابتة دوماً)
+        correct: false
+        feedback: السرعة لا تثبت إلا في المدار الدائري.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lo8-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: مقارنة السرعة بين الحضيض والأوج
+    formula: v_p = v_a \frac{r_a}{r_p}
+    mascotMood: happy
+    figure: orbit-ellipse-areas
+    workedSteps:
+      - label: "نكتب قانون المساحات عند الموضعين الحضيض والأوج."
+        tex: r_p\,v_p = r_a\,v_a
+      - label: "نعزل السرعة عند الحضيض."
+        tex: v_p = v_a \frac{r_a}{r_p}
+      - label: "تذكّر: لا نستعمل v = √(GM/r) هنا لأن المدار إهليلجي."
+    ctaLabel: ابدأ مهمة المختبر
+
+  - id: lo8-mission
+    type: mission
+    eyebrow: مهمة المختبر
+    title: اجعل سرعته عند الحضيض ضعف سرعته عند الأوج
+    mascotMood: curious
+    figure: orbit-lab-mission
+    orbitMissionId: periapsis-double-apoapsis
+    ctaLabel: متابعة إلى علّمه
+
+  - id: lo8-teach
+    type: teach
+    eyebrow: علّمه
+    title: صحّح فكرة كريم حول ثبات السرعة في المدار الإهليلجي
+    mascotMood: think
+    figure: orbit-teach
+    teachId: ellipse-const-speed
+    ctaLabel: متابعة إلى الخلاصة
+
+  - id: lo8-recap
+    type: recap
+    eyebrow: بطاقة الخطوات
+    title: أتممت دروس حركة الكواكب والأقمار!
+    body: "يمكنك الآن التدرب في مختبر عالمي على جميع المهمات الخمس."
+    formula: r_p\,v_p = r_a\,v_a
+    mascotMood: happy
+    figure: orbit-ellipse-areas
+    recipeSteps:
+      - "كبلر الأول: المسار إهليلجي تقع الشمس/الأرض في إحدى بؤرتيه."
+      - "كبلر الثاني: المساحات الممسوحة متساوية في أزمنة متساوية."
+      - "احذر من تطبيق قانون السرعة الدائرية على مدار إهليلجي."
+    ctaLabel: افتح مختبر عالمي

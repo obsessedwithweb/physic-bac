@@ -1,0 +1,137 @@
+id: lesson-orbit-7
+slug: geostationary
+order: 7
+chapterSlug: mechanics
+topic: orbits
+title: لماذا يبقى الصحن موجّهاً ولا يتحرك؟
+subtitle: الشروط الثلاثة للقمر الجيومستقر
+nextHref: /mechanics/lessons/kepler-first-second/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lo7-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: لماذا نوجّه صحن الاستقبال التلفزيوني مرة واحدة نحو نقطة ثابتة في السماء؟
+    body: لأن القمر الجيومستقر يدور متزامناً مع دوران الأرض فيبدو ساكناً بالنسبة لراصد على سطحها.
+    mascotMood: curious
+    figure: orbit-geostationary
+    ctaLabel: لنفحص شروطه الثلاثة
+
+  - id: lo7-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: إذا كان دور القمر 24 ساعة تماماً، لكن مداره مائل عن خط الاستواء، هل يبقى جيومستقراً؟
+    mascotMood: curious
+    figure: orbit-geostationary
+    choices:
+      - id: no-drift
+        label: لا، سيتحرّك صعوداً وهبوطاً بين الشمال والجنوب في السماء
+        correct: true
+        feedback: "صحيح! يجب أن يقع المدار تماماً في مستوى خط الاستواء."
+      - id: yes-geo
+        label: نعم، شرط الدور وحده كافٍ
+        correct: false
+        feedback: هذا خطأ شائع؛ يجب تحقق الشروط الثلاثة مجتمعة.
+      - id: falls
+        label: سيسقط على الأرض فوراً
+        correct: false
+        feedback: يبقى في مداره لكنه يبدو متحركاً لمشاهد على سطح الأرض.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lo7-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: اكسر شرط مستوى خط الاستواء وراقب انحراف المدار
+    body: قارن بين المدار الاستوائي الأخضر والمدار المائل الوردي.
+    mascotMood: think
+    figure: orbit-geostationary
+    exploreControls:
+      - kind: toggle
+        key: equatorialPlane
+        labelOn: "مستوى خط الاستواء: محقّق"
+        labelOff: "أعد المدار إلى خط الاستواء"
+        initial: false
+    exploreGoal:
+      label: "الهدف: اضبط المدار في مستوى خط الاستواء ليحقق الشرط."
+      key: equatorialPlane
+      op: eq
+      target: true
+      doneLabel: "ممتاز! هذا أحد الشروط الثلاثة الضرورية للقمر الجيومستقر."
+    ctaLabel: متابعة
+
+  - id: lo7-name
+    type: name
+    eyebrow: القاعدة
+    title: الشروط الثلاثة للقمر الجيومستقر
+    body: القمر الجيومستقر يجب أن يدور في مستوى خط الاستواء، وفي نفس جهة دوران الأرض حول نفسها، وبنفس دور دوران الأرض.
+    formula: T \approx 86164\,\mathrm{s} \approx 24\,\mathrm{h}
+    mascotMood: happy
+    figure: orbit-geostationary
+    ctaLabel: فهمت، اختبرني
+
+  - id: lo7-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما الشرط الذي غاب عن عبارة «دوره 24 ساعة ويدور في نفس جهة الأرض»؟
+    mascotMood: think
+    figure: orbit-geostationary
+    choices:
+      - id: equator
+        label: أن يقع مداره في مستوى خط الاستواء
+        correct: true
+        feedback: "صحيح! بدون مستوى خط الاستواء لا يكون القمر جيومستقراً أبداً."
+      - id: mass
+        label: أن تكون كتلته مساوية لكتلة الأرض
+        correct: false
+        feedback: لا علاقة للكتلة بكون القمر جيومستقراً.
+      - id: shape
+        label: أن يكون مداره إهليلجياً
+        correct: false
+        feedback: مداره دائري في مستوى خط الاستواء.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lo7-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: حساب ارتفاع القمر الجيومستقر
+    formula: h = r - R_T \approx 35800\,\mathrm{km}
+    mascotMood: happy
+    figure: orbit-geostationary
+    workedSteps:
+      - label: "نستعمل الدور النجمي للأرض T = 86164 s."
+      - label: "نعزل نصف القطر r من قانون كبلر الثالث."
+        tex: r = \sqrt[3]{\frac{G M T^2}{4\pi^2}} \approx 4,22 \times 10^7\,\mathrm{m}
+      - label: "نطرح نصف قطر الأرض R = 6,38×10⁶ m فنجد h ≈ 35800 km."
+    ctaLabel: ابدأ مهمة المختبر
+
+  - id: lo7-mission
+    type: mission
+    eyebrow: مهمة المختبر
+    title: ثبّت قمراً فوق الجزائر العاصمة قدر ما تسمح به الفيزياء
+    mascotMood: curious
+    figure: orbit-lab-mission
+    orbitMissionId: geo-algiers
+    ctaLabel: متابعة إلى علّمه
+
+  - id: lo7-teach
+    type: teach
+    eyebrow: علّمه
+    title: صحّح فكرة مريم حول شروط القمر الجيومستقر
+    mascotMood: think
+    figure: orbit-teach
+    teachId: any-24h-geo
+    ctaLabel: متابعة إلى الخلاصة
+
+  - id: lo7-recap
+    type: recap
+    eyebrow: بطاقة الخطوات
+    title: أصبحت تحفظ وتعلّل الشروط الثلاثة
+    body: "في كل سؤال عن الجيومستقر، اذكر الشروط الثلاثة كاملة قبل الحكم."
+    formula: T \approx 24\,\mathrm{h}
+    mascotMood: happy
+    figure: orbit-geostationary
+    recipeSteps:
+      - "المدار دائري يقع في مستوى خط الاستواء."
+      - "يدور في نفس جهة دوران الأرض حول نفسها."
+      - "دوره يساوي دور دوران الأرض (≈ 86164 s)."
+    ctaLabel: انتقل إلى الدرس التالي

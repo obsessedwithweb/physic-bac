@@ -1,0 +1,152 @@
+id: lesson-orbit-4
+slug: orbital-speed
+order: 4
+chapterSlug: mechanics
+topic: orbits
+title: كم يجب أن تكون سرعته؟
+subtitle: اشتقاق السرعة المدارية الدائرية واستقلالها عن الكتلة
+nextHref: /mechanics/lessons/kepler-third-law/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lo4-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: إذا أطلقنا قمراً أثقل في نفس الارتفاع، هل يحتاج سرعة أكبر ليبقى في مداره؟
+    body: الجذب يزداد مع الكتلة، لكن عطالة القمر تزداد بنفس النسبة فتختزل الكتلة تماماً.
+    mascotMood: curious
+    figure: orbit-speed
+    ctaLabel: لنختبر الكتلة والارتفاع
+
+  - id: lo4-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: إذا انتقل قمر من مدار منخفض إلى مدار أعلى، كيف تتغيّر سرعته المدارية الدائرية؟
+    mascotMood: curious
+    figure: orbit-speed
+    choices:
+      - id: slower
+        label: تنقص لأن الجاذبية أضعف عند المدار الأعلى
+        correct: true
+        feedback: "صحيح! وفق v = √(GM/r)، كلما زاد r قلّت السرعة المدارية."
+      - id: faster
+        label: تزداد ليتمكن من إكمال دورة أطول
+        correct: false
+        feedback: بالعكس؛ الأقمار البعيدة تدور ببطء أكبر ولها دور أطول بكثير.
+      - id: same
+        label: تبقى نفسها في جميع المدارات
+        correct: false
+        feedback: السرعة المدارية تتعلق بنصف قطر المدار r.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lo4-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: ضاعف كتلة القمر ولاحظ بقاء السرعة v ثابتة
+    body: غيّر الكتلة m والارتفاع h وشاهد أيهما يغيّر قيمة السرعة v.
+    mascotMood: think
+    figure: orbit-speed
+    exploreControls:
+      - kind: slider
+        key: satMassKg
+        symbol: m
+        label: كتلة القمر الصناعي
+        unit: kg
+        min: 200
+        max: 2000
+        step: 200
+        initial: 400
+      - kind: slider
+        key: altitudeKm
+        symbol: h
+        label: الارتفاع
+        unit: km
+        min: 400
+        max: 6000
+        step: 200
+        initial: 800
+    exploreGoal:
+      label: "الهدف: ارفع كتلة القمر إلى 1600 kg أو أكثر ولاحظ ثبات السرعة v."
+      key: satMassKg
+      op: gte
+      target: 1600
+      doneLabel: "ممتاز! تضاعفت الكتلة ولم تتغير السرعة المدارية إطلاقاً."
+    ctaLabel: متابعة
+
+  - id: lo4-name
+    type: name
+    eyebrow: القاعدة
+    title: السرعة المدارية (للمدارات الدائرية فقط)
+    body: بمساواة قوة الجذب مع جداء الكتلة في التسارع الناظمي نحصل على عبارة السرعة الدائرية.
+    formula: v = \sqrt{\frac{G M}{r}}
+    mascotMood: happy
+    figure: orbit-speed
+    ctaLabel: فهمت، اختبرني
+
+  - id: lo4-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما الشرط الأساسي لاستعمال العلاقة v = √(GM/r)؟
+    mascotMood: think
+    figure: orbit-speed
+    choices:
+      - id: circle-only
+        label: أن يكون المدار دائرياً حول جسم كتلته M
+        correct: true
+        feedback: "صحيح! هذه العلاقة تخص المدارات الدائرية فقط ولا تُطبَّق على الإهليلجية."
+      - id: any-orbit
+        label: تصلح لكل مدار بما فيه الإهليلجي
+        correct: false
+        feedback: في المدار الإهليلجي تتغير السرعة بين الحضيض والأوج ولا تساوي √(GM/r).
+      - id: heavy-sat
+        label: أن تكون كتلة القمر أكبر من كتلة الأرض
+        correct: false
+        feedback: كتلة القمر تختزل أصلاً ولا تؤثر على العلاقة.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lo4-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: برهان عبارة السرعة المدارية
+    formula: v = \sqrt{\frac{G M}{r}}
+    mascotMood: happy
+    figure: orbit-speed
+    workedSteps:
+      - label: "نطبّق القانون الثاني لنيوتن في المرجع الجيومركزي."
+        tex: \vec{F} = m\,\vec{a}
+      - label: "نسقط على المحور الناظمي الموجّه نحو المركز."
+        tex: G\frac{M\,m}{r^2} = m\frac{v^2}{r}
+      - label: "نختزل m و r ثم نجذر الطرفين."
+        tex: v = \sqrt{\frac{G M}{r}}
+    ctaLabel: ابدأ مهمة المختبر
+
+  - id: lo4-mission
+    type: mission
+    eyebrow: مهمة المختبر
+    title: "ضاعف الدور: أين يجب أن يكون؟"
+    mascotMood: curious
+    figure: orbit-lab-mission
+    orbitMissionId: double-period
+    ctaLabel: متابعة إلى علّمه
+
+  - id: lo4-teach
+    type: teach
+    eyebrow: علّمه
+    title: صحّح فكرة يوسف حول كتلة القمر الصناعي
+    mascotMood: think
+    figure: orbit-teach
+    teachId: heavier-faster
+    ctaLabel: متابعة إلى الخلاصة
+
+  - id: lo4-recap
+    type: recap
+    eyebrow: بطاقة الخطوات
+    title: أصبحت تشتق السرعة المدارية بثقة
+    body: "تذكّر دوماً أن العلاقة v = √(GM/r) صالحة للمدارات الدائرية فقط."
+    formula: v = \sqrt{\frac{G M}{r}}
+    mascotMood: happy
+    figure: orbit-speed
+    recipeSteps:
+      - "حدّد الجملة والمرجع الجيومركزي الغاليلي."
+      - "أسقط القانون الثاني على المحور الناظمي (وليس المماسي)."
+      - "اختزل كتلة القمر m واعزل السرعة v."
+    ctaLabel: انتقل إلى الدرس التالي

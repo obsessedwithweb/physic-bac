@@ -1,0 +1,142 @@
+id: lesson-orbit-5
+slug: kepler-third-law
+order: 5
+chapterSlug: mechanics
+topic: orbits
+title: كيف نزن كوكباً لا نلمسه؟
+subtitle: قانون كبلر الثالث والتحليل البعدي للنسبة T²/r³
+nextHref: /mechanics/lessons/reference-frames/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lo5-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: لم نضع الأرض أو الشمس على ميزان أبداً؛ كيف عرف العلماء كتلتيهما بدقة؟
+    body: من قياس دور قمر واحد ونصف قطر مداره نجد كتلة الكوكب الذي يدور حوله مباشرة.
+    mascotMood: curious
+    figure: orbit-kepler-plot
+    ctaLabel: لنكتشف قانون كبلر الثالث
+
+  - id: lo5-predict
+    type: predict
+    eyebrow: توقّع قبل الرسم
+    title: إذا رسمنا مربع الدور T² بدلالة مكعب نصف القطر r³ لعدة أقمار تدور حول نفس الكوكب، ما شكل البيان؟
+    mascotMood: curious
+    figure: orbit-kepler-plot
+    choices:
+      - id: line
+        label: خط مستقيم يمرّ من المبدأ
+        correct: true
+        feedback: "صحيح! لأن النسبة T² / r³ ثابتة وتساوي 4π² / (GM)."
+      - id: curve-down
+        label: منحنى متناقص نحو الصفر
+        correct: false
+        feedback: كلما زاد بعد القمر r زاد دوره T.
+      - id: flat
+        label: خط أفقي ثابت
+        correct: false
+        feedback: الدور يعتمد بقوة على نصف القطر r.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lo5-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: حرّك القمر على المستقيم الخطي T² = f(r³)
+    body: جميع أقمار نفس الكوكب تقع على نفس المستقيم ذي الميل 4π²/(GM).
+    mascotMood: think
+    figure: orbit-kepler-plot
+    exploreControls:
+      - kind: slider
+        key: altitudeKm
+        symbol: h
+        label: موقع القمر على البيان
+        unit: km
+        min: 400
+        max: 6000
+        step: 200
+        initial: 1200
+    exploreGoal:
+      label: "الهدف: حرّك المؤشر إلى 4000 km أو أكثر لتشاهد النقطة تصعد على المستقيم."
+      key: altitudeKm
+      op: gte
+      target: 4000
+      doneLabel: "ممتاز! الميل ثابت لأن الكتلة المركزية M نفسها."
+    ctaLabel: متابعة
+
+  - id: lo5-name
+    type: name
+    eyebrow: القاعدة
+    title: قانون كبلر الثالث والدور المداري
+    body: يتناسب مربع الدور طرداً مع مكعب نصف قطر المدار، وميل البيان يعطي كتلة الجسم المركزي.
+    formula: \frac{T^2}{r^3} = \frac{4\pi^2}{G M}
+    mascotMood: happy
+    figure: orbit-kepler-plot
+    ctaLabel: فهمت، اختبرني
+
+  - id: lo5-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: إذا كان ميل المستقيم T² = f(r³) هو a، ما عبارة الكتلة المركزية M؟
+    mascotMood: think
+    figure: orbit-kepler-plot
+    choices:
+      - id: inv-slope
+        label: M = 4π² / (G · a)
+        correct: true
+        feedback: "صحيح! بمطابقة المعادلة النظرية T² = (4π²/GM)·r³ مع المستقيم T² = a·r³."
+      - id: mul-slope
+        label: M = 4π² · G · a
+        correct: false
+        feedback: راجع العلاقة بعد عزل M؛ يجب أن تكون a في المقام.
+      - id: no-four-pi
+        label: M = 1 / (G · a)
+        correct: false
+        feedback: لا تنسَ معامل 4π² الناتج عن تربيع الدور T = 2πr/v.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lo5-worked
+    type: worked
+    eyebrow: مثال محلول · التحليل البعدي
+    title: التحقق من بُعد ووحدة النسبة T²/r³
+    formula: '[T^2/r^3] = T^{2} L^{-3}'
+    mascotMood: happy
+    figure: orbit-kepler-plot
+    workedSteps:
+      - label: "الطرف الأيسر: مربع الزمن على مكعب الطول."
+        tex: '\left[\frac{T^2}{r^3}\right] = T^{2} L^{-3}'
+      - label: "الطرف الأيمن: نعوّض [G] = M⁻¹ L³ T⁻²."
+        tex: '\left[\frac{4\pi^2}{G M}\right] = \frac{1}{M^{-1} L^3 T^{-2} \cdot M} = T^{2} L^{-3}'
+      - label: "الوحدة الدولية للنسبة هي s² · m⁻³."
+    ctaLabel: ابدأ مهمة المختبر
+
+  - id: lo5-mission
+    type: mission
+    eyebrow: مهمة المختبر
+    title: احسب كتلة كوكب مجهول من قمرين
+    mascotMood: curious
+    figure: orbit-lab-mission
+    orbitMissionId: weigh-unknown-planet
+    ctaLabel: متابعة إلى علّمه
+
+  - id: lo5-teach
+    type: teach
+    eyebrow: علّمه
+    title: صحّح فكرة يوسف حول تأثير كتلة القمر
+    mascotMood: think
+    figure: orbit-teach
+    teachId: heavier-faster
+    ctaLabel: متابعة إلى الخلاصة
+
+  - id: lo5-recap
+    type: recap
+    eyebrow: بطاقة الخطوات
+    title: أصبحت تزن الكواكب من بيانات أقمارها
+    body: "احذر من قوى العشرة المكتوبة على محاور البيان في التمارين."
+    formula: \frac{T^2}{r^3} = \frac{4\pi^2}{G M}
+    mascotMood: happy
+    figure: orbit-kepler-plot
+    recipeSteps:
+      - "اكتب عبارة الدور T = 2πr/v ثم عوّض v = √(GM/r)."
+      - "ربّع الطرفين لعزل النسبة T²/r³ = 4π²/(GM)."
+      - "احسب ميل البيان مع قوى العشرة ثم استنتج الكتلة M."
+    ctaLabel: انتقل إلى الدرس التالي

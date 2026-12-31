@@ -35,7 +35,10 @@ describe("orbit lesson schema and figure isolation", () => {
       }))
       .filter((entry) => entry.data.topic === "orbits")
 
-    expect(orbitLessons.length).toBeGreaterThanOrEqual(1)
+    expect(orbitLessons).toHaveLength(8)
+
+    const usedMissions = new Set<string>()
+    const usedTeach = new Set<string>()
 
     for (const { file, data } of orbitLessons) {
       for (const screen of data.screens) {
@@ -46,7 +49,25 @@ describe("orbit lesson schema and figure isolation", () => {
         expect(PLANE_FIGURES, `${file}:${screen.id}`).not.toContain(
           screen.figure
         )
+        if (screen.orbitMissionId) usedMissions.add(screen.orbitMissionId)
+        if (screen.teachId) usedTeach.add(screen.teachId)
       }
+      expect(
+        data.screens.some((s) => s.type === "mission"),
+        `${file} needs mission`
+      ).toBe(true)
+      expect(
+        data.screens.some((s) => s.type === "teach"),
+        `${file} needs teach`
+      ).toBe(true)
+    }
+
+    // All 5 missions and all 5 «علّمه» items must be wired into Lessons 1-8
+    for (const m of ORBIT_MISSIONS) {
+      expect(usedMissions.has(m.id), `mission ${m.id} unused`).toBe(true)
+    }
+    for (const t of ORBIT_TEACH_ITEMS) {
+      expect(usedTeach.has(t.id), `teach item ${t.id} unused`).toBe(true)
     }
   })
 

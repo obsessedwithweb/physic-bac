@@ -1,0 +1,137 @@
+id: lesson-orbit-3
+slug: centripetal-acceleration
+order: 3
+chapterSlug: mechanics
+topic: orbits
+title: كيف يتسارع وسرعته ثابتة؟
+subtitle: التسارع الناظمي في الحركة الدائرية المنتظمة
+nextHref: /mechanics/lessons/orbital-speed/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lo3-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: إذا كانت قيمة سرعة القمر ثابتة في المدار الدائري، كيف يكون له تسارع؟
+    body: السرعة مقدار شعاعي؛ عندما تتغيّر جهتها باستمرار يتولّد شعاع Δv موجّه نحو المركز.
+    mascotMood: curious
+    figure: orbit-centripetal
+    ctaLabel: لنطرح شعاعين
+
+  - id: lo3-predict
+    type: predict
+    eyebrow: توقّع قبل التحليل
+    title: عند طرح شعاعي سرعة متجاورين v₂ − v₁ في حركة دائرية منتظمة، أين يشير Δv؟
+    mascotMood: curious
+    figure: orbit-centripetal
+    choices:
+      - id: center
+        label: نحو مركز الدائرة
+        correct: true
+        feedback: "صحيح! لأن التغيّر في اتجاه الشعاع المماسي ينحني دوماً نحو الداخل."
+      - id: tangent
+        label: مماساً للمسار في جهة الحركة
+        correct: false
+        feedback: التسارع المماسي معدوم لأن طويلة السرعة ثابتة.
+      - id: outward
+        label: نحو خارج الدائرة
+        correct: false
+        feedback: الجسم لا يُقذف للخارج؛ القوة الجاذبة المركزية تجره نحو المركز.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lo3-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: أظهر وأخفِ شعاع التسارع الناظمي نحو المركز
+    body: لاحظ أن شعاع التسارع aₙ يطابق اتجاه تغيّر السرعة Δv دائماً.
+    mascotMood: think
+    figure: orbit-centripetal
+    exploreControls:
+      - kind: toggle
+        key: showGravity
+        labelOn: "شعاع التسارع: ظاهر"
+        labelOff: "أظهر شعاع التسارع"
+        initial: false
+    exploreGoal:
+      label: "الهدف: فعّل «أظهر شعاع التسارع» لترى aₙ موجّهاً نحو المركز."
+      key: showGravity
+      op: eq
+      target: true
+      doneLabel: "ممتاز! التسارع الناظمي يشير دوماً إلى مركز المدار."
+    ctaLabel: متابعة
+
+  - id: lo3-name
+    type: name
+    eyebrow: القاعدة
+    title: عبارة التسارع الناظمي
+    body: في الحركة الدائرية المنتظمة ينعدم التسارع المماسي ويكون التسارع ناظمياً بالكامل نحو المركز.
+    formula: a_n = \frac{v^2}{r}
+    mascotMood: happy
+    figure: orbit-centripetal
+    ctaLabel: فهمت، اختبرني
+
+  - id: lo3-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ما قيمة التسارع المماسي لقمر يدور بسرعة ثابتة في مدار دائري؟
+    mascotMood: think
+    figure: orbit-centripetal
+    choices:
+      - id: zero
+        label: معدوم لأن طويلة السرعة ثابتة
+        correct: true
+        feedback: "صحيح! a_t = dv/dt = 0 عندما تكون v ثابتة."
+      - id: v2r
+        label: يساوي v² / r
+        correct: false
+        feedback: هذه عبارة التسارع الناظمي aₙ وليس المماسي.
+      - id: g
+        label: يساوي تسارع الجاذبية دائماً
+        correct: false
+        feedback: الجاذبية تؤثر عمودياً على المسار فتساهم في التسارع الناظمي فقط.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lo3-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: حساب التسارع الناظمي لقمر في مدار دائري
+    formula: a_n = \frac{v^2}{r}
+    mascotMood: happy
+    figure: orbit-centripetal
+    workedSteps:
+      - label: "نستعمل نصف قطر المدار r = R + h بوحدة المتر."
+      - label: "نربع السرعة v بوحدة m/s ونقسمها على r."
+        tex: a_n = \frac{(7,45 \times 10^3)^2}{7,17 \times 10^6} \approx 7,74\,\mathrm{m/s^2}
+      - label: "نقارن النتيجة مع G M / r² فنجد القيمة نفسها."
+    ctaLabel: ابدأ مهمة المختبر
+
+  - id: lo3-mission
+    type: mission
+    eyebrow: مهمة المختبر
+    title: ضع القمر في مدار دائري على ارتفاع 800 km
+    mascotMood: curious
+    figure: orbit-lab-mission
+    orbitMissionId: circular-800km
+    ctaLabel: متابعة إلى علّمه
+
+  - id: lo3-teach
+    type: teach
+    eyebrow: علّمه
+    title: صحّح فكرة القوة الطاردة المركزية لدى سلمى
+    mascotMood: think
+    figure: orbit-teach
+    teachId: centrifugal-force
+    ctaLabel: متابعة إلى الخلاصة
+
+  - id: lo3-recap
+    type: recap
+    eyebrow: بطاقة الخطوات
+    title: أصبحت تميّز التسارع الناظمي عن المماسي
+    body: "في المدار الدائري المنتظم يطابق شعاع التسارع دوماً جهة القوة الجاذبة نحو المركز."
+    formula: a_n = \frac{v^2}{r}
+    mascotMood: happy
+    figure: orbit-centripetal
+    recipeSteps:
+      - "اذكر أن طويلة السرعة ثابتة فيكون a_t = 0."
+      - "مثّل شعاع التسارع الناظمي aₙ موجّهاً نحو المركز."
+      - "استعمل aₙ = v² / r عند الإسقاط على المحور الناظمي."
+    ctaLabel: انتقل إلى الدرس التالي

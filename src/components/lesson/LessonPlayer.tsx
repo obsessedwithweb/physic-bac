@@ -19,7 +19,16 @@ import {
   VacuumCompareSvg,
   VTPlotSvg,
 } from "@/components/lesson/LessonFigures"
-import { OrbitCannonPreviewSvg } from "@/components/lesson/OrbitFigures"
+import {
+  OrbitCannonPreviewSvg,
+  OrbitCentripetalSvg,
+  OrbitEllipseAreasSvg,
+  OrbitFramesSvg,
+  OrbitGeostationarySvg,
+  OrbitGravitySvg,
+  OrbitKeplerPlotSvg,
+  OrbitSpeedSvg,
+} from "@/components/lesson/OrbitFigures"
 import {
   AngledPullSvg,
   CartPendulumSvg,
@@ -43,7 +52,7 @@ import { getPlaneMission, type PlaneLabSnapshot } from "@/engine/missions/plane"
 import { Plane } from "@/engine/physics/plane"
 import { VerticalMotion } from "@/engine/physics/vertical-motion"
 import { getOrbitTeach } from "@/engine/teach/orbits"
-import { formatNumber } from "@/engine/units"
+import { formatNumber, parseNumber } from "@/engine/units"
 import type { ExploreGoal, LessonData, LessonScreen } from "@/lib/lessons"
 import { cn } from "@/lib/utils"
 import {
@@ -155,6 +164,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
   const [missionPassed, setMissionPassed] = useState<boolean>(false)
   const [orbitProofPassed, setOrbitProofPassed] = useState<boolean>(false)
   const [teachStep, setTeachStep] = useState<1 | 2 | 3>(1)
+  const [planetMassGuess, setPlanetMassGuess] = useState<string>("")
 
   const screen = lesson.screens[index]
   const isLast = index === lesson.screens.length - 1
@@ -325,13 +335,6 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
 
       // Orbit figures (deep-space dark in both themes)
       case "orbit-cannon":
-      case "orbit-gravity":
-      case "orbit-centripetal":
-      case "orbit-speed":
-      case "orbit-kepler-plot":
-      case "orbit-frames":
-      case "orbit-geostationary":
-      case "orbit-ellipse-areas":
         return (
           <OrbitCannonPreviewSvg
             highlightSpeedKms={
@@ -339,6 +342,25 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
             }
           />
         )
+      case "orbit-gravity":
+        return <OrbitGravitySvg altitudeKm={explore.altitudeKm} />
+      case "orbit-centripetal":
+        return <OrbitCentripetalSvg showGravity={explore.showGravity} />
+      case "orbit-speed":
+        return (
+          <OrbitSpeedSvg
+            altitudeKm={explore.altitudeKm}
+            satMassKg={explore.satMassKg}
+          />
+        )
+      case "orbit-kepler-plot":
+        return <OrbitKeplerPlotSvg altitudeKm={explore.altitudeKm} />
+      case "orbit-frames":
+        return <OrbitFramesSvg helioView={explore.helioView} />
+      case "orbit-geostationary":
+        return <OrbitGeostationarySvg equatorialPlane={explore.equatorialPlane} />
+      case "orbit-ellipse-areas":
+        return <OrbitEllipseAreasSvg eccentricity={explore.eccentricity} />
       case "orbit-lab-mission":
         return (
           <div className="h-full min-h-[260px] w-full flex-1">
@@ -390,6 +412,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
     setMissionPassed(false)
     setOrbitProofPassed(false)
     setTeachStep(1)
+    setPlanetMassGuess("")
     setExplore((prev) => applyExploreInitials(prev, nextScreen))
   }
 
@@ -515,28 +538,63 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
         <div
           data-testid="lesson-mission-status"
           className={cn(
-            "flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-base font-bold",
+            "flex flex-col gap-2 rounded-xl border px-3.5 py-2.5 text-base font-bold",
             missionPassed
               ? "border-emerald-300 bg-emerald-50 text-emerald-950"
               : "border-amber-300 bg-amber-50 text-amber-950"
           )}
         >
-          {missionPassed ? (
-            <>
-              <CheckCircle2Icon
-                className="size-5 shrink-0 text-emerald-700"
-                aria-hidden="true"
+          <div className="flex items-center gap-2">
+            {missionPassed ? (
+              <>
+                <CheckCircle2Icon
+                  className="size-5 shrink-0 text-emerald-700"
+                  aria-hidden="true"
+                />
+                <span>{orbitMissionSpec.whyQuestion}</span>
+              </>
+            ) : (
+              <>
+                <TargetIcon
+                  className="size-5 shrink-0 text-amber-700"
+                  aria-hidden="true"
+                />
+                <span>مهمة المختبر: {orbitMissionSpec.goal}</span>
+              </>
+            )}
+          </div>
+          {orbitMissionSpec.id === "weigh-unknown-planet" && !missionPassed && (
+            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <label htmlFor="lesson-planet-mass">كتلة الكوكب (kg):</label>
+              <input
+                id="lesson-planet-mass"
+                type="text"
+                dir="ltr"
+                placeholder="3.2e24"
+                value={planetMassGuess}
+                onChange={(e) => setPlanetMassGuess(e.target.value)}
+                className="w-32 rounded-lg border border-amber-400 bg-white px-2 py-1 text-[#0F172A]"
               />
-              <span>{orbitMissionSpec.whyQuestion}</span>
-            </>
-          ) : (
-            <>
-              <TargetIcon
-                className="size-5 shrink-0 text-amber-700"
-                aria-hidden="true"
-              />
-              <span>مهمة المختبر: {orbitMissionSpec.goal}</span>
-            </>
+              <button
+                type="button"
+                onClick={() => {
+                  const val = parseNumber(planetMassGuess)
+                  if (
+                    val !== null &&
+                    orbitMissionSpec.check({
+                      ...orbitMissionSpec.initial,
+                      planetMassGuessKg: val,
+                    })
+                  ) {
+                    setMissionPassed(true)
+                    markMissionCompleted(orbitMissionSpec.id)
+                  }
+                }}
+                className="rounded-lg bg-[#4338CA] px-3 py-1 text-white"
+              >
+                تحقّق
+              </button>
+            </div>
           )}
         </div>
       )}

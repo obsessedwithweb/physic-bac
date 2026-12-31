@@ -1,0 +1,134 @@
+id: lesson-orbit-6
+slug: reference-frames
+order: 6
+chapterSlug: mechanics
+topic: orbits
+title: من أين ننظر؟
+subtitle: اختيار وتعريف المرجع الجيومركزي والهيليومركزي
+nextHref: /mechanics/lessons/geostationary/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lo6-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: ما المرجع المناسب لدراسة قمر اصطناعي، وما المرجع المناسب لدراسة كوكب؟
+    body: نختار دائماً مرجعاً غاليلياً مبدأه في مركز الجسم الذي ندرس الحركة حوله.
+    mascotMood: curious
+    figure: orbit-frames
+    ctaLabel: لنقارن المرجعين
+
+  - id: lo6-predict
+    type: predict
+    eyebrow: توقّع قبل التبديل
+    title: لدراسة حركة القمر حول الأرض أو قمر اصطناعي، أي مرجع نختار؟
+    mascotMood: curious
+    figure: orbit-frames
+    choices:
+      - id: geo
+        label: المرجع الجيومركزي (المركزي الأرضي)
+        correct: true
+        feedback: "صحيح! مبدأه مركز الأرض ومحاوره موجّهة نحو ثلاثة نجوم ثابتة."
+      - id: helio
+        label: المرجع الهيليومركزي (المركزي الشمسي)
+        correct: false
+        feedback: الهيليومركزي يُستعمل لدراسة الكواكب والمذنبات حول الشمس.
+      - id: surface
+        label: المرجع السطحي الأرضي
+        correct: false
+        feedback: السطحي الأرضي مناسب للحركات القصيرة على سطح الأرض فقط.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lo6-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: بدّل بين المرجع الجيومركزي والهيليومركزي
+    body: لاحظ أن عرض المجموعة الشمسية يحمل تنبيه «ليس بالمقياس».
+    mascotMood: think
+    figure: orbit-frames
+    exploreControls:
+      - kind: toggle
+        key: helioView
+        labelOn: "الهيليومركزي (الشمس)"
+        labelOff: "بدّل إلى الهيليومركزي"
+        initial: false
+    exploreGoal:
+      label: "الهدف: فعّل عرض المرجع الهيليومركزي لمشاهدة حركة الكواكب حول الشمس."
+      key: helioView
+      op: eq
+      target: true
+      doneLabel: "ممتاز! هذا المرجع مخصص لدراسة حركة الكواكب."
+    ctaLabel: متابعة
+
+  - id: lo6-name
+    type: name
+    eyebrow: القاعدة
+    title: تعريف المرجعين الغاليليين
+    body: المرجع الهيليومركزي مركزه الشمس ومحاوره نحو ثلاثة نجوم ثابتة، والجيومركزي مركزه الأرض بنفس التوجيه.
+    formula: \sum \vec{F}_{\text{ext}} = m\,\vec{a}
+    mascotMood: happy
+    figure: orbit-frames
+    ctaLabel: فهمت، اختبرني
+
+  - id: lo6-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: لماذا نعتبر المرجع الجيومركزي غاليلياً عند دراسة قمر اصطناعي؟
+    mascotMood: think
+    figure: orbit-frames
+    choices:
+      - id: short-time
+        label: لأن مدة الحركة قصيرة مقارنة بدور الأرض حول الشمس
+        correct: true
+        feedback: "صحيح! خلال هذه المدة يُعدّ مسار مركز الأرض حول الشمس مستقيماً منتظماً تقريباً."
+      - id: no-spin
+        label: لأن الأرض لا تدور حول نفسها
+        correct: false
+        feedback: الأرض تدور حول نفسها؛ لكن محاور المرجع الجيومركزي لا تدور معها.
+      - id: no-sun
+        label: لأن الشمس لا تجذب الأرض
+        correct: false
+        feedback: الشمس تجذب الأرض لكن التغيّر بطيء جداً خلال مدة دراسة القمر.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lo6-worked
+    type: worked
+    eyebrow: مثال محلول
+    title: عناصر تعريف المرجع الكاملة في البكالوريا
+    mascotMood: happy
+    figure: orbit-frames
+    workedSteps:
+      - label: "الاسم: جيومركزي (للأقمار) أو هيليومركزي (للكواكب)."
+      - label: "المبدأ: مركز الأرض أو مركز الشمس."
+      - label: "المحاور: ثلاثة محاور موجّهة نحو ثلاثة نجوم بعيدة ثابتة."
+    ctaLabel: ابدأ مهمة المختبر
+
+  - id: lo6-mission
+    type: mission
+    eyebrow: مهمة المختبر
+    title: "ضاعف الدور: أين يجب أن يكون؟"
+    mascotMood: curious
+    figure: orbit-lab-mission
+    orbitMissionId: double-period
+    ctaLabel: متابعة إلى علّمه
+
+  - id: lo6-teach
+    type: teach
+    eyebrow: علّمه
+    title: صحّح فكرة مريم حول القمر الجيومستقر
+    mascotMood: think
+    figure: orbit-teach
+    teachId: any-24h-geo
+    ctaLabel: متابعة إلى الخلاصة
+
+  - id: lo6-recap
+    type: recap
+    eyebrow: بطاقة الخطوات
+    title: أصبحت تختار وتعرّف المرجع بدقة
+    body: "اذكر دائماً الاسم والمبدأ والمحاور عند تعريف المرجع في أي تمرين."
+    mascotMood: happy
+    figure: orbit-frames
+    recipeSteps:
+      - "أقمار حول الأرض ← المرجع الجيومركزي."
+      - "كواكب حول الشمس ← المرجع الهيليومركزي."
+      - "حدّد المبدأ + ثلاثة محاور نحو نجوم بعيدة ثابتة."
+    ctaLabel: انتقل إلى الدرس التالي

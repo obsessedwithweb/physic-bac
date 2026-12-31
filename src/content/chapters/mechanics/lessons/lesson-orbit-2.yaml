@@ -1,0 +1,143 @@
+id: lesson-orbit-2
+slug: universal-gravitation
+order: 2
+chapterSlug: mechanics
+topic: orbits
+title: ما الذي يشدّه؟
+subtitle: قانون الجذب العام والتحليل البعدي للثابت G
+nextHref: /mechanics/lessons/centripetal-acceleration/
+nextLabel: انتقل إلى الدرس التالي
+screens:
+  - id: lo2-hook
+    type: hook
+    eyebrow: مشكلة واقعية
+    title: لماذا تضعف جاذبية الأرض كلما ابتعد القمر الصناعي عنها؟
+    body: شدّة قوة الجذب تتناسب عكساً مع مربع البعد عن مركز الأرض، لا مع الارتفاع وحده.
+    mascotMood: curious
+    figure: orbit-gravity
+    ctaLabel: لنكتشف العلاقة
+
+  - id: lo2-predict
+    type: predict
+    eyebrow: توقّع قبل المحاكاة
+    title: إذا ضاعفنا البعد r بين مركزي جسمين، ماذا يحدث لقوة الجذب بينهما؟
+    mascotMood: curious
+    figure: orbit-gravity
+    choices:
+      - id: quarter
+        label: تنقص إلى الربع (1/4)
+        correct: true
+        feedback: "صحيح! لأن البعد مرفوع للتربيع في المقام: 1/(2²) = 1/4."
+      - id: half
+        label: تنقص إلى النصف (1/2)
+        correct: false
+        feedback: هذا يحدث فقط لو كان التناسب عكسياً مع r دون تربيع.
+      - id: same
+        label: تبقى نفسها دون تغيير
+        correct: false
+        feedback: كلما ابتعد القمر ضعفت قوة جذب الأرض له.
+    ctaLabel: تحقّق من توقّعك
+
+  - id: lo2-explore
+    type: explore
+    eyebrow: جرّب بنفسك
+    title: أبعد القمر عن الأرض وراقب تقلّص شعاع القوة
+    body: قارن النسبة g/g₀ كلما رفعت الارتفاع h.
+    mascotMood: think
+    figure: orbit-gravity
+    exploreControls:
+      - kind: slider
+        key: altitudeKm
+        symbol: h
+        label: الارتفاع عن سطح الأرض
+        unit: km
+        min: 400
+        max: 6000
+        step: 200
+        initial: 400
+    exploreGoal:
+      label: "الهدف: ارفع الارتفاع إلى 4000 km أو أكثر لترى تناقص القوة بوضوح."
+      key: altitudeKm
+      op: gte
+      target: 4000
+      doneLabel: "ممتاز! صغرت شدّة الجاذبية بشكل واضح مع ازدياد البعد r."
+    ctaLabel: متابعة
+
+  - id: lo2-name
+    type: name
+    eyebrow: القاعدة
+    title: قانون الجذب العام لنيوتن
+    body: يتجاذب كل جسمين كرويين بقوة تتناسب طرداً مع جداء كتلتيهما وعكساً مع مربع البعد بين مركزيهما.
+    formula: F = G \frac{M\,m}{r^2}
+    mascotMood: happy
+    figure: orbit-gravity
+    ctaLabel: فهمت، اختبرني
+
+  - id: lo2-check
+    type: check
+    eyebrow: تحقّق سريع
+    title: ماذا يمثّل الرمز r في عبارة قوة الجذب العام؟
+    mascotMood: think
+    figure: orbit-gravity
+    choices:
+      - id: center-dist
+        label: البعد بين مركزي الأرض والقمر (R + h)
+        correct: true
+        feedback: "صحيح! يجب دائماً جمع نصف قطر الأرض R مع الارتفاع h."
+      - id: height-only
+        label: الارتفاع h فوق سطح الأرض فقط
+        correct: false
+        feedback: إهمال نصف قطر الأرض خطأ شائع جداً يعطي قيماً خاطئة للقوة.
+      - id: radius-only
+        label: نصف قطر القمر الصناعي نفسه
+        correct: false
+        feedback: نقيس المسافة بين مركزي الكتلتين المتجاذبتين.
+    ctaLabel: تحقّق من الإجابة
+
+  - id: lo2-worked
+    type: worked
+    eyebrow: مثال محلول · التحليل البعدي
+    title: إيجاد بُعد ووحدة ثابت الجذب العام G
+    formula: '[G] = M^{-1} L^{3} T^{-2}'
+    mascotMood: happy
+    figure: orbit-gravity
+    workedSteps:
+      - label: "نعزل G من القانون."
+        tex: G = \frac{F\,r^2}{M\,m}
+      - label: "نعوّض كل مقدار ببُعده الفيزيائي."
+        tex: '[G] = \frac{M L T^{-2} \cdot L^2}{M^2} = M^{-1} L^{3} T^{-2}'
+      - label: "نستنتج الوحدة في الجملة الدولية."
+        tex: '\mathrm{N\cdot m^2 \cdot kg^{-2}} = \mathrm{m^3 \cdot kg^{-1} \cdot s^{-2}}'
+    ctaLabel: ابدأ مهمة المختبر
+
+  - id: lo2-mission
+    type: mission
+    eyebrow: مهمة المختبر
+    title: ضع القمر في مدار دائري على ارتفاع 800 km
+    mascotMood: curious
+    figure: orbit-lab-mission
+    orbitMissionId: circular-800km
+    ctaLabel: متابعة إلى علّمه
+
+  - id: lo2-teach
+    type: teach
+    eyebrow: علّمه
+    title: صحّح فكرة القوة الطاردة المركزية لدى سلمى
+    mascotMood: think
+    figure: orbit-teach
+    teachId: centrifugal-force
+    ctaLabel: متابعة إلى الخلاصة
+
+  - id: lo2-recap
+    type: recap
+    eyebrow: بطاقة الخطوات
+    title: أصبحت تطبّق قانون الجذب العام والتحليل البعدي
+    body: "احرص دائماً على كتابة r = R + h وتوحيد الوحدات إلى المتر والكيلوغرام."
+    formula: F = G \frac{M\,m}{r^2}
+    mascotMood: happy
+    figure: orbit-gravity
+    recipeSteps:
+      - "مثّل شعاع القوة موجّهاً نحو مركز الجسم المركزي."
+      - "استعمل البعد بين المركزين r = R + h ولا تنسَ التربيع."
+      - "في التحليل البعدي اعزل G ثم عوض [F] و [L] و [M]."
+    ctaLabel: انتقل إلى الدرس التالي
