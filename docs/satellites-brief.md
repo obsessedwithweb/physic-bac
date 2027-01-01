@@ -91,3 +91,14 @@ equal times sweep equal areas; positions in the scene equal engine values.
 - A test shows each mission fails on its starting state and passes on a correct one.
 - You looked at every screen and listed what you fixed.
 - End with: built, where to click to see it, tested, skipped, open questions.
+
+## Expanded free lab (`عالمي` workbench)
+Committed extensions at `/mechanics/labs/orbits/`:
+- **Three independent state domains:** physics configuration, camera navigation (zoom, pointer-anchored wheel zoom, two-finger pinch, pan mode, fit-to-orbit, reset view), and deterministic playback (scrubber, step `Δt`, speed multipliers, engine-derived event markers).
+- **Generalized 2D two-body solver (`solveOrbitFromState`):** arbitrary initial velocity direction (`v_r`/`v_t`), signed angular momentum (prograde/retrograde), adaptive RK4 for impact/radial/escape paths, exact body-intersecting ellipse collision detection, full diagnostics (`e`, `v_c`, `v_esc`, `T`, `r_p`/`r_a`, `ε`, `h_spec`), and mass-independent acceleration with mass-dependent `F_g`.
+- **Body selector & procedural visuals:** Earth (with rotatable meridian and Algeria marker), Mars, Jupiter, Saturn, and Sun (with explicit scale labels `"ليس بالمقياس"` / `"الأيقونة مكبّرة"`).
+- **Earth-fixed reference frame & ground track:** live equirectangular ground track driven by the same simulation clock, exposing all three geostationary conditions and demonstrating why Algiers (`36°`) cannot hold a stationary satellite.
+- **Kepler 3rd-law experiment (mission 4):** forced-light millimetre-paper `T² = f(r³)` plot with 2 primary moons (+ optional 3rd check moon), slope-to-mass conversion, and zero leakage of the hidden mass.
+- **Prediction loop & run comparisons:** configuration-fingerprinted predictions with reason-first feedback and up to 5 saved ghost-path comparison runs.
+
+Deferred ideas (not in this scope): 3D WebGL views, J2 oblateness, atmospheric drag, multi-body perturbations, impulsive `Δv` burns.

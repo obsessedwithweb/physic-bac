@@ -570,7 +570,7 @@ export function LessonPlayer({ lesson }: LessonPlayerProps) {
                 id="lesson-planet-mass"
                 type="text"
                 dir="ltr"
-                placeholder="3.2e24"
+                placeholder="مثال: 1.5e24"
                 value={planetMassGuess}
                 onChange={(e) => setPlanetMassGuess(e.target.value)}
                 className="w-32 rounded-lg border border-amber-400 bg-white px-2 py-1 text-[#0F172A]"
